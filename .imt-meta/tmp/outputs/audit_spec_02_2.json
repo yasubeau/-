@@ -1,0 +1,389 @@
+{
+  "chapter_key": "商品開発_02",
+  "knowledge_file": "knowledge_商品開発.md",
+  "chapter_heading": "## 第2章：競合の範囲を定義する",
+  "chapter_range": [
+    344,
+    406
+  ],
+  "output_section_range": [
+    392,
+    406
+  ],
+  "note": "",
+  "artifacts": [
+    {
+      "artifact_key": "商品開発_02_1",
+      "heading": "### 成果物",
+      "filename_template": null,
+      "range": [
+        392,
+        406
+      ],
+      "items": [
+        {
+          "item_id": "商品開発_02_1-001",
+          "kind": "table_column",
+          "text": "成果物（ファイル名）",
+          "source_line": 399,
+          "source_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |"
+        },
+        {
+          "item_id": "商品開発_02_1-002",
+          "kind": "table_column",
+          "text": "主役",
+          "source_line": 399,
+          "source_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |"
+        },
+        {
+          "item_id": "商品開発_02_1-003",
+          "kind": "table_column",
+          "text": "主役を分ける単位",
+          "source_line": 399,
+          "source_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |"
+        },
+        {
+          "item_id": "商品開発_02_1-004",
+          "kind": "table_column",
+          "text": "利用者が確かめること",
+          "source_line": 399,
+          "source_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |"
+        },
+        {
+          "item_id": "商品開発_02_1-005",
+          "kind": "table_value",
+          "text": "競合の範囲（商品開発編_第2章_競合の範囲_{商品名}.html）",
+          "source_line": 401,
+          "source_quote": "| 競合の範囲（`商品開発編_第2章_競合の範囲_{商品名}.html`） | メイン顕在欲求を満たす選択肢の全体と、調べる範囲 | 選択肢1つずつ | 選択肢に抜けが無いか。調べる範囲がこれでよいか |"
+        },
+        {
+          "item_id": "商品開発_02_1-006",
+          "kind": "table_value",
+          "text": "メイン顕在欲求を満たす選択肢の全体と、調べる範囲",
+          "source_line": 401,
+          "source_quote": "| 競合の範囲（`商品開発編_第2章_競合の範囲_{商品名}.html`） | メイン顕在欲求を満たす選択肢の全体と、調べる範囲 | 選択肢1つずつ | 選択肢に抜けが無いか。調べる範囲がこれでよいか |"
+        },
+        {
+          "item_id": "商品開発_02_1-007",
+          "kind": "table_value",
+          "text": "選択肢1つずつ",
+          "source_line": 401,
+          "source_quote": "| 競合の範囲（`商品開発編_第2章_競合の範囲_{商品名}.html`） | メイン顕在欲求を満たす選択肢の全体と、調べる範囲 | 選択肢1つずつ | 選択肢に抜けが無いか。調べる範囲がこれでよいか |"
+        },
+        {
+          "item_id": "商品開発_02_1-008",
+          "kind": "table_value",
+          "text": "選択肢に抜けが無いか。調べる範囲がこれでよいか",
+          "source_line": 401,
+          "source_quote": "| 競合の範囲（`商品開発編_第2章_競合の範囲_{商品名}.html`） | メイン顕在欲求を満たす選択肢の全体と、調べる範囲 | 選択肢1つずつ | 選択肢に抜けが無いか。調べる範囲がこれでよいか |"
+        },
+        {
+          "item_id": "商品開発_02_1-009",
+          "kind": "line",
+          "text": "- 競合選択肢の全体マップ（同カテゴリ競合商品・異カテゴリ競合・代替手段・何もしない）",
+          "source_line": 394,
+          "source_quote": "- 競合選択肢の全体マップ（同カテゴリ競合商品・異カテゴリ競合・代替手段・何もしない）"
+        },
+        {
+          "item_id": "商品開発_02_1-010",
+          "kind": "line",
+          "text": "- 競合の範囲定義（どこまでを調査・比較対象とするか）",
+          "source_line": 395,
+          "source_quote": "- 競合の範囲定義（どこまでを調査・比較対象とするか）"
+        },
+        {
+          "item_id": "商品開発_02_1-011",
+          "kind": "line",
+          "text": "成果物の定義（成果物を作る前に、get_chapter_content(area: \"商品開発\") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+          "source_line": 397,
+          "source_quote": "**成果物の定義**（成果物を作る前に、`get_chapter_content(area: \"商品開発\")` を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）"
+        },
+        {
+          "item_id": "商品開発_02_1-012",
+          "kind": "line",
+          "text": ":::hint",
+          "source_line": 403,
+          "source_quote": ":::hint"
+        },
+        {
+          "item_id": "商品開発_02_1-013",
+          "kind": "line",
+          "text": "💡 競合の範囲が決まった。次の章ではその範囲内の競合を実際に調査する。",
+          "source_line": 404,
+          "source_quote": "💡 競合の範囲が決まった。次の章ではその範囲内の競合を実際に調査する。"
+        },
+        {
+          "item_id": "商品開発_02_1-014",
+          "kind": "line",
+          "text": ":::",
+          "source_line": 405,
+          "source_quote": ":::"
+        }
+      ]
+    }
+  ],
+  "chapter_wide_requirements": [
+    {
+      "item_id": "商品開発_02-W001",
+      "kind": "heading_outside_output",
+      "text": "## 第2章：競合の範囲を定義する",
+      "source_line": 344,
+      "source_quote": "## 第2章：競合の範囲を定義する"
+    },
+    {
+      "item_id": "商品開発_02-W002",
+      "kind": "heading_outside_output",
+      "text": "### この章の目的",
+      "source_line": 346,
+      "source_quote": "### この章の目的"
+    },
+    {
+      "item_id": "商品開発_02-W003",
+      "kind": "heading_outside_output",
+      "text": "### この章のインプット",
+      "source_line": 350,
+      "source_quote": "### この章のインプット"
+    },
+    {
+      "item_id": "商品開発_02-W004",
+      "kind": "table_cell_outside_output",
+      "text": "出どころ",
+      "source_line": 352,
+      "source_quote": "| 出どころ | 受け取るもの | この章での使い方 |"
+    },
+    {
+      "item_id": "商品開発_02-W005",
+      "kind": "table_cell_outside_output",
+      "text": "受け取るもの",
+      "source_line": 352,
+      "source_quote": "| 出どころ | 受け取るもの | この章での使い方 |"
+    },
+    {
+      "item_id": "商品開発_02-W006",
+      "kind": "table_cell_outside_output",
+      "text": "この章での使い方",
+      "source_line": 352,
+      "source_quote": "| 出どころ | 受け取るもの | この章での使い方 |"
+    },
+    {
+      "item_id": "商品開発_02-W007",
+      "kind": "table_cell_outside_output",
+      "text": "第1章",
+      "source_line": 354,
+      "source_quote": "| 第1章 | メイン顕在欲求 | 競合の範囲を定義する起点 |"
+    },
+    {
+      "item_id": "商品開発_02-W008",
+      "kind": "table_cell_outside_output",
+      "text": "メイン顕在欲求",
+      "source_line": 354,
+      "source_quote": "| 第1章 | メイン顕在欲求 | 競合の範囲を定義する起点 |"
+    },
+    {
+      "item_id": "商品開発_02-W009",
+      "kind": "table_cell_outside_output",
+      "text": "競合の範囲を定義する起点",
+      "source_line": 354,
+      "source_quote": "| 第1章 | メイン顕在欲求 | 競合の範囲を定義する起点 |"
+    },
+    {
+      "item_id": "商品開発_02-W010",
+      "kind": "table_cell_outside_output",
+      "text": "第1章（下調べをした時）",
+      "source_line": 355,
+      "source_quote": "| 第1章（下調べをした時） | 下調べで集めた商品と声 | 選択肢を洗い出す材料にする |"
+    },
+    {
+      "item_id": "商品開発_02-W011",
+      "kind": "table_cell_outside_output",
+      "text": "下調べで集めた商品と声",
+      "source_line": 355,
+      "source_quote": "| 第1章（下調べをした時） | 下調べで集めた商品と声 | 選択肢を洗い出す材料にする |"
+    },
+    {
+      "item_id": "商品開発_02-W012",
+      "kind": "table_cell_outside_output",
+      "text": "選択肢を洗い出す材料にする",
+      "source_line": 355,
+      "source_quote": "| 第1章（下調べをした時） | 下調べで集めた商品と声 | 選択肢を洗い出す材料にする |"
+    },
+    {
+      "item_id": "商品開発_02-W013",
+      "kind": "table_cell_outside_output",
+      "text": "理論編",
+      "source_line": 356,
+      "source_quote": "| 理論編 | 競合の定義（同じ顕在欲求を満たすために検討しうる全ての選択肢） | この定義に従って選択肢を洗い出す |"
+    },
+    {
+      "item_id": "商品開発_02-W014",
+      "kind": "table_cell_outside_output",
+      "text": "競合の定義（同じ顕在欲求を満たすために検討しうる全ての選択肢）",
+      "source_line": 356,
+      "source_quote": "| 理論編 | 競合の定義（同じ顕在欲求を満たすために検討しうる全ての選択肢） | この定義に従って選択肢を洗い出す |"
+    },
+    {
+      "item_id": "商品開発_02-W015",
+      "kind": "table_cell_outside_output",
+      "text": "この定義に従って選択肢を洗い出す",
+      "source_line": 356,
+      "source_quote": "| 理論編 | 競合の定義（同じ顕在欲求を満たすために検討しうる全ての選択肢） | この定義に従って選択肢を洗い出す |"
+    },
+    {
+      "item_id": "商品開発_02-W016",
+      "kind": "heading_outside_output",
+      "text": "### なぜ範囲の定義が重要か",
+      "source_line": 358,
+      "source_quote": "### なぜ範囲の定義が重要か"
+    },
+    {
+      "item_id": "商品開発_02-W017",
+      "kind": "heading_outside_output",
+      "text": "### 競合の範囲が商品開発の方向性を決める",
+      "source_line": 362,
+      "source_quote": "### 競合の範囲が商品開発の方向性を決める"
+    },
+    {
+      "item_id": "商品開発_02-W018",
+      "kind": "table_cell_outside_output",
+      "text": "競合の範囲",
+      "source_line": 366,
+      "source_quote": "| 競合の範囲 | 商品開発の方向性 | 例 |"
+    },
+    {
+      "item_id": "商品開発_02-W019",
+      "kind": "table_cell_outside_output",
+      "text": "商品開発の方向性",
+      "source_line": 366,
+      "source_quote": "| 競合の範囲 | 商品開発の方向性 | 例 |"
+    },
+    {
+      "item_id": "商品開発_02-W020",
+      "kind": "table_cell_outside_output",
+      "text": "例",
+      "source_line": 366,
+      "source_quote": "| 競合の範囲 | 商品開発の方向性 | 例 |"
+    },
+    {
+      "item_id": "商品開発_02-W021",
+      "kind": "table_cell_outside_output",
+      "text": "同じ商品カテゴリに絞る",
+      "source_line": 368,
+      "source_quote": "| 同じ商品カテゴリに絞る | そのカテゴリ内で勝てる商品を開発する | 「肩こりを解消したい」の競合を枕に絞る → 枕を開発する |"
+    },
+    {
+      "item_id": "商品開発_02-W022",
+      "kind": "table_cell_outside_output",
+      "text": "そのカテゴリ内で勝てる商品を開発する",
+      "source_line": 368,
+      "source_quote": "| 同じ商品カテゴリに絞る | そのカテゴリ内で勝てる商品を開発する | 「肩こりを解消したい」の競合を枕に絞る → 枕を開発する |"
+    },
+    {
+      "item_id": "商品開発_02-W023",
+      "kind": "table_cell_outside_output",
+      "text": "「肩こりを解消したい」の競合を枕に絞る → 枕を開発する",
+      "source_line": 368,
+      "source_quote": "| 同じ商品カテゴリに絞る | そのカテゴリ内で勝てる商品を開発する | 「肩こりを解消したい」の競合を枕に絞る → 枕を開発する |"
+    },
+    {
+      "item_id": "商品開発_02-W024",
+      "kind": "table_cell_outside_output",
+      "text": "多岐にわたる競合を含める",
+      "source_line": 369,
+      "source_quote": "| 多岐にわたる競合を含める | 顕在欲求を満たす商品・サービス全般を開発の対象とする | 「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する |"
+    },
+    {
+      "item_id": "商品開発_02-W025",
+      "kind": "table_cell_outside_output",
+      "text": "顕在欲求を満たす商品・サービス全般を開発の対象とする",
+      "source_line": 369,
+      "source_quote": "| 多岐にわたる競合を含める | 顕在欲求を満たす商品・サービス全般を開発の対象とする | 「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する |"
+    },
+    {
+      "item_id": "商品開発_02-W026",
+      "kind": "table_cell_outside_output",
+      "text": "「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する",
+      "source_line": 369,
+      "source_quote": "| 多岐にわたる競合を含める | 顕在欲求を満たす商品・サービス全般を開発の対象とする | 「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する |"
+    },
+    {
+      "item_id": "商品開発_02-W027",
+      "kind": "requirement_outside_output",
+      "text": "| 多岐にわたる競合を含める | 顕在欲求を満たす商品・サービス全般を開発の対象とする | 「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する |",
+      "source_line": 369,
+      "source_quote": "| 多岐にわたる競合を含める | 顕在欲求を満たす商品・サービス全般を開発の対象とする | 「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する |"
+    },
+    {
+      "item_id": "商品開発_02-W028",
+      "kind": "heading_outside_output",
+      "text": "### 内容",
+      "source_line": 371,
+      "source_quote": "### 内容"
+    },
+    {
+      "item_id": "商品開発_02-W029",
+      "kind": "bullet_outside_output",
+      "text": "- 同カテゴリ競合商品：同じ商品カテゴリに属する他社商品",
+      "source_line": 375,
+      "source_quote": "- 同カテゴリ競合商品：同じ商品カテゴリに属する他社商品"
+    },
+    {
+      "item_id": "商品開発_02-W030",
+      "kind": "bullet_outside_output",
+      "text": "- 異カテゴリ競合：異なるカテゴリだが同じ顕在欲求を満たす商品・サービス",
+      "source_line": 376,
+      "source_quote": "- 異カテゴリ競合：異なるカテゴリだが同じ顕在欲求を満たす商品・サービス"
+    },
+    {
+      "item_id": "商品開発_02-W031",
+      "kind": "bullet_outside_output",
+      "text": "- 代替手段：商品ではない解決方法（行動変容、外注、我慢など）",
+      "source_line": 377,
+      "source_quote": "- 代替手段：商品ではない解決方法（行動変容、外注、我慢など）"
+    },
+    {
+      "item_id": "商品開発_02-W032",
+      "kind": "bullet_outside_output",
+      "text": "- 「何もしない」：常に存在する選択肢",
+      "source_line": 378,
+      "source_quote": "- 「何もしない」：常に存在する選択肢"
+    },
+    {
+      "item_id": "商品開発_02-W033",
+      "kind": "requirement_outside_output",
+      "text": "判定タスク記述要件（横断原則§7・knowledge_構築編共通.md）：各選択肢を同カテゴリ競合商品／異カテゴリ競合／代替手段／何もしないの4区分に分類する。(a) 帰属先特定＝分類対象は洗い出した各選択肢で自明（要件不要）。(b) 境界ケース＝正例：整体（サービス）で肩こりを解消＝異なるカテゴリだが同じ顕在欲求→異カテゴリ競合。負例：ストレッチ（自力の行動変容）を「異カテゴリ競合」に入れるのは誤り＝商品・サービスではない解決方法のため代替手段に入れる。(c) 迷った時のデフォルト＝同じ顕在欲求を満たすが区分の判別に迷う選択肢は、範囲から外さず競合として含める（漏れなく網羅する品質深化要件に従う）。区分は、いちばん近いものに仮に決める（異カテゴリ競合か代替手段かで迷う時は、上の負例のとおり、商品・サービスとして買えるものなら異カテゴリ競合、買うものでない解決方法なら代替手段）。全体マップに「区分に迷った点」を書き添え、第3章ではその仮の区分のまま調べる。",
+      "source_line": 382,
+      "source_quote": "**判定タスク記述要件（横断原則§7・`knowledge_構築編共通.md`）**：各選択肢を同カテゴリ競合商品／異カテゴリ競合／代替手段／何もしないの4区分に分類する。(a) 帰属先特定＝分類対象は洗い出した各選択肢で自明（要件不要）。(b) 境界ケース＝正例：整体（サービス）で肩こりを解消＝異なるカテゴリだが同じ顕在欲求→異カテゴリ競合。負例：ストレッチ（自力の行動変容）を「異カテゴリ競合」に入れるのは誤り＝商品・サービスではない解決方法のため代替手段に入れる。(c) 迷った時のデフォルト＝同じ顕在欲求を満たすが区分の判別に迷う選択肢は、範囲から外さず競合として含める（漏れなく網羅する品質深化要件に従う）。区分は、いちばん近いものに仮に決める（異カテゴリ競合か代替手段かで迷う時は、上の負例のとおり、商品・サービスとして買えるものなら異カテゴリ競合、買うものでない解決方法なら代替手段）。全体マップに「区分に迷った点」を書き添え、第3章ではその仮の区分のまま調べる。"
+    },
+    {
+      "item_id": "商品開発_02-W034",
+      "kind": "heading_outside_output",
+      "text": "### 品質深化要件",
+      "source_line": 386,
+      "source_quote": "### 品質深化要件"
+    },
+    {
+      "item_id": "商品開発_02-W035",
+      "kind": "bullet_outside_output",
+      "text": "- 競合選択肢を同カテゴリ競合商品・異カテゴリ競合・代替手段・何もしないの全カテゴリで列挙する。",
+      "source_line": 388,
+      "source_quote": "- 競合選択肢を同カテゴリ競合商品・異カテゴリ競合・代替手段・何もしないの全カテゴリで列挙する。"
+    },
+    {
+      "item_id": "商品開発_02-W036",
+      "kind": "bullet_outside_output",
+      "text": "- 各選択肢が「同じ顕在欲求を別の方法で満たす」関係にあることを明記する。",
+      "source_line": 389,
+      "source_quote": "- 各選択肢が「同じ顕在欲求を別の方法で満たす」関係にあることを明記する。"
+    },
+    {
+      "item_id": "商品開発_02-W037",
+      "kind": "requirement_detail_outside_output",
+      "text": "- 競合の範囲定義が商品開発全体の方向性を決定づけるため、漏れなく網羅する",
+      "source_line": 390,
+      "source_quote": "- 競合の範囲定義が商品開発全体の方向性を決定づけるため、漏れなく網羅する"
+    }
+  ],
+  "excluded_not_made_now": [],
+  "excluded_other_artifact": [],
+  "artifact_match_note": "ファイル名から成果物を一意に特定できませんでした（候補 0 件）。全成果物を返します。判定側は heading を読んで担当分を選んでください。"
+}

@@ -1,4 +1,4 @@
-<!-- IMT-MEMORY v=2026-11-30_1526 -->
+<!-- IMT-MEMORY v=2026-11-30_2044 -->
 ---
 name: Claude Code固有ルール
 description: Claude Code環境での動作ルール（並列リサーチ・データ参照・成果物引き継ぎ・URL直接取得）

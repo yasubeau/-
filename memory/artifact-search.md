@@ -1,4 +1,4 @@
-<!-- IMT-MEMORY v=2026-11-30_1526 -->
+<!-- IMT-MEMORY v=2026-11-30_2044 -->
 ---
 name: hybrid_search の運用
 description: 過去成果物・データの意味検索ツールの使い方と運用ルール

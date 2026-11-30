@@ -25,3 +25,9 @@
 /.claude/skills/imt-*/
 /.claude/agents/imt-tanto.md
 # IMT-GITIGNORE-END
+
+# 会話のやりとりの記録（貼られた文字列がそのまま残るので GitHub に上げない）
+/.imt-meta/tmp/packs/turns.jsonl
+/.imt-meta/tmp/packs/agent_events.jsonl
+/.imt-meta/tmp/packs/.sealed/.imt-meta%2Ftmp%2Fpacks%2Fturns.jsonl
+/.imt-meta/tmp/packs/.sealed/.imt-meta%2Ftmp%2Fpacks%2Fagent_events.jsonl

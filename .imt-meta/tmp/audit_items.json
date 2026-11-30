@@ -1,595 +1,319 @@
 {
-  "chapter_key": "商品開発_01",
-  "artifact_key": "商品開発_01_1",
+  "chapter_key": "商品開発_02",
+  "artifact_key": "商品開発_02_1",
   "artifact": "### 成果物",
   "counts": {
-    "artifact_items": 15,
-    "chapter_wide_requirements": 82,
+    "artifact_items": 14,
+    "chapter_wide_requirements": 37,
     "duplicated_removed": 0
   },
-  "total": 97,
+  "total": 51,
   "items": [
     {
-      "item_id": "商品開発_01_1-001",
+      "item_id": "商品開発_02_1-001",
       "kind": "table_column",
       "text": "成果物（ファイル名）",
-      "source_line": 272
+      "source_line": 399
     },
     {
-      "item_id": "商品開発_01_1-002",
+      "item_id": "商品開発_02_1-002",
       "kind": "table_column",
       "text": "主役",
-      "source_line": 272
+      "source_line": 399
     },
     {
-      "item_id": "商品開発_01_1-003",
+      "item_id": "商品開発_02_1-003",
       "kind": "table_column",
       "text": "主役を分ける単位",
-      "source_line": 272
+      "source_line": 399
     },
     {
-      "item_id": "商品開発_01_1-004",
+      "item_id": "商品開発_02_1-004",
       "kind": "table_column",
       "text": "利用者が確かめること",
-      "source_line": 272
+      "source_line": 399
     },
     {
-      "item_id": "商品開発_01_1-005",
+      "item_id": "商品開発_02_1-005",
       "kind": "table_value",
-      "text": "メイン顕在欲求（商品開発編_第1章_メイン顕在欲求_{商品名}.html）",
-      "source_line": 274
+      "text": "競合の範囲（商品開発編_第2章_競合の範囲_{商品名}.html）",
+      "source_line": 401
     },
     {
-      "item_id": "商品開発_01_1-006",
+      "item_id": "商品開発_02_1-006",
       "kind": "table_value",
-      "text": "メイン顕在欲求と、背後の潜在欲求",
-      "source_line": 274
+      "text": "メイン顕在欲求を満たす選択肢の全体と、調べる範囲",
+      "source_line": 401
     },
     {
-      "item_id": "商品開発_01_1-007",
+      "item_id": "商品開発_02_1-007",
       "kind": "table_value",
-      "text": "欲求1つずつ",
-      "source_line": 274
+      "text": "選択肢1つずつ",
+      "source_line": 401
     },
     {
-      "item_id": "商品開発_01_1-008",
+      "item_id": "商品開発_02_1-008",
       "kind": "table_value",
-      "text": "この欲求で商品を作ってよいか",
-      "source_line": 274
+      "text": "選択肢に抜けが無いか。調べる範囲がこれでよいか",
+      "source_line": 401
     },
     {
-      "item_id": "商品開発_01_1-009",
+      "item_id": "商品開発_02_1-009",
       "kind": "line",
-      "text": "- メイン顕在欲求（背後の潜在欲求を併記）",
-      "source_line": 266
+      "text": "- 競合選択肢の全体マップ（同カテゴリ競合商品・異カテゴリ競合・代替手段・何もしない）",
+      "source_line": 394
     },
     {
-      "item_id": "商品開発_01_1-010",
+      "item_id": "商品開発_02_1-010",
       "kind": "line",
-      "text": "- サンプル商品を使用した場合：サンプル商品のベネフィットツリーと、抽出された顕在欲求の一覧",
-      "source_line": 267
+      "text": "- 競合の範囲定義（どこまでを調査・比較対象とするか）",
+      "source_line": 395
     },
     {
-      "item_id": "商品開発_01_1-011",
-      "kind": "line",
-      "text": "- 属性先行型を使用した場合：見込み客の属性整理、生活文脈の調査結果、発見された未充足欲求の一覧",
-      "source_line": 268
-    },
-    {
-      "item_id": "商品開発_01_1-012",
+      "item_id": "商品開発_02_1-011",
       "kind": "line",
       "text": "成果物の定義（成果物を作る前に、get_chapter_content(area: \"商品開発\") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
-      "source_line": 270
+      "source_line": 397
     },
     {
-      "item_id": "商品開発_01_1-013",
+      "item_id": "商品開発_02_1-012",
       "kind": "line",
       "text": ":::hint",
-      "source_line": 276
+      "source_line": 403
     },
     {
-      "item_id": "商品開発_01_1-014",
+      "item_id": "商品開発_02_1-013",
       "kind": "line",
-      "text": "💡 顕在欲求が決まった。次の章では「その欲求を満たすために見込み客が検討する選択肢」の全体像を把握する。競合の範囲をどう設定するかで、開発する商品の方向性が決まる。",
-      "source_line": 277
+      "text": "💡 競合の範囲が決まった。次の章ではその範囲内の競合を実際に調査する。",
+      "source_line": 404
     },
     {
-      "item_id": "商品開発_01_1-015",
+      "item_id": "商品開発_02_1-014",
       "kind": "line",
       "text": ":::",
-      "source_line": 278
+      "source_line": 405
     },
     {
-      "item_id": "商品開発_01-W001",
+      "item_id": "商品開発_02-W001",
       "kind": "heading_outside_output",
-      "text": "## 第1章：顕在欲求を特定する",
-      "source_line": 129
+      "text": "## 第2章：競合の範囲を定義する",
+      "source_line": 344
     },
     {
-      "item_id": "商品開発_01-W002",
+      "item_id": "商品開発_02-W002",
       "kind": "heading_outside_output",
       "text": "### この章の目的",
-      "source_line": 131
+      "source_line": 346
     },
     {
-      "item_id": "商品開発_01-W003",
-      "kind": "table_cell_outside_output",
-      "text": "出発点",
-      "source_line": 137
-    },
-    {
-      "item_id": "商品開発_01-W004",
-      "kind": "table_cell_outside_output",
-      "text": "ルート",
-      "source_line": 137
-    },
-    {
-      "item_id": "商品開発_01-W005",
-      "kind": "table_cell_outside_output",
-      "text": "応えたい顕在欲求が既にある",
-      "source_line": 139
-    },
-    {
-      "item_id": "商品開発_01-W006",
-      "kind": "table_cell_outside_output",
-      "text": "2条件で検証して確定する",
-      "source_line": 139
-    },
-    {
-      "item_id": "商品開発_01-W007",
-      "kind": "table_cell_outside_output",
-      "text": "市場やカテゴリはあるが顕在欲求が不明",
-      "source_line": 140
-    },
-    {
-      "item_id": "商品開発_01-W008",
-      "kind": "table_cell_outside_output",
-      "text": "サンプル商品から顕在欲求を発見する",
-      "source_line": 140
-    },
-    {
-      "item_id": "商品開発_01-W009",
-      "kind": "table_cell_outside_output",
-      "text": "見込み客の属性（地域・客層等）だけが決まっている",
-      "source_line": 141
-    },
-    {
-      "item_id": "商品開発_01-W010",
-      "kind": "table_cell_outside_output",
-      "text": "見込み客への直接調査で顕在欲求を発見する",
-      "source_line": 141
-    },
-    {
-      "item_id": "商品開発_01-W011",
+      "item_id": "商品開発_02-W003",
       "kind": "heading_outside_output",
       "text": "### この章のインプット",
-      "source_line": 145
+      "source_line": 350
     },
     {
-      "item_id": "商品開発_01-W012",
+      "item_id": "商品開発_02-W004",
       "kind": "table_cell_outside_output",
       "text": "出どころ",
-      "source_line": 147
+      "source_line": 352
     },
     {
-      "item_id": "商品開発_01-W013",
+      "item_id": "商品開発_02-W005",
       "kind": "table_cell_outside_output",
       "text": "受け取るもの",
-      "source_line": 147
+      "source_line": 352
     },
     {
-      "item_id": "商品開発_01-W014",
+      "item_id": "商品開発_02-W006",
       "kind": "table_cell_outside_output",
       "text": "この章での使い方",
-      "source_line": 147
+      "source_line": 352
     },
     {
-      "item_id": "商品開発_01-W015",
+      "item_id": "商品開発_02-W007",
       "kind": "table_cell_outside_output",
-      "text": "利用者",
-      "source_line": 149
+      "text": "第1章",
+      "source_line": 354
     },
     {
-      "item_id": "商品開発_01-W016",
+      "item_id": "商品開発_02-W008",
       "kind": "table_cell_outside_output",
-      "text": "出発点（応えたい顕在欲求／参入したい市場・カテゴリ／見込み客の属性のいずれか）",
-      "source_line": 149
+      "text": "メイン顕在欲求",
+      "source_line": 354
     },
     {
-      "item_id": "商品開発_01-W017",
+      "item_id": "商品開発_02-W009",
       "kind": "table_cell_outside_output",
-      "text": "どのルートで顕在欲求を特定するかを決める",
-      "source_line": 149
+      "text": "競合の範囲を定義する起点",
+      "source_line": 354
     },
     {
-      "item_id": "商品開発_01-W018",
+      "item_id": "商品開発_02-W010",
       "kind": "table_cell_outside_output",
-      "text": "外部から取得",
-      "source_line": 150
+      "text": "第1章（下調べをした時）",
+      "source_line": 355
     },
     {
-      "item_id": "商品開発_01-W019",
+      "item_id": "商品開発_02-W011",
       "kind": "table_cell_outside_output",
-      "text": "サンプル商品（その市場で既に販売されている既存商品）",
-      "source_line": 150
+      "text": "下調べで集めた商品と声",
+      "source_line": 355
     },
     {
-      "item_id": "商品開発_01-W020",
+      "item_id": "商品開発_02-W012",
       "kind": "table_cell_outside_output",
-      "text": "機能一覧からベネフィットを展開して顕在欲求を抜き出す（市場先行のルート）",
-      "source_line": 150
+      "text": "選択肢を洗い出す材料にする",
+      "source_line": 355
     },
     {
-      "item_id": "商品開発_01-W021",
+      "item_id": "商品開発_02-W013",
       "kind": "table_cell_outside_output",
-      "text": "見込み客への直接調査（インタビュー・観察・地域の声・既存サービスの利用状況）",
-      "source_line": 151
+      "text": "理論編",
+      "source_line": 356
     },
     {
-      "item_id": "商品開発_01-W022",
+      "item_id": "商品開発_02-W014",
       "kind": "table_cell_outside_output",
-      "text": "生活文脈を把握して困りごとを集める（属性先行のルート）",
-      "source_line": 151
+      "text": "競合の定義（同じ顕在欲求を満たすために検討しうる全ての選択肢）",
+      "source_line": 356
     },
     {
-      "item_id": "商品開発_01-W023",
+      "item_id": "商品開発_02-W015",
       "kind": "table_cell_outside_output",
-      "text": "レビュー・SNS・アンケート等の実際の声",
-      "source_line": 152
+      "text": "この定義に従って選択肢を洗い出す",
+      "source_line": 356
     },
     {
-      "item_id": "商品開発_01-W024",
-      "kind": "table_cell_outside_output",
-      "text": "不満・不便が実在するかの裏付け（推測で判定しない）",
-      "source_line": 152
-    },
-    {
-      "item_id": "商品開発_01-W025",
+      "item_id": "商品開発_02-W016",
       "kind": "heading_outside_output",
-      "text": "### 顕在欲求が分かっている場合",
-      "source_line": 154
+      "text": "### なぜ範囲の定義が重要か",
+      "source_line": 358
     },
     {
-      "item_id": "商品開発_01-W026",
+      "item_id": "商品開発_02-W017",
       "kind": "heading_outside_output",
-      "text": "#### 条件A：欲求として成立しているか",
-      "source_line": 158
+      "text": "### 競合の範囲が商品開発の方向性を決める",
+      "source_line": 362
     },
     {
-      "item_id": "商品開発_01-W027",
-      "kind": "bullet_outside_output",
-      "text": "- 主語が見込み客である：「この商品は〇〇できる」は商品側の話であり、欲求ではない。「見込み客が〇〇したい」でなければならない。",
-      "source_line": 162
-    },
-    {
-      "item_id": "商品開発_01-W028",
-      "kind": "bullet_outside_output",
-      "text": "- 「〜したい」で表現できる：「ゴミ箱のニオイが臭い」は状態の描写であり欲求ではない。「ゴミ箱のニオイへの嫌悪感をなくしたい」なら欲求として成立する。",
-      "source_line": 163
-    },
-    {
-      "item_id": "商品開発_01-W029",
-      "kind": "bullet_outside_output",
-      "text": "- 具体的な手段を含まない：「センサー式ゴミ箱が欲しい」は手段の指定であり欲求ではない。ただし、自社が解決しうる範囲を示す語（「ゴミ箱の」等）は含めてよい。これがないと「ニオイへの嫌悪感をなくしたい」だけでは範囲が広すぎて機能しない。",
-      "source_line": 164
-    },
-    {
-      "item_id": "商品開発_01-W030",
+      "item_id": "商品開発_02-W018",
       "kind": "table_cell_outside_output",
-      "text": "判定",
-      "source_line": 166
+      "text": "競合の範囲",
+      "source_line": 366
     },
     {
-      "item_id": "商品開発_01-W031",
+      "item_id": "商品開発_02-W019",
       "kind": "table_cell_outside_output",
-      "text": "表現",
-      "source_line": 166
+      "text": "商品開発の方向性",
+      "source_line": 366
     },
     {
-      "item_id": "商品開発_01-W032",
+      "item_id": "商品開発_02-W020",
       "kind": "table_cell_outside_output",
-      "text": "理由",
-      "source_line": 166
+      "text": "例",
+      "source_line": 366
     },
     {
-      "item_id": "商品開発_01-W033",
+      "item_id": "商品開発_02-W021",
       "kind": "table_cell_outside_output",
-      "text": "✗",
-      "source_line": 168
+      "text": "同じ商品カテゴリに絞る",
+      "source_line": 368
     },
     {
-      "item_id": "商品開発_01-W034",
+      "item_id": "商品開発_02-W022",
       "kind": "table_cell_outside_output",
-      "text": "センサー式ゴミ箱が欲しい",
-      "source_line": 168
+      "text": "そのカテゴリ内で勝てる商品を開発する",
+      "source_line": 368
     },
     {
-      "item_id": "商品開発_01-W035",
+      "item_id": "商品開発_02-W023",
       "kind": "table_cell_outside_output",
-      "text": "具体的な商品カテゴリ（手段）が入っている",
-      "source_line": 168
+      "text": "「肩こりを解消したい」の競合を枕に絞る → 枕を開発する",
+      "source_line": 368
     },
     {
-      "item_id": "商品開発_01-W036",
+      "item_id": "商品開発_02-W024",
       "kind": "table_cell_outside_output",
-      "text": "ゴミ箱のニオイ対策をしたい",
-      "source_line": 169
+      "text": "多岐にわたる競合を含める",
+      "source_line": 369
     },
     {
-      "item_id": "商品開発_01-W037",
+      "item_id": "商品開発_02-W025",
       "kind": "table_cell_outside_output",
-      "text": "「対策」という手段が入っている",
-      "source_line": 169
+      "text": "顕在欲求を満たす商品・サービス全般を開発の対象とする",
+      "source_line": 369
     },
     {
-      "item_id": "商品開発_01-W038",
+      "item_id": "商品開発_02-W026",
       "kind": "table_cell_outside_output",
-      "text": "ゴミ箱のニオイが臭い",
-      "source_line": 170
+      "text": "「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する",
+      "source_line": 369
     },
     {
-      "item_id": "商品開発_01-W039",
-      "kind": "table_cell_outside_output",
-      "text": "状態の描写であり、「〜したい」で表現されていない",
-      "source_line": 170
+      "item_id": "商品開発_02-W027",
+      "kind": "requirement_outside_output",
+      "text": "| 多岐にわたる競合を含める | 顕在欲求を満たす商品・サービス全般を開発の対象とする | 「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する |",
+      "source_line": 369
     },
     {
-      "item_id": "商品開発_01-W040",
-      "kind": "table_cell_outside_output",
-      "text": "○",
-      "source_line": 171
-    },
-    {
-      "item_id": "商品開発_01-W041",
-      "kind": "table_cell_outside_output",
-      "text": "ゴミ箱のニオイへの嫌悪感をなくしたい",
-      "source_line": 171
-    },
-    {
-      "item_id": "商品開発_01-W042",
-      "kind": "table_cell_outside_output",
-      "text": "主語は見込み客、「〜したい」で表現、手段を含まない",
-      "source_line": 171
-    },
-    {
-      "item_id": "商品開発_01-W043",
+      "item_id": "商品開発_02-W028",
       "kind": "heading_outside_output",
-      "text": "#### 条件B：人が分かれる粒度であるか",
-      "source_line": 175
+      "text": "### 内容",
+      "source_line": 371
     },
     {
-      "item_id": "商品開発_01-W044",
+      "item_id": "商品開発_02-W029",
       "kind": "bullet_outside_output",
-      "text": "- 粗すぎる例：「快適に暮らしたい」→ ほぼ全員が持つ欲求で、持たない人がいない。友人に「実は快適に暮らしたいんだよね」と言っても会話として不自然（＝潜在欲求であり、顕在欲求ではない）。",
-      "source_line": 179
+      "text": "- 同カテゴリ競合商品：同じ商品カテゴリに属する他社商品",
+      "source_line": 375
     },
     {
-      "item_id": "商品開発_01-W045",
+      "item_id": "商品開発_02-W030",
       "kind": "bullet_outside_output",
-      "text": "- 細かすぎる例：「朝のキッチンを爽やかにしたい」→ 場面が限定されすぎて対象者が極端に少ない。",
-      "source_line": 180
+      "text": "- 異カテゴリ競合：異なるカテゴリだが同じ顕在欲求を満たす商品・サービス",
+      "source_line": 376
     },
     {
-      "item_id": "商品開発_01-W046",
+      "item_id": "商品開発_02-W031",
       "kind": "bullet_outside_output",
-      "text": "- 適切な例：「ゴミ箱のニオイへの嫌悪感をなくしたい」→ 持つ人と持たない人が分かれる。友人に「ゴミ箱のニオイが本当に嫌で何とかしたいんだよね」と言える具体性がある。",
-      "source_line": 181
+      "text": "- 代替手段：商品ではない解決方法（行動変容、外注、我慢など）",
+      "source_line": 377
     },
     {
-      "item_id": "商品開発_01-W047",
-      "kind": "heading_outside_output",
-      "text": "### 顕在欲求が分からない場合",
-      "source_line": 191
-    },
-    {
-      "item_id": "商品開発_01-W048",
+      "item_id": "商品開発_02-W032",
       "kind": "bullet_outside_output",
-      "text": "1. サンプル商品の機能一覧を作成する",
-      "source_line": 195
+      "text": "- 「何もしない」：常に存在する選択肢",
+      "source_line": 378
     },
     {
-      "item_id": "商品開発_01-W049",
-      "kind": "requirement_detail_outside_output",
-      "text": "2. 各機能からベネフィットを5層構造で展開する",
-      "source_line": 196
+      "item_id": "商品開発_02-W033",
+      "kind": "requirement_outside_output",
+      "text": "判定タスク記述要件（横断原則§7・knowledge_構築編共通.md）：各選択肢を同カテゴリ競合商品／異カテゴリ競合／代替手段／何もしないの4区分に分類する。(a) 帰属先特定＝分類対象は洗い出した各選択肢で自明（要件不要）。(b) 境界ケース＝正例：整体（サービス）で肩こりを解消＝異なるカテゴリだが同じ顕在欲求→異カテゴリ競合。負例：ストレッチ（自力の行動変容）を「異カテゴリ競合」に入れるのは誤り＝商品・サービスではない解決方法のため代替手段に入れる。(c) 迷った時のデフォルト＝同じ顕在欲求を満たすが区分の判別に迷う選択肢は、範囲から外さず競合として含める（漏れなく網羅する品質深化要件に従う）。区分は、いちばん近いものに仮に決める（異カテゴリ競合か代替手段かで迷う時は、上の負例のとおり、商品・サービスとして買えるものなら異カテゴリ競合、買うものでない解決方法なら代替手段）。全体マップに「区分に迷った点」を書き添え、第3章ではその仮の区分のまま調べる。",
+      "source_line": 382
     },
     {
-      "item_id": "商品開発_01-W050",
-      "kind": "requirement_detail_outside_output",
-      "text": "3. ベネフィットツリーの上端（階層4〜5）から顕在欲求を抽出する",
-      "source_line": 197
-    },
-    {
-      "item_id": "商品開発_01-W051",
-      "kind": "requirement_detail_outside_output",
-      "text": "4. 抽出された顕在欲求を条件A・Bで検証する",
-      "source_line": 198
-    },
-    {
-      "item_id": "商品開発_01-W052",
-      "kind": "requirement_detail_outside_output",
-      "text": "5. 検証を通過した顕在欲求の中から、メイン顕在欲求を決定する（事業判断）",
-      "source_line": 199
-    },
-    {
-      "item_id": "商品開発_01-W053",
-      "kind": "heading_outside_output",
-      "text": "### 見込み客の属性が先に決まっている場合（属性先行型）",
-      "source_line": 205
-    },
-    {
-      "item_id": "商品開発_01-W054",
-      "kind": "heading_outside_output",
-      "text": "#### ステップ1：見込み客の属性を整理する",
-      "source_line": 209
-    },
-    {
-      "item_id": "商品開発_01-W055",
-      "kind": "bullet_outside_output",
-      "text": "- 地域（商圏）：どのエリアの住民・来訪者か",
-      "source_line": 213
-    },
-    {
-      "item_id": "商品開発_01-W056",
-      "kind": "bullet_outside_output",
-      "text": "- 年齢層・性別：中心となる層はどこか",
-      "source_line": 214
-    },
-    {
-      "item_id": "商品開発_01-W057",
-      "kind": "bullet_outside_output",
-      "text": "- ライフスタイル：生活リズム、通勤手段、家族構成など",
-      "source_line": 215
-    },
-    {
-      "item_id": "商品開発_01-W058",
-      "kind": "bullet_outside_output",
-      "text": "- 生活環境：住居形態、周辺施設、気候・地理的特性など",
-      "source_line": 216
-    },
-    {
-      "item_id": "商品開発_01-W059",
-      "kind": "bullet_outside_output",
-      "text": "- 経済状況：所得水準、支出傾向",
-      "source_line": 217
-    },
-    {
-      "item_id": "商品開発_01-W060",
-      "kind": "heading_outside_output",
-      "text": "#### ステップ2：その人たちの生活文脈を調べる",
-      "source_line": 219
-    },
-    {
-      "item_id": "商品開発_01-W061",
-      "kind": "bullet_outside_output",
-      "text": "- インタビュー・ヒアリング：地域の住民や商店主に直接話を聞く",
-      "source_line": 223
-    },
-    {
-      "item_id": "商品開発_01-W062",
-      "kind": "bullet_outside_output",
-      "text": "- 観察：実際にその地域を歩き、人の流れ・行動・時間帯ごとの変化を観察する",
-      "source_line": 224
-    },
-    {
-      "item_id": "商品開発_01-W063",
-      "kind": "bullet_outside_output",
-      "text": "- 地域の声の収集：地域のSNSグループ、口コミサイト、自治体の声、商工会の情報などから困りごとや要望を集める",
-      "source_line": 225
-    },
-    {
-      "item_id": "商品開発_01-W064",
-      "kind": "bullet_outside_output",
-      "text": "- 既存サービスの利用状況：その地域で使われている・使われていないサービスを調べる",
-      "source_line": 226
-    },
-    {
-      "item_id": "商品開発_01-W065",
-      "kind": "bullet_outside_output",
-      "text": "- この人たちは何に困っているか",
-      "source_line": 230
-    },
-    {
-      "item_id": "商品開発_01-W066",
-      "kind": "bullet_outside_output",
-      "text": "- 何を面倒に感じているか",
-      "source_line": 231
-    },
-    {
-      "item_id": "商品開発_01-W067",
-      "kind": "bullet_outside_output",
-      "text": "- 何があれば嬉しいか",
-      "source_line": 232
-    },
-    {
-      "item_id": "商品開発_01-W068",
-      "kind": "bullet_outside_output",
-      "text": "- 何が足りない・不便だと思っているか",
-      "source_line": 233
-    },
-    {
-      "item_id": "商品開発_01-W069",
-      "kind": "heading_outside_output",
-      "text": "#### ステップ3：未充足の欲求を発見する",
-      "source_line": 235
-    },
-    {
-      "item_id": "商品開発_01-W070",
-      "kind": "bullet_outside_output",
-      "text": "- 判定質問: その欲求を満たす既存の選択肢が市場に存在するかではなく、「既存の選択肢を使っているその属性の人たちに、不満・不便が残っているか」で判別する。既存選択肢が存在しても、不満・不便の声が実在すれば未充足とする（改善・差別化型の商品機会を種として残す）",
-      "source_line": 240
-    },
-    {
-      "item_id": "商品開発_01-W071",
-      "kind": "bullet_outside_output",
-      "text": "- 裏付け必須（推測禁止）: 不満・不便の実在は、レビュー・SNS・アンケート等の実際の声で裏付ける。「不満があるはず」という推測だけで未充足に分けない（裏付けの声を1件も示せない欲求は充足済みとして扱う）",
-      "source_line": 241
-    },
-    {
-      "item_id": "商品開発_01-W072",
-      "kind": "requirement_detail_outside_output",
-      "text": "- 境界ケース: 正例＝「買い物の運搬」に応えるネットスーパーがあっても「配達枠が取れない」「重い物は頼みにくい」のレビューが実在→未充足。負例＝既存選択肢への不満の声が見つからないのに「もっと便利にできそうだから」で未充足にするのは誤り（声の裏付けがない＝充足済み）",
-      "source_line": 242
-    },
-    {
-      "item_id": "商品開発_01-W073",
-      "kind": "requirement_detail_outside_output",
-      "text": "- 迷った時のデフォルト: 不満の声が実在するか判別しきれない場合は充足済み側に置く（過剰採用は後段の条件A・条件B・ポジショニング4条件で検出できるが、裏付けのない種は後段の検証コストを浪費するため入口で絞る）",
-      "source_line": 243
-    },
-    {
-      "item_id": "商品開発_01-W074",
-      "kind": "requirement_detail_outside_output",
-      "text": "- 各欲求を「〜したい」の形で言語化する",
-      "source_line": 245
-    },
-    {
-      "item_id": "商品開発_01-W075",
-      "kind": "requirement_detail_outside_output",
-      "text": "- 既存の選択肢で満たされている欲求と、満たされていない欲求を分ける",
-      "source_line": 246
-    },
-    {
-      "item_id": "商品開発_01-W076",
-      "kind": "requirement_detail_outside_output",
-      "text": "- 未充足の欲求の中から、事業として応えられそうなものを候補にする",
-      "source_line": 247
-    },
-    {
-      "item_id": "商品開発_01-W077",
-      "kind": "heading_outside_output",
-      "text": "#### ステップ4：顕在欲求として検証し、メイン顕在欲求を決定する",
-      "source_line": 249
-    },
-    {
-      "item_id": "商品開発_01-W078",
+      "item_id": "商品開発_02-W034",
       "kind": "heading_outside_output",
       "text": "### 品質深化要件",
-      "source_line": 257
+      "source_line": 386
     },
     {
-      "item_id": "商品開発_01-W079",
+      "item_id": "商品開発_02-W035",
       "kind": "bullet_outside_output",
-      "text": "- 顕在欲求の2条件チェック（条件A：欲求として成立しているか（3項目：主語が見込み客・「〜したい」の形・手段を含まない）、条件B：人が分かれる粒度か）を全候補に適用する。",
-      "source_line": 259
+      "text": "- 競合選択肢を同カテゴリ競合商品・異カテゴリ競合・代替手段・何もしないの全カテゴリで列挙する。",
+      "source_line": 388
     },
     {
-      "item_id": "商品開発_01-W080",
+      "item_id": "商品開発_02-W036",
       "kind": "bullet_outside_output",
-      "text": "- 粒度が粗すぎ・細かすぎの両方を検証する。",
-      "source_line": 260
+      "text": "- 各選択肢が「同じ顕在欲求を別の方法で満たす」関係にあることを明記する。",
+      "source_line": 389
     },
     {
-      "item_id": "商品開発_01-W081",
-      "kind": "bullet_outside_output",
-      "text": "- メイン顕在欲求の背後にある潜在欲求（LF8/非LF8・筋の通るものが複数あれば全て）を必ず併記する。",
-      "source_line": 261
-    },
-    {
-      "item_id": "商品開発_01-W082",
+      "item_id": "商品開発_02-W037",
       "kind": "requirement_detail_outside_output",
-      "text": "- 属性先行型の場合は4ステップ（属性整理→生活文脈調査→未充足欲求の発見→条件A・Bで検証）を順に実施し、見込み客への直接調査に基づいて欲求を発見すること",
-      "source_line": 262
+      "text": "- 競合の範囲定義が商品開発全体の方向性を決定づけるため、漏れなく網羅する",
+      "source_line": 390
     }
   ]
 }

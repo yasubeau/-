@@ -1,4 +1,4 @@
-<!-- IMT-MEMORY v=2026-11-30_1526 -->
+<!-- IMT-MEMORY v=2026-11-30_2044 -->
 # 設定変更の自然言語指示ルール
 
 Claude Code セッション内で、利用者の自然言語指示を `core/config_manager.py` と

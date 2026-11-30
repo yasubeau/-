@@ -1,4 +1,4 @@
-<!-- IMT-MEMORY v=2026-11-30_1526 -->
+<!-- IMT-MEMORY v=2026-11-30_2044 -->
 # 動画チャンク化ルール
 
 hybrid_search が動画ファイル（MP4 / MOV / WebM / M4V / アニメGIF）を扱う際のチャンク化規約。実装は `core/chunker/video.py`。

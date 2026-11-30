@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競合の範囲 — EC新商品｜商品開発編 第2章</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* B-2 配色パレット */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f5f4f0;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --text: #1a1a1a;
+  --text-secondary: #6b6860;
+  --text-muted: #9b978f;
+  --accent: #2563eb;
+  --accent-light: #eff4ff;
+  --accent-border: #c7d7fd;
+  --positive: #0c7a5c;
+  --positive-bg: #eef8f4;
+  --positive-border: #c4e8db;
+  --caution: #92400e;
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --negative: #dc4a22;
+  --negative-bg: #fef2ee;
+  --negative-border: #fcd5c8;
+  --accent-purple: #6d28d9;
+  --accent-purple-bg: #ede9fe;
+  --accent-purple-border: #c4b5fd;
+  --emphasis-band: #4f46e5;
+  --step-1: #eef1f6;
+  --step-2: #d5dfef;
+  --step-3: #b3c6e6;
+  --step-4: #8aa8d8;
+  --step-5: #5f83c4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+/* B-3 タイポグラフィ */
+:root {
+  --font-sans: 'Noto Sans JP', -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+h1, h2, h3, h4, th, .summary-card .label, .summary-card .sub { word-break: auto-phrase; }
+th, td, .summary-card { text-wrap: pretty; }
+
+/* B-1 ページ全体の骨格 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sec {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.sec:last-child { border-bottom: none; }
+.sec h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.sec h3 {
+  font-size: 20px;
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin: 48px 0 12px;
+}
+.sec h2 + h3 { margin-top: 24px; }
+.sec h3:first-child { margin-top: 0; }
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.report-footer {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding: 22px 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.report-footer p { margin: 0; }
+
+/* B-1 ヒーローヘッダー */
+.hero {
+  background: linear-gradient(135deg, #f8f7f4 0%, #eef0f5 50%, #f0f4ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '02';
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  font-family: var(--font-serif);
+  font-size: 220px;
+  font-weight: 600;
+  color: rgba(37,99,235,.05);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-meta span::before { content: '— '; }
+
+/* A-I-3 見出し */
+.sec h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 40px 0 8px;
+}
+.sec h2 + h4, .sec h3 + h4 { margin-top: 24px; }
+.sec h4:first-child { margin-top: 0; }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; }
+.about-card > div { margin-bottom: 18px; }
+.about-card > div:last-child { margin-bottom: 0; }
+
+/* B-4 コンテンツ要素 */
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.guide-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.guide-box h4 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.guide-box p { margin-bottom: 8px; }
+.guide-box p:last-child { margin-bottom: 0; }
+
+.prose {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.market-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+.market-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.def-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
+.def-card h4 { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+.def-card .def-body { font-size: 13px; line-height: 1.75; }
+
+/* B-5 テーブル */
+.table-container { margin-bottom: 24px; }
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafaf6; }
+tbody td {
+  min-width: 140px;
+}
+tbody td.col-fixed-vocab {
+  white-space: nowrap;
+  text-align: center;
+}
+tbody td.col-longtext {
+  min-width: 260px;
+}
+.table-wrap-sub {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.table-wrap-sub table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sub-table-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 8px; }
+
+/* B-16 コンテナ内縦スクロール固定ヘッダー */
+.table-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+@media print {
+  .table-scroll { max-height: none; overflow: visible; }
+}
+
+/* B-14 スティッキー文脈列（左固定） */
+.table-scroll thead th.col-ctx-1,
+.table-scroll tbody td.col-ctx-1 {
+  position: sticky;
+  left: 0;
+  width: 70px;
+  min-width: 70px;
+  white-space: nowrap;
+}
+.table-scroll thead th.col-ctx-2,
+.table-scroll tbody td.col-ctx-2 {
+  position: sticky;
+  left: 70px;
+  min-width: 200px;
+}
+.table-scroll tbody td.col-ctx-1,
+.table-scroll tbody td.col-ctx-2 {
+  background: var(--surface);
+  z-index: 5;
+}
+.table-scroll thead th.col-ctx-1,
+.table-scroll thead th.col-ctx-2 {
+  background: var(--surface-alt);
+  z-index: 11;
+}
+/* 固定した範囲の右端を示す罫線は、最後の文脈列に付ける（この表は2列固定） */
+.option-table thead th.col-ctx-2,
+.option-table tbody td.col-ctx-2 { border-right: 1px solid var(--border); }
+/* 表ごとの列幅 */
+.option-table td.col-kind { min-width: 170px; }
+.option-table td.col-example { min-width: 300px; }
+.option-table td.col-how { min-width: 260px; }
+
+/* A-III-1 テーブルの読み方ガイド */
+.read-guide {
+  display: grid;
+  grid-template-columns: fit-content(200px) 1fr;
+  gap: 8px 18px;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+.read-guide dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.read-guide dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* B-6 ボックス */
+.confirmed-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 24px 0;
+}
+.confirmed-box h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+.confirmed-box ul { margin: 0; padding-left: 18px; }
+.confirmed-box li { margin-bottom: 4px; }
+.confirmed-box li:last-child { margin-bottom: 0; }
+
+.box-quote {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 12px 0;
+}
+.box-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* B-7 バッジ */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 100px; white-space: nowrap; border: 1px solid; }
+.badge-positive { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+.badge-caution { background: var(--caution-bg); color: var(--caution); border-color: var(--caution-border); }
+.badge-negative { background: var(--negative-bg); color: var(--negative); border-color: var(--negative-border); }
+.badge-neutral { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.badge-kind { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+.badge-lg { min-width: 76px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-width: 2px; text-align: center; }
+
+/* B-9 サマリーグリッドカード */
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+.summary-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.summary-card .value { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--accent); }
+.summary-card .unit { font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+.summary-card .sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.summary-card.status-positive .value { color: var(--positive); }
+.summary-card.status-caution .value { color: var(--caution); }
+.summary-card.status-muted .value { color: var(--text-muted); }
+
+/* B-10 テーブルコピーボタン */
+.table-container { position: relative; }
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.table-container:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  z-index: 12;
+}
+.table-container:not(:has(.toolbar-left > *)) thead th:last-child { padding-right: 52px; }
+.table-container.is-scroll-x:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: static;
+  padding: 8px 0;
+  justify-content: flex-end;
+}
+.table-container.is-scroll-x thead th:last-child { padding-right: 16px; }
+.table-toolbar .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+  padding: 0;
+}
+.copy-btn:hover {
+  background: #fff;
+  color: var(--text);
+}
+.copy-btn.copied {
+  background: var(--positive);
+  color: #fff;
+  border-color: var(--positive);
+}
+
+/* B-13 テーブルのフィルター機能 */
+.table-toolbar .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.filter-group label { font-weight: 600; }
+.filter-group select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+tbody tr.filtered-out { display: none; }
+
+/* B-1 インプットデータ */
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.input-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.input-card .input-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.input-card .input-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.input-card .input-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 100px; border: 1px solid; }
+.input-badge.real { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.input-badge.mock { background: var(--surface); color: var(--text-secondary); border-color: var(--text-muted); border-style: dashed; }
+.input-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.input-list li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.input-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* B-17 フロート目次 */
+.is-float-band-l .container { padding-left: 36px; }
+.is-float-band-l .toc-toggle {
+  left: 0;
+  writing-mode: vertical-rl;
+  padding: 12px 6px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+.toc-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: all .15s;
+}
+.toc-toggle:hover {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.toc-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  width: 320px;
+  max-height: 80vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  overflow-y: auto;
+  display: none;
+}
+.toc-panel.open { display: block; }
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.toc-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.toc-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.toc-close:hover { background: var(--surface-alt); color: var(--text); }
+.toc-body { padding: 8px 0; }
+.toc-body details { border-bottom: 1px solid var(--border-light); }
+.toc-body details:last-child { border-bottom: none; }
+.toc-body summary {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toc-body summary::-webkit-details-marker { display: none; }
+.toc-body summary::before {
+  content: '\25B6';
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform .15s;
+}
+.toc-body details[open] > summary::before { transform: rotate(90deg); }
+.toc-body summary:hover { background: var(--surface-alt); }
+.toc-body summary.toc-active { color: var(--accent); background: var(--accent-light); }
+.toc-item {
+  display: block;
+  padding: 6px 18px 6px 36px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc-item:hover { background: var(--surface-alt); color: var(--text); }
+.toc-item.toc-active { color: var(--accent); font-weight: 600; }
+.toc-item-id {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 6px;
+}
+@media print { .toc-toggle, .toc-panel { display: none !important; } }
+
+/* B-20 定義集 サイドパネル */
+.glossary-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+.glossary-float[open] {
+  z-index: 1100;
+}
+.glossary-float__summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  user-select: none;
+  white-space: nowrap;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.glossary-float__summary::-webkit-details-marker { display: none; }
+.glossary-float__summary::marker { display: none; }
+.glossary-float__summary:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transform: translateY(-1px);
+}
+.glossary-float__label { line-height: 1; }
+.glossary-float[open] .glossary-float__body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, calc(100vw - 32px));
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid var(--border);
+  padding: 32px 28px 28px;
+  box-shadow: -16px 0 32px rgba(0,0,0,0.18);
+  z-index: 1001;
+  animation: glossary-slide-in 0.22s ease-out;
+}
+@keyframes glossary-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.glossary-float[open] .glossary-float__summary {
+  position: fixed;
+  bottom: 24px;
+  right: calc(min(480px, 100vw - 32px) + 16px);
+  z-index: 1002;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .glossary-float[open] .glossary-float__summary {
+    top: 0;
+    bottom: auto;
+    right: 0;
+    width: min(480px, calc(100vw - 32px));
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 15px 28px;
+  }
+  .glossary-float[open] .glossary-float__body { padding-top: 76px; }
+}
+.glossary-float[open] .glossary-float__label::after {
+  content: '  ✕';
+  margin-left: 4px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.glossary-float__body .guide-box { margin-bottom: 18px; }
+.glossary-float__body h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.glossary-float__body table { font-size: 13px; width: 100%; border-collapse: collapse; }
+.glossary-float__body table th,
+.glossary-float__body table td { padding: 8px 10px; vertical-align: top; line-height: 1.6; }
+@media (max-width: 640px) {
+  .glossary-float { bottom: 16px; right: 16px; }
+}
+.is-float-band-r .container { padding-right: 36px; }
+.is-float-band-r .glossary-float:not([open]) { right: 0; writing-mode: vertical-rl; }
+.is-float-band-r .glossary-float:not([open]) .glossary-float__summary,
+.is-float-band-r .modal-float {
+  right: 0;
+  writing-mode: vertical-rl;
+  padding: 14px 6px;
+  border-radius: 8px 0 0 8px;
+}
+
+/* 図（この成果物で作った部品） */
+.fig {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.fig-title { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.fig-note { font-size: 12px; color: var(--text-secondary); margin-top: 12px; line-height: 1.7; }
+.nest-outer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-alt);
+}
+.nest-outer-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.nest-inner-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.nest-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.nest-inner-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.nest-inner-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.range-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.range-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.range-cell.range-chosen { background: var(--accent-light); border-color: var(--accent-border); }
+.range-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.range-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 768px) {
+  .nest-inner-row, .range-row { grid-template-columns: 1fr; }
+}
+
+/* B-1 レスポンシブ */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .sec { padding: 32px 0; }
+  .sec h2 { font-size: 22px; }
+  .sec h3 { font-size: 18px; }
+  .sec h4 { font-size: 16px; }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { font-size: 24px; }
+  .hero-inner { padding: 0 16px; }
+  .input-grid { grid-template-columns: 1fr; }
+}
+
+/* B-1 印刷用スタイル */
+@media print {
+  body { background: #fff; }
+  .hero { padding: 32px 0 24px; }
+  .hero::before { display: none; }
+  .glossary-float { display: none !important; }
+  .table-toolbar { display: none; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  thead { display: table-header-group; }
+  thead th { position: static; }
+  tbody td.col-ctx-1, tbody td.col-ctx-2, tbody td.col-ctx-3,
+  thead th.col-ctx-1, thead th.col-ctx-2, thead th.col-ctx-3 { position: static; }
+  tr { break-inside: avoid; }
+  .sec, .guide-box, .def-card, .market-card,
+  .interpretation-comment, .confirmed-box { break-inside: avoid; }
+  .sec { padding: 24px 0; }
+}
+
+a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<button class="toc-toggle" onclick="toggleToc()">目次</button>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-header">
+    <span class="toc-header-title">目次</span>
+    <button class="toc-close" onclick="toggleToc()">&times;</button>
+  </div>
+  <div class="toc-body">
+    <details open>
+      <summary data-group="group-top">競合の範囲 — EC新商品</summary>
+      <a class="toc-item" href="#sec-summary" onclick="tocJump(event)">サマリー</a>
+      <a class="toc-item" href="#sec-about" onclick="tocJump(event)">この成果物について</a>
+      <a class="toc-item" href="#sec-background" onclick="tocJump(event)">背景にある考え方</a>
+      <a class="toc-item" href="#sec-options" onclick="tocJump(event)">欲求を満たす選択肢の全体</a>
+      <a class="toc-item" href="#sec-range" onclick="tocJump(event)">調べる範囲</a>
+      <a class="toc-item" href="#usage" onclick="tocJump(event)">活用先</a>
+      <a class="toc-item" href="#sec-input" onclick="tocJump(event)">インプットデータ</a>
+    </details>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="pill">商品開発編 第2章</div>
+    <h1>競合の範囲 — EC新商品</h1>
+    <div class="hero-meta">
+      <span>出力日: 2026-11-30</span>
+      <span>モデル: claude-opus-5[1m]</span>
+      <span>実行環境: SI v2026-11-30_2048</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="group-top">
+
+  <section class="sec" id="sec-summary">
+    <span class="section-label">SUMMARY</span>
+    <h2>サマリー</h2>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">洗い出した選択肢</div>
+        <div class="value">21<span class="unit">件</span></div>
+        <div class="sub">4つの区分すべてから</div>
+      </div>
+      <div class="summary-card status-positive">
+        <div class="label">調べる範囲に入れる</div>
+        <div class="value">12<span class="unit">件</span></div>
+        <div class="sub">同じカテゴリ6件・違うカテゴリ6件</div>
+      </div>
+      <div class="summary-card status-muted">
+        <div class="label">範囲の外に置く</div>
+        <div class="value">9<span class="unit">件</span></div>
+        <div class="sub">商品ではない解決方法7件・何もしない2件</div>
+      </div>
+    </div>
+
+    <p class="prose">第3章で誰を調べるかを決めるために、第1章で決めた欲求「寝具や座る道具が自分の体に合うかを、買う前に確かめたい」を満たす選択肢を、商品かどうかを問わず21件洗い出しました。そのうえで、日本市場に実在することと条件を確かめ、調べる範囲を12件に決めました。</p>
+
+    <div class="confirmed-box">
+      <h4>ここで確定したこと</h4>
+      <ul>
+        <li>メイン顕在欲求を満たす選択肢は21件あり、同じカテゴリの商品6件、違うカテゴリの商品やサービス6件、商品ではない解決方法7件、何もしない2件に分かれる</li>
+        <li>競合として調べる範囲を、お金を払って手に入る12件（同じカテゴリの商品と、違うカテゴリの商品やサービス）に決めた。利用者が選んだ</li>
+        <li>商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。洗い出しには残してあるので、後から範囲を広げられる</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-about">
+    <span class="section-label">ABOUT</span>
+    <h2>この成果物について</h2>
+    <div class="about-card">
+      <div>
+        <h4>この成果物は何の文書か</h4>
+        <p>第1章で決めた欲求を満たす選択肢をすべて並べ、そのうちどこまでを競合として扱うかを決めた文書です。</p>
+        <p>この章は、第1章で決めたメイン顕在欲求を受け取ります。ここで決めた範囲は、第3章が受け取ります。第3章ではこの範囲の中だけを調べ、第7章では、この範囲の中の相手に勝てる価値を定義します。範囲の外に置いたものは調べないので、範囲の決め方がそのまま、商品開発で見る世界の広さになります。</p>
+      </div>
+      <div>
+        <h4>競合は、同じカテゴリの商品だけではない</h4>
+        <p>競合とは、見込み客がメイン顕在欲求を満たすために検討しうる選択肢のすべてです。見込み客は「枕を買うか、別の枕を買うか」で迷っているのではなく、「枕を買うか、レンタルで試すか、店で計測してもらうか、レビューを読んで済ませるか、何もしないか」で迷っています。この並びに入るものが、全部競合です。</p>
+      </div>
+      <div>
+        <h4>範囲の広さが、作る商品の形を決める</h4>
+        <p>範囲を狭く取れば、そのカテゴリの中で勝てる商品を作ることになります。広く取れば、そもそもどの手段がいちばんよいかから設計できます。どちらが正しいということはなく、調べる手間と、見える世界の広さの釣り合いで決まります。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-background">
+    <h2>背景にある考え方</h2>
+
+    <h3>選択肢を4つに分ける</h3>
+    <p>洗い出した選択肢は、4つの区分に分けます。区分を分けるのは、調べ方と勝ち方が区分ごとに違うからです。同じカテゴリの商品には商品の中身で勝ち、違うカテゴリの商品やサービスには、手段ごと置き換える形で勝ちます。商品ではない解決方法と「何もしない」には、お金を払う理由を作ることで勝ちます。</p>
+
+    <div class="fig">
+      <div class="fig-title">競合の4つの区分</div>
+      <div class="nest-outer">
+        <div class="nest-outer-label">見込み客が、メイン顕在欲求を満たすために検討しうる選択肢</div>
+        <div class="nest-inner-row">
+          <div class="nest-inner">
+            <div class="nest-inner-head">同じカテゴリの商品</div>
+            <div class="nest-inner-body">同じ商品カテゴリに属する他社の商品</div>
+          </div>
+          <div class="nest-inner">
+            <div class="nest-inner-head">違うカテゴリの商品やサービス</div>
+            <div class="nest-inner-body">カテゴリは違うが、同じ欲求を満たす商品やサービス</div>
+          </div>
+          <div class="nest-inner">
+            <div class="nest-inner-head">商品ではない解決方法</div>
+            <div class="nest-inner-body">買わずに済ませる方法。自分でやる、人に頼む、我慢する</div>
+          </div>
+          <div class="nest-inner">
+            <div class="nest-inner-head">何もしない</div>
+            <div class="nest-inner-body">いつでも存在する選択肢</div>
+          </div>
+        </div>
+      </div>
+      <p class="fig-note">外側の枠が、見込み客が検討しうる選択肢の全体です。4つの区分に重なりはなく、どの選択肢もどれか1つに入ります。お金を払って手に入るのは左の2つで、右の2つは買わずに済ませる側です。</p>
+    </div>
+
+    <h3>範囲の広さと、作る商品の関係</h3>
+    <p>範囲は、左の区分だけを取るか、右まで広げるかで決まります。広げるほど調べる相手が増え、そのぶん「そもそもどの手段がよいか」から考えられるようになります。</p>
+
+    <div class="fig">
+      <div class="fig-title">範囲の広さと、作る商品の方向性</div>
+      <div class="range-row">
+        <div class="range-cell">
+          <div class="range-head">狭い：同じカテゴリだけ</div>
+          <div class="range-body">寝具と座る道具の中で勝てる商品を作る。調べる相手は少ないが、レンタルや測定サービスに客を取られている構造が見えない</div>
+        </div>
+        <div class="range-cell range-chosen">
+          <div class="range-head">今回：お金を払って手に入るもの全部</div>
+          <div class="range-body">同じカテゴリの商品に加えて、レンタル・測定サービス・オーダーメイドまでを相手にする。「買う前に確かめる」をお金で解決している手段が全部入る</div>
+        </div>
+        <div class="range-cell">
+          <div class="range-head">広い：買わずに済ませる方法まで</div>
+          <div class="range-body">レビューを読む・自作する・返品制度を使うところまで相手にする。多くの人が実際にやっている方法を置き換える設計ができるが、調べる量が最も多い</div>
+        </div>
+      </div>
+      <p class="fig-note">左へ行くほど調べる手間が小さく、右へ行くほど見える世界が広くなります。青くしたものが今回選んだ範囲です。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-options">
+    <h2>欲求を満たす選択肢の全体</h2>
+    <p class="section-desc">調べる相手を選ぶ前に、何が相手になりうるかをもれなく並べるために、メイン顕在欲求を満たす選択肢を、商品かどうかを問わず洗い出しました。確かめるのは、それぞれがメイン顕在欲求を別の方法で満たす関係にあるかと、日本市場に実在するかです。判定の物差しは「背景にある考え方」の4つの区分です。21件が集まり、そのうちお金を払って手に入るものが12件、買わずに済ませる方法が9件でした。</p>
+
+    <dl class="read-guide">
+      <dt>区分</dt><dd>「背景にある考え方」の4つの区分のどれに入るかです</dd>
+      <dt>実在するもの</dt><dd>日本市場で実際に手に入るサービス名と、その条件です。条件は各社の公表値を2026年11月30日に確認したものです</dd>
+      <dt>調べる範囲</dt><dd>「入れる」は第3章で調査する相手、「外す」は今回は調べない相手です</dd>
+    </dl>
+
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <span class="filter-group">
+            <label for="flt-kubun">区分</label>
+            <select id="flt-kubun" data-filter-key="kubun" onchange="applyFilters(this)">
+              <option value="" data-label="すべて">すべて（21件）</option>
+              <option value="same" data-label="同じカテゴリの商品">同じカテゴリの商品（6件）</option>
+              <option value="other" data-label="違うカテゴリの商品やサービス">違うカテゴリの商品やサービス（6件）</option>
+              <option value="nonproduct" data-label="商品ではない解決方法">商品ではない解決方法（7件）</option>
+              <option value="nothing" data-label="何もしない">何もしない（2件）</option>
+            </select>
+          </span>
+          <span class="filter-group">
+            <label for="flt-range">調べる範囲</label>
+            <select id="flt-range" data-filter-key="range" onchange="applyFilters(this)">
+              <option value="" data-label="すべて">すべて（21件）</option>
+              <option value="in" data-label="入れる">入れる（12件）</option>
+              <option value="out" data-label="外す">外す（9件）</option>
+            </select>
+          </span>
+        </div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="option-table" style="min-width: 1500px">
+            <thead>
+              <tr>
+                <th class="col-ctx-1">#</th>
+                <th class="col-ctx-2">選択肢</th>
+                <th>区分</th>
+                <th>実在するもの</th>
+                <th>メイン顕在欲求をどう満たすか</th>
+                <th>調べる範囲</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-kubun="same" data-range="in">
+                <td class="col-ctx-1">1</td>
+                <td class="col-ctx-2">長期のお試し期間が付いたマットレス</td>
+                <td class="col-kind">同じカテゴリの商品</td>
+                <td class="col-example">コアラマットレス（120日）、NELL（120日・受け取り後14日は返品不可）、LIMNE（120日）、エマ・スリープ（100日）、BLUEBOX 厚型（100日）</td>
+                <td class="col-how">自宅で数ヶ月使ってから、合わなければ返せる。確かめる場所が自分の寝室になる</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="same" data-range="in">
+                <td class="col-ctx-1">2</td>
+                <td class="col-ctx-2">短いお試し期間が付いた寝具</td>
+                <td class="col-kind">同じカテゴリの商品</td>
+                <td class="col-example">エアウィーヴ（30日）、マックスシェアー（30日）、BLUEBOX 薄型と枕（30日）、ヒツジのいらない枕（最大30日）</td>
+                <td class="col-how">自宅で1ヶ月試してから決められる。長期のものより期間が短く、慣れる前に判断することになる</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="same" data-range="in">
+                <td class="col-ctx-1">3</td>
+                <td class="col-ctx-2">使用期間を条件にした返金保証</td>
+                <td class="col-kind">同じカテゴリの商品</td>
+                <td class="col-example">モットン（90日使ってからの14日間だけ返品を申し込める）</td>
+                <td class="col-how">体が慣れる期間を置いてから判断させる。合わないと早く分かっても、その時点では返せない</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="same" data-range="in">
+                <td class="col-ctx-1">4</td>
+                <td class="col-ctx-2">測って作るオーダーメイド枕</td>
+                <td class="col-kind">同じカテゴリの商品</td>
+                <td class="col-example">じぶんまくら（33,000円から・店頭で測定し約1時間で作成・中材交換と高さ調整が永年無料）、ロフテー枕工房、西川（33,000円）</td>
+                <td class="col-how">買う時点で体に合わせて作るので、合うかを確かめる必要そのものが無くなる</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="same" data-range="in">
+                <td class="col-ctx-1">5</td>
+                <td class="col-ctx-2">買った後に高さを変えられる枕</td>
+                <td class="col-kind">同じカテゴリの商品</td>
+                <td class="col-example">ヒツジのいらない枕 調律（14段階）、高さ調整シートが付く枕全般</td>
+                <td class="col-how">買う前に確かめる代わりに、買った後で自分に合わせ込む</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="same" data-range="in">
+                <td class="col-ctx-1">6</td>
+                <td class="col-ctx-2">店頭で試し寝・試座できる商品</td>
+                <td class="col-kind">同じカテゴリの商品</td>
+                <td class="col-example">寝具専門店、家具店やメーカーのショールーム</td>
+                <td class="col-how">買う前に実物に寝る・座る。ただし数分間で、自宅の寝具や椅子と合わせた状態では試せない</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="other" data-range="in">
+                <td class="col-ctx-1">7</td>
+                <td class="col-ctx-2">家具のレンタルとサブスク</td>
+                <td class="col-kind">違うカテゴリの商品やサービス</td>
+                <td class="col-example">CLAS（最低利用期間なし・関東と関西の一部・一部は後から購入できる）、subsclife（3ヶ月から・新品・買い取りできる）、flect（3ヶ月から・ディノス運営）</td>
+                <td class="col-how">買わずに自宅で使って確かめ、気に入れば買う。合わなければ返して別のものに替えられる</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="other" data-range="in">
+                <td class="col-ctx-1">8</td>
+                <td class="col-ctx-2">試すことと買うことをつないだプログラム</td>
+                <td class="col-kind">違うカテゴリの商品やサービス</td>
+                <td class="col-example">CLAS の「30days」（マットレスから始まる購入前提のプログラム）</td>
+                <td class="col-how">借りて試し、そのまま買う流れを1つにまとめる。試した分の支払いが購入代金に充当される</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="other" data-range="in">
+                <td class="col-ctx-1">9</td>
+                <td class="col-ctx-2">寝具店や百貨店の計測サービス</td>
+                <td class="col-kind">違うカテゴリの商品やサービス</td>
+                <td class="col-example">寝具専門店の計測、ロフテーの計測キット（シングル16,500円・ペア33,000円）</td>
+                <td class="col-how">体を測ってもらい、合うものを人に教えてもらう。自分で試さずに答えを得る</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="other" data-range="in">
+                <td class="col-ctx-1">10</td>
+                <td class="col-ctx-2">整体・整形外科・睡眠外来での相談</td>
+                <td class="col-kind">違うカテゴリの商品やサービス</td>
+                <td class="col-example">整体院、整形外科、睡眠外来</td>
+                <td class="col-how">体の専門家に、自分の体に合うものを判断してもらう。商品そのものではなく判断を買う</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="other" data-range="in">
+                <td class="col-ctx-1">11</td>
+                <td class="col-ctx-2">寝具を導入しているホテルに泊まって試す</td>
+                <td class="col-kind">違うカテゴリの商品やサービス</td>
+                <td class="col-example">寝具ブランドを導入しているホテル、その寝具を販売している宿泊施設</td>
+                <td class="col-how">実際に一晩寝てから買う。自宅ではないが、数分の試し寝より長く試せる</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="other" data-range="in">
+                <td class="col-ctx-1">12</td>
+                <td class="col-ctx-2">中古やフリマで安く買って試す</td>
+                <td class="col-kind">違うカテゴリの商品やサービス</td>
+                <td class="col-example">メルカリ、ヤフオク、リサイクルショップ</td>
+                <td class="col-how">失う金額を小さくして試す。合えば買い直し、合わなければ売り直す</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">入れる</span></td>
+              </tr>
+              <tr data-kubun="nonproduct" data-range="out">
+                <td class="col-ctx-1">13</td>
+                <td class="col-ctx-2">レビューを大量に読んで判断する</td>
+                <td class="col-kind">商品ではない解決方法</td>
+                <td class="col-example">Amazon・楽天のレビュー、SNSの投稿、比較サイト</td>
+                <td class="col-how">自分と体型の近い人の体験を読み、自分に当てはめて判断する。お金はかからない</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+              <tr data-kubun="nonproduct" data-range="out">
+                <td class="col-ctx-1">14</td>
+                <td class="col-ctx-2">家族や友人の物を借りて試す</td>
+                <td class="col-kind">商品ではない解決方法</td>
+                <td class="col-example">実家の枕、友人宅に泊まった時の寝具</td>
+                <td class="col-how">買わずに実物を試す。ただし試せるのは、身近な人が持っているものだけ</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+              <tr data-kubun="nonproduct" data-range="out">
+                <td class="col-ctx-1">15</td>
+                <td class="col-ctx-2">タオルや座布団を重ねて自作する</td>
+                <td class="col-kind">商品ではない解決方法</td>
+                <td class="col-example">バスタオルを折って枕にする、座布団を重ねて座面の高さを変える</td>
+                <td class="col-how">自分に合う高さと硬さを先に突き止めてから、その数値で商品を選ぶ</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+              <tr data-kubun="nonproduct" data-range="out">
+                <td class="col-ctx-1">16</td>
+                <td class="col-ctx-2">返品できる売り場で買って、合わなければ返す</td>
+                <td class="col-kind">商品ではない解決方法</td>
+                <td class="col-example">Amazon の返品、ニトリの返品制度</td>
+                <td class="col-how">商品側の仕組みではなく、売り場の制度を使って試す</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+              <tr data-kubun="nonproduct" data-range="out">
+                <td class="col-ctx-1">17</td>
+                <td class="col-ctx-2">安い商品で試してから高い商品に移る</td>
+                <td class="col-kind">商品ではない解決方法</td>
+                <td class="col-example">数千円の枕で硬さの好みを確かめてから、高い枕を買う</td>
+                <td class="col-how">失敗しても痛手が小さい順に試し、好みが分かってから高いものを買う</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+              <tr data-kubun="nonproduct" data-range="out">
+                <td class="col-ctx-1">18</td>
+                <td class="col-ctx-2">体の数値から計算して選ぶ</td>
+                <td class="col-kind">商品ではない解決方法</td>
+                <td class="col-example">身長・肩幅・寝る向きから枕の高さを割り出す早見表、メーカーの選び方ページ</td>
+                <td class="col-how">試さずに、数値で当たりを付ける。試す手間も費用もかからない</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+              <tr data-kubun="nonproduct" data-range="out">
+                <td class="col-ctx-1">19</td>
+                <td class="col-ctx-2">睡眠計測アプリで、買った後に確かめる</td>
+                <td class="col-kind">商品ではない解決方法</td>
+                <td class="col-example">スマートフォンの睡眠計測アプリ、腕に着ける活動量計</td>
+                <td class="col-how">感覚ではなく記録で、合っているかを後から判断する</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+              <tr data-kubun="nothing" data-range="out">
+                <td class="col-ctx-1">20</td>
+                <td class="col-ctx-2">合わないまま使い続ける</td>
+                <td class="col-kind">何もしない</td>
+                <td class="col-example">買ったが合わなかった枕を、返さずにそのまま使う</td>
+                <td class="col-how">確かめることをあきらめる。失ったお金を取り戻せないので、使い続ける理由になる</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+              <tr data-kubun="nothing" data-range="out">
+                <td class="col-ctx-1">21</td>
+                <td class="col-ctx-2">買わずに今のものを使い続ける</td>
+                <td class="col-kind">何もしない</td>
+                <td class="col-example">今使っている枕や椅子をそのまま使う</td>
+                <td class="col-how">買う場面そのものを先送りする。確かめる必要も生じない</td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-neutral">外す</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-range">
+    <h2>調べる範囲</h2>
+    <p class="section-desc">第3章で誰を調べるかを確定するために、21件のうちどこまでを競合として扱うかを決めました。確かめるのは、範囲の中に、この欲求をお金で解決している手段が全部入っているかです。判定の物差しは「背景にある考え方」の範囲の広さと方向性の関係です。範囲は、お金を払って手に入る12件（同じカテゴリの商品6件と、違うカテゴリの商品やサービス6件）に決まりました。</p>
+
+    <div class="market-card">
+      <h4>範囲に入れるもの：同じカテゴリの商品と、違うカテゴリの商品やサービス（12件）</h4>
+      <p style="font-size:14px;color:var(--text-secondary);">利用者が3つの案の中から選びました。</p>
+      <ul style="margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.85;">
+        <li>同じカテゴリの商品6件：長期のお試し期間が付いたマットレス、短いお試し期間が付いた寝具、使用期間を条件にした返金保証、オーダーメイド枕、高さを変えられる枕、店頭で試せる商品</li>
+        <li>違うカテゴリの商品やサービス6件：家具のレンタルとサブスク、試すことと買うことをつないだプログラム、計測サービス、専門家への相談、ホテルで試す、中古で安く試す</li>
+        <li>第3章では、この12件について、提供内容・訴求の仕方・見込み客の声を調べる</li>
+        <li>第7章では、この12件に勝てる価値を定義する</li>
+      </ul>
+    </div>
+
+    <div class="market-card">
+      <h4>範囲の外に置くもの：商品ではない解決方法と、何もしない（9件）</h4>
+      <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.85;">
+        <li>商品ではない解決方法7件：レビューを読む、借りて試す、自作する、売り場の返品制度を使う、安い物から試す、数値で選ぶ、買った後にアプリで確かめる</li>
+        <li>何もしない2件：合わないまま使い続ける、買わずに今のものを使い続ける</li>
+        <li>これらは消さずに残してあります。第3章に進んだ後でも、この一覧から範囲に戻せます</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec application-section" id="usage">
+    <span class="section-label">APPLICATION</span>
+    <h2>活用先</h2>
+    <p class="prose">ここで決めた範囲を、2つの工程が受け取ります。</p>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:220px">受け取る工程</th>
+              <th style="width:290px">受け取ってやること</th>
+              <th>この成果物のどこを使うか</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>商品開発編 第3章 競合調査</td>
+              <td>範囲に入れた12件を実際に調べ、提供内容・訴求の仕方・見込み客の声を集める</td>
+              <td>調べる範囲に入れた12件と、その選択肢が欲求をどう満たすか</td>
+            </tr>
+            <tr>
+              <td>公開後の見直し</td>
+              <td>商品を売り出したあとに、範囲の外に置いた手段に見込み客が流れていないかを確かめる</td>
+              <td>範囲の外に置いた9件と、それぞれが欲求をどう満たすか</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-input">
+    <span class="section-label">INPUT DATA</span>
+    <h2>インプットデータ</h2>
+    <div class="input-grid">
+      <div class="input-card">
+        <div class="input-title">第1章の成果物</div>
+        <div class="input-desc">
+          選択肢を洗い出す起点にしました。
+          <ul class="input-list">
+            <li><span class="input-dot"></span>商品開発編_第1章_メイン顕在欲求_EC新商品.html（メイン顕在欲求と背後の潜在欲求）</li>
+          </ul>
+        </div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">第1章で集めたサンプル商品の資料</div>
+        <div class="input-desc">
+          同じカテゴリの商品のうち、お試し期間がある商品の日数と、高さを変えられる商品の調整の段数を確認しました。
+          <ul class="input-list">
+            <li><span class="input-dot"></span>商品開発編_第1章_サンプル商品リサーチ - 枕・姿勢ケアシート - Amazon楽天 - 20261130.md</li>
+          </ul>
+        </div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">日本市場で実在する選択肢と条件の調査</div>
+        <div class="input-desc">
+          2026年11月30日に、各社の公表値とサービス紹介を確認しました。寝具のお試し期間の日数と返品できない待機期間、オーダーメイド枕の料金と計測、家具レンタルの最低利用期間と買い取りの可否を確認しました。確認の過程で、違うカテゴリの商品やサービスの候補として調べていた airRoom が2024年3月末でサービスを終了していることが分かり、選択肢から外しました。
+        </div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">競合の定義</div>
+        <div class="input-desc">同じ商品カテゴリではなく、見込み客が同じ顕在欲求を満たすために検討しうる選択肢のすべてを競合とする、という定義に従って洗い出しました。</div>
+        <span class="input-badge real">実測</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="report-footer">
+  <div class="container">
+    <p>商品開発編 第2章｜競合の範囲 — EC新商品</p>
+    <p>出力日: 2026-11-30</p>
+  </div>
+</footer>
+
+<details class="glossary-float">
+  <summary class="glossary-float__summary">
+    <span class="glossary-float__label">定義集</span>
+  </summary>
+  <div class="glossary-float__body">
+    <h4>この成果物で使っている言葉</h4>
+    <div class="guide-box">
+      <h4>お試し期間（トライアル）</h4>
+      <p>買ったあと、決められた日数のあいだ使ってみて、合わなければ返して代金を返してもらえる仕組みです。寝具の通販では30日から120日程度のものがあります。</p>
+    </div>
+    <div class="guide-box">
+      <h4>最低使用期間</h4>
+      <p>受け取ってから一定の日数が過ぎるまでは、返品を申し込めないという決まりです。体が寝る姿勢に慣れる時間を置く目的で設けられています。NELL は受け取り後14日間、モットンは90日間が、これに当たります。</p>
+    </div>
+    <div class="guide-box">
+      <h4>サブスク（レンタル）</h4>
+      <p>買わずに、月ごとのお金を払って借りて使う形です。家具では、最低利用期間が無いものと、3ヶ月などの期間が決まっているものがあります。借りたものをそのまま買い取れるサービスもあります。</p>
+    </div>
+  </div>
+</details>
+
+<script>
+function toggleToc() {
+  var panel = document.getElementById('tocPanel');
+  var toggle = document.querySelector('.toc-toggle');
+  var isOpen = panel.classList.toggle('open');
+  toggle.style.display = isOpen ? 'none' : '';
+}
+
+function tocJump(e) {
+  e.preventDefault();
+  var href = e.currentTarget.getAttribute('href');
+  var target = document.querySelector(href);
+  if (target) {
+    /* リンク先がいま開いていないタブの中にある時は、そのタブを開いてから移動する（B-22） */
+    var pane = target.closest('.tab-pane');
+    if (pane && !pane.classList.contains('active')) {
+      var btn = document.querySelector('.tab-btn[data-tab="' + pane.id + '"]');
+      if (btn) { btn.click(); }
+    }
+    setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0);
+  }
+  document.getElementById('tocPanel').classList.remove('open');
+  document.querySelector('.toc-toggle').style.display = '';
+}
+
+(function() {
+  var groups = document.querySelectorAll('[id^="group-"]');
+  var cards = document.querySelectorAll('[id^="card-"]');
+  var allTargets = [];
+  groups.forEach(function(g) { allTargets.push(g); });
+  cards.forEach(function(c) { allTargets.push(c); });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var id = entry.target.id;
+      var tocEl = document.querySelector('.toc-item[href="#' + id + '"], summary[data-group="' + id + '"]');
+      if (tocEl) {
+        if (entry.isIntersecting) {
+          tocEl.classList.add('toc-active');
+        } else {
+          tocEl.classList.remove('toc-active');
+        }
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  allTargets.forEach(function(el) { observer.observe(el); });
+})();
+
+function copyTable(btn) {
+  var table = (btn.closest('.table-container') || btn.closest('.modal__panel')).querySelector('table');
+  var collapsed = Array.prototype.slice.call(table.querySelectorAll('.collapsed'));
+  collapsed.forEach(function(el) { el.classList.remove('collapsed'); });
+  var rows = [];
+  table.querySelectorAll('tr').forEach(function(tr) {
+    if (tr.classList.contains('filtered-out')) return;
+    var isHead = tr.closest('thead') !== null;
+    var cells = [];
+    tr.querySelectorAll('th, td').forEach(function(cell) {
+      var text = cell.innerText.replace(/\r\n?/g, '\n').trim();
+      if (isHead) text = text.replace(/\s*\n\s*/g, ' ');
+      cells.push({ tag: cell.tagName.toLowerCase(), text: text, span: cell.colSpan || 1 });
+    });
+    rows.push(cells);
+  });
+  collapsed.forEach(function(el) { el.classList.add('collapsed'); });
+
+  function tsvCell(t) {
+    return /[\t\n"]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  var tsv = rows.map(function(cells) {
+    var out = [];
+    cells.forEach(function(c) {
+      out.push(tsvCell(c.text));
+      for (var i = 1; i < c.span; i++) out.push('');
+    });
+    return out.join('\t');
+  }).join('\n');
+
+  function esc(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var html = '<table>' + rows.map(function(cells) {
+    return '<tr>' + cells.map(function(c) {
+      var span = c.span > 1 ? ' colspan="' + c.span + '"' : '';
+      return '<' + c.tag + span + '>' + esc(c.text).replace(/\n/g, '<br>') + '</' + c.tag + '>';
+    }).join('') + '</tr>';
+  }).join('') + '</table>';
+
+  function done() {
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  }
+  function plainOnly() { navigator.clipboard.writeText(tsv).then(done); }
+  if (window.ClipboardItem && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([tsv], { type: 'text/plain' }),
+      'text/html': new Blob([html], { type: 'text/html' })
+    })]).then(done, plainOnly);
+  } else {
+    plainOnly();
+  }
+}
+
+/* 横に送る表には is-scroll-x を付ける（コピーの印を重ねずに表の上の行へ置くため） */
+function markScrollX() {
+  document.querySelectorAll('.table-container').forEach(function (c) {
+    var s = c.querySelector('.table-scroll') || c.querySelector('.table-wrap');
+    c.classList.toggle('is-scroll-x', !!s && s.scrollWidth > s.clientWidth + 1);
+  });
+}
+document.addEventListener('DOMContentLoaded', markScrollX);
+window.addEventListener('resize', markScrollX);
+
+function applyFilters(el) {
+  var box = el.closest('.table-container') || el.closest('.modal__panel');
+  var rows = Array.prototype.slice.call(box.querySelector('table').querySelectorAll('tbody tr'));
+  var selects = Array.prototype.slice.call(box.querySelectorAll('.toolbar-left select[data-filter-key]'));
+  function hit(tr, skip) {
+    return selects.every(function(s) {
+      return s === skip || !s.value || tr.dataset[s.dataset.filterKey] === s.value;
+    });
+  }
+  rows.forEach(function(tr) { tr.classList.toggle('filtered-out', !hit(tr, null)); });
+  selects.forEach(function(s) {
+    Array.prototype.forEach.call(s.options, function(o) {
+      var n = rows.filter(function(tr) {
+        return hit(tr, s) && (!o.value || tr.dataset[s.dataset.filterKey] === o.value);
+      }).length;
+      var name = o.dataset.label || o.textContent.replace(/（\d+件）$/, '');
+      o.dataset.label = name;
+      o.textContent = name + '（' + n + '件）';
+    });
+  });
+}
+
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.glossary-float[open]').forEach(function (panel) {
+    if (!panel.contains(e.target)) panel.removeAttribute('open');
+  });
+});
+
+/* 画面に固定するボタンが本文の文字に重なる幅では、画面の端の縦の帯にする（0-4 見た目6） */
+function fitFloatButtons() {
+  var root = document.documentElement;
+  if (document.querySelector('details.glossary-float[open]')) return;
+  root.classList.remove('is-float-band-r', 'is-float-band-l');
+  var floats = Array.prototype.slice.call(document.querySelectorAll('.glossary-float, .modal-float'));
+  floats.forEach(function (f) { f.style.bottom = ''; });
+  var c = document.querySelector('.container');
+  if (!c) return;
+  var cr = c.getBoundingClientRect(), cs = getComputedStyle(c);
+  var textL = cr.left + parseFloat(cs.paddingLeft), textR = cr.right - parseFloat(cs.paddingRight);
+  var needR = floats.some(function (f) { return f.getBoundingClientRect().left < textR + 8; });
+  var t = document.querySelector('.toc-toggle');
+  var needL = !!t && getComputedStyle(t).position === 'fixed' && t.getBoundingClientRect().right > textL - 8;
+  root.classList.toggle('is-float-band-r', needR);
+  root.classList.toggle('is-float-band-l', needL);
+  if (needR) {
+    var y = window.innerWidth <= 640 ? 16 : 24;
+    floats.forEach(function (f) { f.style.bottom = y + 'px'; y += f.offsetHeight + 8; });
+  }
+}
+document.addEventListener('DOMContentLoaded', fitFloatButtons);
+window.addEventListener('load', fitFloatButtons);
+window.addEventListener('resize', fitFloatButtons);
+document.addEventListener('toggle', function (e) {
+  if (e.target.matches && e.target.matches('details.glossary-float')) fitFloatButtons();
+}, true);
+</script>
+</body>
+</html>
