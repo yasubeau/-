@@ -1,0 +1,15 @@
+/Users/kuboderayasuhiko/.imt-tools/imt/_system/tools/execution_check/check_report_guide.py:289: DeprecationWarning: 'maxsplit' is passed as positional argument
+  head = re.split(r"[（(—]", line, 1)[0].strip()
+{
+  "artifact": "成果物/商品開発編_第1章_メイン顕在欲求_EC新商品.html",
+  "guide": ".imt-meta/tmp/packs/knowledge_レポートガイド.md",
+  "passed": true,
+  "failures": [],
+  "warnings": [
+    {
+      "type": "SENTENCE_TOO_LONG",
+      "message": "80字を超える文が 2 件あります（最長 136 字）。A-0 記述の言葉づかい「同じ意味のまま短く書けるなら短くする」に照らして、短くしても意味が変わらないものが混じっていないかを読んで確かめてください（短くすると意味が落ちる記述は長さを問いません）。引用・目次・生の言葉の羅列は数えていません。例: 「これから作る商品が応える欲求を1つに決めるために、既に売れている商品2つ（ヒツジのいらない枕-至極-とMTG Style…」",
+      "severity": "warn"
+    }
+  ]
+}

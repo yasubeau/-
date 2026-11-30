@@ -1,0 +1,184 @@
+[
+  {
+    "item_id": "商品開発_01_1-001",
+    "kind": "table_column",
+    "text": "成果物（ファイル名）",
+    "source_line": 272,
+    "source_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-002",
+    "kind": "table_column",
+    "text": "主役",
+    "source_line": 272,
+    "source_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-003",
+    "kind": "table_column",
+    "text": "主役を分ける単位",
+    "source_line": 272,
+    "source_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-004",
+    "kind": "table_column",
+    "text": "利用者が確かめること",
+    "source_line": 272,
+    "source_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-005",
+    "kind": "table_value",
+    "text": "メイン顕在欲求（商品開発編_第1章_メイン顕在欲求_{商品名}.html）",
+    "source_line": 274,
+    "source_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |"
+  },
+  {
+    "item_id": "商品開発_01_1-006",
+    "kind": "table_value",
+    "text": "メイン顕在欲求と、背後の潜在欲求",
+    "source_line": 274,
+    "source_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-007",
+    "kind": "table_value",
+    "text": "欲求1つずつ",
+    "source_line": 274,
+    "source_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-008",
+    "kind": "table_value",
+    "text": "この欲求で商品を作ってよいか",
+    "source_line": 274,
+    "source_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-009",
+    "kind": "line",
+    "text": "- メイン顕在欲求（背後の潜在欲求を併記）",
+    "source_line": 266,
+    "source_quote": "- メイン顕在欲求（背後の潜在欲求を併記）（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-010",
+    "kind": "line",
+    "text": "- サンプル商品を使用した場合：サンプル商品のベネフィットツリーと、抽出された顕在欲求の一覧",
+    "source_line": 267,
+    "source_quote": "- サンプル商品を使用した場合：サンプル商品のベネフィットツリーと、抽出された顕在欲求の一覧（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-011",
+    "kind": "line",
+    "text": "- 属性先行型を使用した場合：見込み客の属性整理、生活文脈の調査結果、発見された未充足欲求の一覧",
+    "source_line": 268,
+    "source_quote": "- 属性先行型を使用した場合：見込み客の属性整理、生活文脈の調査結果、発見された未充足欲求の一覧（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-012",
+    "kind": "line",
+    "text": "成果物の定義（成果物を作る前に、get_chapter_content(area: \"商品開発\") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+    "source_line": 270,
+    "source_quote": "**成果物の定義**（成果物を作る前に、`get_chapter_content(area: \"商品開発\")` を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）"
+  },
+  {
+    "item_id": "商品開発_01_1-013",
+    "kind": "line",
+    "text": ":::hint",
+    "source_line": 276,
+    "source_quote": ":::hint（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-014",
+    "kind": "line",
+    "text": "💡 顕在欲求が決まった。次の章では「その欲求を満たすために見込み客が検討する選択肢」の全体像を把握する。競合の範囲をどう設定するかで、開発する商品の方向性が決まる。",
+    "source_line": 277,
+    "source_quote": "💡 顕在欲求が決まった。次の章では「その欲求を満たすために見込み客が検討する選択肢」の全体像を把握する。競合の範囲をどう設定するかで、開発する商品の方向性が決まる。（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01_1-015",
+    "kind": "line",
+    "text": ":::",
+    "source_line": 278,
+    "source_quote": ":::（--show の 2ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W055",
+    "kind": "bullet_outside_output",
+    "text": "- 地域（商圏）：どのエリアの住民・来訪者か",
+    "source_line": 213,
+    "source_quote": "- 地域（商圏）：どのエリアの住民・来訪者か（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W056",
+    "kind": "bullet_outside_output",
+    "text": "- 年齢層・性別：中心となる層はどこか",
+    "source_line": 214,
+    "source_quote": "- 年齢層・性別：中心となる層はどこか（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W057",
+    "kind": "bullet_outside_output",
+    "text": "- ライフスタイル：生活リズム、通勤手段、家族構成など",
+    "source_line": 215,
+    "source_quote": "- ライフスタイル：生活リズム、通勤手段、家族構成など（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W058",
+    "kind": "bullet_outside_output",
+    "text": "- 生活環境：住居形態、周辺施設、気候・地理的特性など",
+    "source_line": 216,
+    "source_quote": "- 生活環境：住居形態、周辺施設、気候・地理的特性など（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W059",
+    "kind": "bullet_outside_output",
+    "text": "- 経済状況：所得水準、支出傾向",
+    "source_line": 217,
+    "source_quote": "- 経済状況：所得水準、支出傾向（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W065",
+    "kind": "bullet_outside_output",
+    "text": "- この人たちは何に困っているか",
+    "source_line": 230,
+    "source_quote": "- この人たちは何に困っているか（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W066",
+    "kind": "bullet_outside_output",
+    "text": "- 何を面倒に感じているか",
+    "source_line": 231,
+    "source_quote": "- 何を面倒に感じているか（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W067",
+    "kind": "bullet_outside_output",
+    "text": "- 何があれば嬉しいか",
+    "source_line": 232,
+    "source_quote": "- 何があれば嬉しいか（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W068",
+    "kind": "bullet_outside_output",
+    "text": "- 何が足りない・不便だと思っているか",
+    "source_line": 233,
+    "source_quote": "- 何が足りない・不便だと思っているか（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W074",
+    "kind": "requirement_detail_outside_output",
+    "text": "- 各欲求を「〜したい」の形で言語化する",
+    "source_line": 245,
+    "source_quote": "- 各欲求を「〜したい」の形で言語化する（--show の 1ページ目）"
+  },
+  {
+    "item_id": "商品開発_01-W081",
+    "kind": "bullet_outside_output",
+    "text": "- メイン顕在欲求の背後にある潜在欲求（LF8/非LF8・筋の通るものが複数あれば全て）を必ず併記する。",
+    "source_line": 261,
+    "source_quote": "- メイン顕在欲求の背後にある潜在欲求（LF8/非LF8・筋の通るものが複数あれば全て）を必ず併記する。（--show の 1ページ目）"
+  }
+]

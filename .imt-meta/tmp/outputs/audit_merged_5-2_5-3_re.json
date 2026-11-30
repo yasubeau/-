@@ -1,0 +1,190 @@
+{
+  "judgements": [
+    {
+      "item_id": "商品開発_01_1-001",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-002",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-003",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-004",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-005",
+      "verdict": "合格",
+      "knowledge_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "name_required": true,
+      "name_required_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "artifact_quote": "商品開発編_第1章_メイン顕在欲求_EC新商品.html"
+    },
+    {
+      "item_id": "商品開発_01_1-006",
+      "verdict": "合格",
+      "knowledge_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "name_required": false,
+      "artifact_quote": [
+        "<h2>メイン顕在欲求</h2>",
+        "<h3>背後の潜在欲求</h3>"
+      ]
+    },
+    {
+      "item_id": "商品開発_01_1-007",
+      "verdict": "合格",
+      "knowledge_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "name_required": false,
+      "artifact_quote": "<th class=\"col-ctx-2\">候補の欲求</th>"
+    },
+    {
+      "item_id": "商品開発_01_1-008",
+      "verdict": "合格",
+      "knowledge_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "name_required": false,
+      "artifact_quote": [
+        "この成果物のメイン顕在欲求は、候補11件の中から利用者が選んだものです。",
+        "「自分の体に合うかを確かめたい」と言っているのは見込み客で、商品側の話ではない"
+      ]
+    },
+    {
+      "item_id": "商品開発_01_1-009",
+      "verdict": "合格",
+      "knowledge_quote": "- メイン顕在欲求（背後の潜在欲求を併記）",
+      "name_required": false,
+      "artifact_quote": [
+        "<h2>メイン顕在欲求</h2>",
+        "<h3>背後の潜在欲求</h3>"
+      ]
+    },
+    {
+      "item_id": "商品開発_01_1-010",
+      "verdict": "合格",
+      "knowledge_quote": "- サンプル商品を使用した場合：サンプル商品のベネフィットツリーと、抽出された顕在欲求の一覧",
+      "name_required": false,
+      "artifact_quote": [
+        "<h2>サンプル商品の機能から広げたベネフィット</h2>",
+        "<h2>抜き出した顕在欲求の候補と検証</h2>"
+      ]
+    },
+    {
+      "item_id": "商品開発_01_1-011",
+      "verdict": "対象外",
+      "knowledge_quote": "- 属性先行型を使用した場合：見込み客の属性整理、生活文脈の調査結果、発見された未充足欲求の一覧",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-012",
+      "verdict": "対象外",
+      "knowledge_quote": "**成果物の定義**（成果物を作る前に、`get_chapter_content(area: \"商品開発\")` を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-013",
+      "verdict": "対象外",
+      "knowledge_quote": ":::hint",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-014",
+      "verdict": "対象外",
+      "knowledge_quote": "💡 顕在欲求が決まった。次の章では「その欲求を満たすために見込み客が検討する選択肢」の全体像を把握する。競合の範囲をどう設定するかで、開発する商品の方向性が決まる。",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-015",
+      "verdict": "対象外",
+      "knowledge_quote": ":::",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W055",
+      "verdict": "対象外",
+      "knowledge_quote": "- 地域（商圏）：どのエリアの住民・来訪者か",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W056",
+      "verdict": "対象外",
+      "knowledge_quote": "- 年齢層・性別：中心となる層はどこか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W057",
+      "verdict": "対象外",
+      "knowledge_quote": "- ライフスタイル：生活リズム、通勤手段、家族構成など",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W058",
+      "verdict": "対象外",
+      "knowledge_quote": "- 生活環境：住居形態、周辺施設、気候・地理的特性など",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W059",
+      "verdict": "対象外",
+      "knowledge_quote": "- 経済状況：所得水準、支出傾向",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W065",
+      "verdict": "対象外",
+      "knowledge_quote": "- この人たちは何に困っているか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W066",
+      "verdict": "対象外",
+      "knowledge_quote": "- 何を面倒に感じているか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W067",
+      "verdict": "対象外",
+      "knowledge_quote": "- 何があれば嬉しいか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W068",
+      "verdict": "対象外",
+      "knowledge_quote": "- 何が足りない・不便だと思っているか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W074",
+      "verdict": "対象外",
+      "knowledge_quote": "- 各欲求を「〜したい」の形で言語化する",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W081",
+      "verdict": "合格",
+      "knowledge_quote": "- メイン顕在欲求の背後にある潜在欲求（LF8/非LF8・筋の通るものが複数あれば全て）を必ず併記する。",
+      "name_required": false,
+      "artifact_quote": [
+        "<div class=\"sub-table-label\">LF8（影響力の強い8つから）</div>",
+        "<div class=\"sub-table-label\">非LF8（19の二次的欲求から）</div>"
+      ]
+    },
+    {
+      "artifact_quote": "<tr>\n              <td>公開後の見直し</td>\n              <td>商品を売り出したあとに、狙った欲求を持つ人に届いているかを確かめる</td>\n              <td>メイン顕在欲求の文と、条件Aと条件Bの判定の根拠</td>\n            </tr>",
+      "heading_or_section": "活用先（id=\"usage\"）セクションの表、2行目「公開後の見直し」",
+      "checked_against": "26件（商品開発_01_1-001〜015、商品開発_01-W055〜W081）のいずれにも、メイン顕在欲求の成果物を『公開後の見直し』という工程が受け取る、という記述は無いことを確認した（001〜008は成果物の定義テーブルの列・値、009〜011は成果物の構成、012〜015は成果物の定義の呼び出し指示とヒント文、W055〜W081は属性先行型ルートのステップ1〜3と品質深化要件であり、いずれも活用先・後続工程には触れていない）。さらに get_chapter_content 相当のナレッジ本文（build_step_pack.py --show で取得した商品開発編ナレッジ全4ページ、第1章〜第8章全文）を『公開後』で検索したが1件も出現しない。商品開発編の全体フローは『第1章→第2章→…→第8章→（ここから理論の範囲外）商品の調達→構築編』で閉じており、第1章の成果物（メイン顕在欲求）を直接受け取る工程として定義されているのは第2章のみ（第1章の章末ヒント・第2章の『この章の目的』『この章のインプット』で明記）。『公開後の見直し』が商品開発編 第1章の成果物を受け取って検証する、という関係はナレッジのどこにも根拠がない。",
+      "verdict": "過剰",
+      "item_id": "過剰-001"
+    }
+  ]
+}

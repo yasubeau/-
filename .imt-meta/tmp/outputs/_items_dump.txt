@@ -1,0 +1,97 @@
+商品開発_01_1-001	[table_column]	成果物（ファイル名）
+商品開発_01_1-002	[table_column]	主役
+商品開発_01_1-003	[table_column]	主役を分ける単位
+商品開発_01_1-004	[table_column]	利用者が確かめること
+商品開発_01_1-005	[table_value]	メイン顕在欲求（商品開発編_第1章_メイン顕在欲求_{商品名}.html）
+商品開発_01_1-006	[table_value]	メイン顕在欲求と、背後の潜在欲求
+商品開発_01_1-007	[table_value]	欲求1つずつ
+商品開発_01_1-008	[table_value]	この欲求で商品を作ってよいか
+商品開発_01_1-009	[line]	- メイン顕在欲求（背後の潜在欲求を併記）
+商品開発_01_1-010	[line]	- サンプル商品を使用した場合：サンプル商品のベネフィットツリーと、抽出された顕在欲求の一覧
+商品開発_01_1-011	[line]	- 属性先行型を使用した場合：見込み客の属性整理、生活文脈の調査結果、発見された未充足欲求の一覧
+商品開発_01_1-012	[line]	成果物の定義（成果物を作る前に、get_chapter_content(area: "商品開発") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）
+商品開発_01_1-013	[line]	:::hint
+商品開発_01_1-014	[line]	💡 顕在欲求が決まった。次の章では「その欲求を満たすために見込み客が検討する選択肢」の全体像を把握する。競合の範囲をどう設定するかで、開発する商品の方向性が決まる。
+商品開発_01_1-015	[line]	:::
+商品開発_01-W001	[heading_outside_output]	## 第1章：顕在欲求を特定する
+商品開発_01-W002	[heading_outside_output]	### この章の目的
+商品開発_01-W003	[table_cell_outside_output]	出発点
+商品開発_01-W004	[table_cell_outside_output]	ルート
+商品開発_01-W005	[table_cell_outside_output]	応えたい顕在欲求が既にある
+商品開発_01-W006	[table_cell_outside_output]	2条件で検証して確定する
+商品開発_01-W007	[table_cell_outside_output]	市場やカテゴリはあるが顕在欲求が不明
+商品開発_01-W008	[table_cell_outside_output]	サンプル商品から顕在欲求を発見する
+商品開発_01-W009	[table_cell_outside_output]	見込み客の属性（地域・客層等）だけが決まっている
+商品開発_01-W010	[table_cell_outside_output]	見込み客への直接調査で顕在欲求を発見する
+商品開発_01-W011	[heading_outside_output]	### この章のインプット
+商品開発_01-W012	[table_cell_outside_output]	出どころ
+商品開発_01-W013	[table_cell_outside_output]	受け取るもの
+商品開発_01-W014	[table_cell_outside_output]	この章での使い方
+商品開発_01-W015	[table_cell_outside_output]	利用者
+商品開発_01-W016	[table_cell_outside_output]	出発点（応えたい顕在欲求／参入したい市場・カテゴリ／見込み客の属性のいずれか）
+商品開発_01-W017	[table_cell_outside_output]	どのルートで顕在欲求を特定するかを決める
+商品開発_01-W018	[table_cell_outside_output]	外部から取得
+商品開発_01-W019	[table_cell_outside_output]	サンプル商品（その市場で既に販売されている既存商品）
+商品開発_01-W020	[table_cell_outside_output]	機能一覧からベネフィットを展開して顕在欲求を抜き出す（市場先行のルート）
+商品開発_01-W021	[table_cell_outside_output]	見込み客への直接調査（インタビュー・観察・地域の声・既存サービスの利用状況）
+商品開発_01-W022	[table_cell_outside_output]	生活文脈を把握して困りごとを集める（属性先行のルート）
+商品開発_01-W023	[table_cell_outside_output]	レビュー・SNS・アンケート等の実際の声
+商品開発_01-W024	[table_cell_outside_output]	不満・不便が実在するかの裏付け（推測で判定しない）
+商品開発_01-W025	[heading_outside_output]	### 顕在欲求が分かっている場合
+商品開発_01-W026	[heading_outside_output]	#### 条件A：欲求として成立しているか
+商品開発_01-W027	[bullet_outside_output]	- 主語が見込み客である：「この商品は〇〇できる」は商品側の話であり、欲求ではない。「見込み客が〇〇したい」でなければならない。
+商品開発_01-W028	[bullet_outside_output]	- 「〜したい」で表現できる：「ゴミ箱のニオイが臭い」は状態の描写であり欲求ではない。「ゴミ箱のニオイへの嫌悪感をなくしたい」なら欲求として成立する。
+商品開発_01-W029	[bullet_outside_output]	- 具体的な手段を含まない：「センサー式ゴミ箱が欲しい」は手段の指定であり欲求ではない。ただし、自社が解決しうる範囲を示す語（「ゴミ箱の」等）は含めてよい。これがないと「ニオイへの嫌悪感をなくしたい」だけでは範囲が広すぎて機能しない。
+商品開発_01-W030	[table_cell_outside_output]	判定
+商品開発_01-W031	[table_cell_outside_output]	表現
+商品開発_01-W032	[table_cell_outside_output]	理由
+商品開発_01-W033	[table_cell_outside_output]	✗
+商品開発_01-W034	[table_cell_outside_output]	センサー式ゴミ箱が欲しい
+商品開発_01-W035	[table_cell_outside_output]	具体的な商品カテゴリ（手段）が入っている
+商品開発_01-W036	[table_cell_outside_output]	ゴミ箱のニオイ対策をしたい
+商品開発_01-W037	[table_cell_outside_output]	「対策」という手段が入っている
+商品開発_01-W038	[table_cell_outside_output]	ゴミ箱のニオイが臭い
+商品開発_01-W039	[table_cell_outside_output]	状態の描写であり、「〜したい」で表現されていない
+商品開発_01-W040	[table_cell_outside_output]	○
+商品開発_01-W041	[table_cell_outside_output]	ゴミ箱のニオイへの嫌悪感をなくしたい
+商品開発_01-W042	[table_cell_outside_output]	主語は見込み客、「〜したい」で表現、手段を含まない
+商品開発_01-W043	[heading_outside_output]	#### 条件B：人が分かれる粒度であるか
+商品開発_01-W044	[bullet_outside_output]	- 粗すぎる例：「快適に暮らしたい」→ ほぼ全員が持つ欲求で、持たない人がいない。友人に「実は快適に暮らしたいんだよね」と言っても会話として不自然（＝潜在欲求であり、顕在欲求ではない）。
+商品開発_01-W045	[bullet_outside_output]	- 細かすぎる例：「朝のキッチンを爽やかにしたい」→ 場面が限定されすぎて対象者が極端に少ない。
+商品開発_01-W046	[bullet_outside_output]	- 適切な例：「ゴミ箱のニオイへの嫌悪感をなくしたい」→ 持つ人と持たない人が分かれる。友人に「ゴミ箱のニオイが本当に嫌で何とかしたいんだよね」と言える具体性がある。
+商品開発_01-W047	[heading_outside_output]	### 顕在欲求が分からない場合
+商品開発_01-W048	[bullet_outside_output]	1. サンプル商品の機能一覧を作成する
+商品開発_01-W049	[requirement_detail_outside_output]	2. 各機能からベネフィットを5層構造で展開する
+商品開発_01-W050	[requirement_detail_outside_output]	3. ベネフィットツリーの上端（階層4〜5）から顕在欲求を抽出する
+商品開発_01-W051	[requirement_detail_outside_output]	4. 抽出された顕在欲求を条件A・Bで検証する
+商品開発_01-W052	[requirement_detail_outside_output]	5. 検証を通過した顕在欲求の中から、メイン顕在欲求を決定する（事業判断）
+商品開発_01-W053	[heading_outside_output]	### 見込み客の属性が先に決まっている場合（属性先行型）
+商品開発_01-W054	[heading_outside_output]	#### ステップ1：見込み客の属性を整理する
+商品開発_01-W055	[bullet_outside_output]	- 地域（商圏）：どのエリアの住民・来訪者か
+商品開発_01-W056	[bullet_outside_output]	- 年齢層・性別：中心となる層はどこか
+商品開発_01-W057	[bullet_outside_output]	- ライフスタイル：生活リズム、通勤手段、家族構成など
+商品開発_01-W058	[bullet_outside_output]	- 生活環境：住居形態、周辺施設、気候・地理的特性など
+商品開発_01-W059	[bullet_outside_output]	- 経済状況：所得水準、支出傾向
+商品開発_01-W060	[heading_outside_output]	#### ステップ2：その人たちの生活文脈を調べる
+商品開発_01-W061	[bullet_outside_output]	- インタビュー・ヒアリング：地域の住民や商店主に直接話を聞く
+商品開発_01-W062	[bullet_outside_output]	- 観察：実際にその地域を歩き、人の流れ・行動・時間帯ごとの変化を観察する
+商品開発_01-W063	[bullet_outside_output]	- 地域の声の収集：地域のSNSグループ、口コミサイト、自治体の声、商工会の情報などから困りごとや要望を集める
+商品開発_01-W064	[bullet_outside_output]	- 既存サービスの利用状況：その地域で使われている・使われていないサービスを調べる
+商品開発_01-W065	[bullet_outside_output]	- この人たちは何に困っているか
+商品開発_01-W066	[bullet_outside_output]	- 何を面倒に感じているか
+商品開発_01-W067	[bullet_outside_output]	- 何があれば嬉しいか
+商品開発_01-W068	[bullet_outside_output]	- 何が足りない・不便だと思っているか
+商品開発_01-W069	[heading_outside_output]	#### ステップ3：未充足の欲求を発見する
+商品開発_01-W070	[bullet_outside_output]	- 判定質問: その欲求を満たす既存の選択肢が市場に存在するかではなく、「既存の選択肢を使っているその属性の人たちに、不満・不便が残っているか」で判別する。既存選択肢が存在しても、不満・不便の声が実在すれば未充足とする（改善・差別化型の商品機会を種として残す）
+商品開発_01-W071	[bullet_outside_output]	- 裏付け必須（推測禁止）: 不満・不便の実在は、レビュー・SNS・アンケート等の実際の声で裏付ける。「不満があるはず」という推測だけで未充足に分けない（裏付けの声を1件も示せない欲求は充足済みとして扱う）
+商品開発_01-W072	[requirement_detail_outside_output]	- 境界ケース: 正例＝「買い物の運搬」に応えるネットスーパーがあっても「配達枠が取れない」「重い物は頼みにくい」のレビューが実在→未充足。負例＝既存選択肢への不満の声が見つからないのに「もっと便利にできそうだから」で未充足にするのは誤り（声の裏付けがない＝充足済み）
+商品開発_01-W073	[requirement_detail_outside_output]	- 迷った時のデフォルト: 不満の声が実在するか判別しきれない場合は充足済み側に置く（過剰採用は後段の条件A・条件B・ポジショニング4条件で検出できるが、裏付けのない種は後段の検証コストを浪費するため入口で絞る）
+商品開発_01-W074	[requirement_detail_outside_output]	- 各欲求を「〜したい」の形で言語化する
+商品開発_01-W075	[requirement_detail_outside_output]	- 既存の選択肢で満たされている欲求と、満たされていない欲求を分ける
+商品開発_01-W076	[requirement_detail_outside_output]	- 未充足の欲求の中から、事業として応えられそうなものを候補にする
+商品開発_01-W077	[heading_outside_output]	#### ステップ4：顕在欲求として検証し、メイン顕在欲求を決定する
+商品開発_01-W078	[heading_outside_output]	### 品質深化要件
+商品開発_01-W079	[bullet_outside_output]	- 顕在欲求の2条件チェック（条件A：欲求として成立しているか（3項目：主語が見込み客・「〜したい」の形・手段を含まない）、条件B：人が分かれる粒度か）を全候補に適用する。
+商品開発_01-W080	[bullet_outside_output]	- 粒度が粗すぎ・細かすぎの両方を検証する。
+商品開発_01-W081	[bullet_outside_output]	- メイン顕在欲求の背後にある潜在欲求（LF8/非LF8・筋の通るものが複数あれば全て）を必ず併記する。
+商品開発_01-W082	[requirement_detail_outside_output]	- 属性先行型の場合は4ステップ（属性整理→生活文脈調査→未充足欲求の発見→条件A・Bで検証）を順に実施し、見込み客への直接調査に基づいて欲求を発見すること

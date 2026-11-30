@@ -1,0 +1,195 @@
+{
+  "judgements": [
+    {
+      "item_id": "商品開発_01_1-001",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-002",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-003",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-004",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-005",
+      "verdict": "合格",
+      "knowledge_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "name_required": true,
+      "name_required_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "artifact_quote": "<title>メイン顕在欲求 — EC新商品｜商品開発編 第1章</title>"
+    },
+    {
+      "item_id": "商品開発_01_1-006",
+      "verdict": "合格",
+      "knowledge_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "name_required": false,
+      "artifact_quote": ["<h2>メイン顕在欲求</h2>", "<h3>背後の潜在欲求</h3>"]
+    },
+    {
+      "item_id": "商品開発_01_1-007",
+      "verdict": "合格",
+      "knowledge_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "name_required": false,
+      "artifact_quote": "<h4>寝具や座る道具が自分の体に合うかを、買う前に確かめたい</h4>"
+    },
+    {
+      "item_id": "商品開発_01_1-008",
+      "verdict": "合格",
+      "knowledge_quote": "| メイン顕在欲求（`商品開発編_第1章_メイン顕在欲求_{商品名}.html`） | メイン顕在欲求と、背後の潜在欲求 | 欲求1つずつ | この欲求で商品を作ってよいか |",
+      "name_required": false,
+      "artifact_quote": "<p>2つの条件を通った候補が何件あっても、商品の土台に置けるのは1つです。どれを選ぶかは、作れる製法、配送にかかるお金、売り方との相性といった事業の条件で決まります。この成果物のメイン顕在欲求は、候補11件の中から利用者が選んだものです。</p>"
+    },
+    {
+      "item_id": "商品開発_01_1-009",
+      "verdict": "合格",
+      "knowledge_quote": "- メイン顕在欲求（背後の潜在欲求を併記）",
+      "name_required": false,
+      "artifact_quote": ["<h2>メイン顕在欲求</h2>", "<h3>背後の潜在欲求</h3>"]
+    },
+    {
+      "item_id": "商品開発_01_1-010",
+      "verdict": "合格",
+      "knowledge_quote": "- サンプル商品を使用した場合：サンプル商品のベネフィットツリーと、抽出された顕在欲求の一覧",
+      "name_required": false,
+      "artifact_quote": ["<h2>サンプル商品の機能から広げたベネフィット</h2>", "<h2>抜き出した顕在欲求の候補と検証</h2>"]
+    },
+    {
+      "item_id": "商品開発_01_1-011",
+      "verdict": "対象外",
+      "knowledge_quote": "- 属性先行型を使用した場合：見込み客の属性整理、生活文脈の調査結果、発見された未充足欲求の一覧",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01_1-012",
+      "verdict": "対象外",
+      "knowledge_quote": "**成果物の定義**（成果物を作る前に、`get_chapter_content(area: \"商品開発\")` を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W027",
+      "verdict": "対象外",
+      "knowledge_quote": "- 主語が見込み客である：「この商品は〇〇できる」は商品側の話であり、欲求ではない。「見込み客が〇〇したい」でなければならない。",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W028",
+      "verdict": "対象外",
+      "knowledge_quote": "- 「〜したい」で表現できる：「ゴミ箱のニオイが臭い」は状態の描写であり欲求ではない。「ゴミ箱のニオイへの嫌悪感をなくしたい」なら欲求として成立する。",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W029",
+      "verdict": "対象外",
+      "knowledge_quote": "- 具体的な手段を含まない：「センサー式ゴミ箱が欲しい」は手段の指定であり欲求ではない。ただし、自社が解決しうる範囲を示す語（「ゴミ箱の」等）は含めてよい。これがないと「ニオイへの嫌悪感をなくしたい」だけでは範囲が広すぎて機能しない。",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W044",
+      "verdict": "対象外",
+      "knowledge_quote": "- 粗すぎる例：「快適に暮らしたい」→ ほぼ全員が持つ欲求で、持たない人がいない。友人に「実は快適に暮らしたいんだよね」と言っても会話として不自然（＝潜在欲求であり、顕在欲求ではない）。",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W045",
+      "verdict": "対象外",
+      "knowledge_quote": "- 細かすぎる例：「朝のキッチンを爽やかにしたい」→ 場面が限定されすぎて対象者が極端に少ない。",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W046",
+      "verdict": "対象外",
+      "knowledge_quote": "- 適切な例：「ゴミ箱のニオイへの嫌悪感をなくしたい」→ 持つ人と持たない人が分かれる。友人に「ゴミ箱のニオイが本当に嫌で何とかしたいんだよね」と言える具体性がある。",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W049",
+      "verdict": "対象外",
+      "knowledge_quote": "2. 各機能からベネフィットを5層構造で展開する",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W055",
+      "verdict": "対象外",
+      "knowledge_quote": "- 地域（商圏）：どのエリアの住民・来訪者か",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W056",
+      "verdict": "対象外",
+      "knowledge_quote": "- 年齢層・性別：中心となる層はどこか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W057",
+      "verdict": "対象外",
+      "knowledge_quote": "- ライフスタイル：生活リズム、通勤手段、家族構成など",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W058",
+      "verdict": "対象外",
+      "knowledge_quote": "- 生活環境：住居形態、周辺施設、気候・地理的特性など",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W059",
+      "verdict": "対象外",
+      "knowledge_quote": "- 経済状況：所得水準、支出傾向",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W065",
+      "verdict": "対象外",
+      "knowledge_quote": "- この人たちは何に困っているか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W066",
+      "verdict": "対象外",
+      "knowledge_quote": "- 何を面倒に感じているか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W067",
+      "verdict": "対象外",
+      "knowledge_quote": "- 何があれば嬉しいか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W068",
+      "verdict": "対象外",
+      "knowledge_quote": "- 何が足りない・不便だと思っているか",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W074",
+      "verdict": "対象外",
+      "knowledge_quote": "- 各欲求を「〜したい」の形で言語化する",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_01-W081",
+      "verdict": "合格",
+      "knowledge_quote": "- メイン顕在欲求の背後にある潜在欲求（LF8/非LF8・筋の通るものが複数あれば全て）を必ず併記する。",
+      "name_required": false,
+      "artifact_quote": [
+        "<div class=\"summary-card\">\n        <div class=\"label\">背後の潜在欲求</div>\n        <div class=\"value\">5<span class=\"unit\">件</span></div>\n        <div class=\"sub\">LF8が2件・非LF8が3件</div>\n      </div>",
+        "<tr><td>恐怖、痛み、危険を免れたい</td><td>高い買い物をして合わなかった時に失うお金の痛みと、体に合わないものを使い続ける体の痛みの、両方を避けたい</td></tr>\n            <tr><td>快適に暮らしたい</td><td>眠る時間と座る時間という、1日の大半を占める時間を、自分の体に合った状態にしたい</td></tr>"
+      ]
+    }
+  ]
+}

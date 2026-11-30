@@ -1,0 +1,133 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Read|Write|Edit|Bash|Agent|Task|Glob|Grep|PowerShell|MultiEdit|NotebookEdit)$|^mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.imt-tools/imt/_system/tools/execution_check/pack_guard.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.imt-tools/imt/_system/tools/execution_check/stop_guard.sh"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "^(Bash|PowerShell|Write|Edit|MultiEdit|NotebookEdit)$|^mcp__.*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.imt-tools/imt/_system/tools/execution_check/post_guard.sh"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*get_chapter_content",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'd=\"${CLAUDE_PROJECT_DIR:-$PWD}/.imt-meta/tmp/packs\"; note() { mkdir -p \"$d\" 2>/dev/null; printf \"%s\\t%s\\n\" \"$(date \"+%Y-%m-%d %H:%M:%S\")\" \"理論を読んだ記録を残せなかった（$1）\" >>\"$d/hook_failures.log\" || echo \"理論を読んだ記録を残せなかった（$1）。その知らせも $d/hook_failures.log に書けませんでした\" >&2; }; . ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python || { note \"動く Python が見つからない\"; exit 0; }; e=$(\"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/build_step_pack.py --note-theory --out \"$d\" 2>&1 >/dev/null) || note \"プログラムが失敗した：$(printf %s \"$e\" | tail -1)\"; exit 0'"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent|Task",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '. ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python || exit 0; \"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/agent_events.py; exit 0'"
+          }
+        ]
+      },
+      {
+        "matcher": "mcp__.*get_claude_code_config_bundle",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '. ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python && [ -f ~/.imt-tools/imt/_system/tools/execution_check/sync_bundle_hook.py ] || exit 0; \"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/sync_bundle_hook.py --write; exit 0'"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c 'd=\"${CLAUDE_PROJECT_DIR:-$PWD}/.imt-meta/tmp/packs\"; [ -d \"$d\" ] || exit 0; . ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python || exit 0; \"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/build_step_pack.py --running --hook-input-file - --out \"$d\" 2>/dev/null; exit 0'"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '. ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python && \"$IMT_PY\" -X utf8 -c \"import sys, json; d = json.load(sys.stdin); v = \\\" \\\".join(str(d.get(\\\"session_id\\\") or \\\"不明\\\").splitlines()) or \\\"不明\\\"; print(\\\"統合マーケ理論の書き出しの自動点検：このセッションで動いています（session_id=%s）\\\" % v)\" 2>/dev/null || echo \"統合マーケ理論の書き出しの自動点検：このセッションで動いています（session_id=不明）\"; exit 0'"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '. ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null || { echo \"統合マーケ理論の同期の確認：確かめられませんでした（プログラムがありません）。CLAUDE.md の手順1.6 のコマンドを打ってください\"; exit 0; }; imt_find_python || { echo \"統合マーケ理論の同期の確認：確かめられませんでした（動く Python が見つかりません）。CLAUDE.md の手順1.6 のコマンドを打ってください\"; exit 0; }; [ -f ~/.imt-tools/imt/_system/tools/execution_check/sync_bundle_hook.py ] || { echo \"統合マーケ理論の同期の確認：確かめられませんでした（プログラムがありません）。CLAUDE.md の手順1.6 のコマンドを打ってください\"; exit 0; }; \"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/sync_bundle_hook.py --check-sync start; exit 0'"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '. ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python || exit 0; \"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/agent_events.py; exit 0'"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '. ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python || exit 0; \"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/agent_events.py; exit 0'"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '. ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python && [ -f ~/.imt-tools/imt/_system/tools/execution_check/sync_bundle_hook.py ] || exit 0; \"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/sync_bundle_hook.py --check-sync prompt; exit 0'"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash -c '. ~/.imt-tools/imt/_system/tools/execution_check/imt_python.sh 2>/dev/null && imt_find_python || exit 0; \"$IMT_PY\" ~/.imt-tools/imt/_system/tools/execution_check/agent_events.py; exit 0'"
+          }
+        ]
+      }
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "bash ~/.imt-tools/imt/_system/tools/execution_check/statusline_record.sh",
+    "refreshInterval": 60
+  }
+}

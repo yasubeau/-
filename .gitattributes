@@ -1,0 +1,16 @@
+# IMT-GITATTRIBUTES-START（統合マーケ理論の書く所。この行から IMT-GITATTRIBUTES-END の行までは、プログラムが書き直します）
+# プログラムが書く記録と第10章の成果物は、2台で別々に変えた時に、1つのファイルの中で2台の中身を混ぜない
+/.imt-meta/** -merge
+/.imt-design-records/** -merge
+/構築編_第10章*.html -merge
+# 作業フォルダの CLAUDE.md は、食い違いの印を書き込ませない（1行目の印が読めなくなる。用意のコマンドが、新しいバージョンの方にそろえる）
+/CLAUDE.md -merge
+# フックが1行ずつ書き足す記録は、2台で別々に書き足された時に、両方の行を残して合わせる
+/.imt-meta/tmp/guard_log.jsonl merge=union
+/.imt-meta/tmp/hook_failures.log merge=union
+/.imt-meta/tmp/packs/hook_failures.log merge=union
+/.imt-meta/tmp/packs/turns.jsonl merge=union
+/.imt-meta/tmp/packs/agent_events.jsonl merge=union
+/.imt-meta/tmp/packs/.sealed/.imt-meta%2Ftmp%2Fpacks%2Fturns.jsonl merge=union
+/.imt-meta/tmp/packs/.sealed/.imt-meta%2Ftmp%2Fpacks%2Fagent_events.jsonl merge=union
+# IMT-GITATTRIBUTES-END

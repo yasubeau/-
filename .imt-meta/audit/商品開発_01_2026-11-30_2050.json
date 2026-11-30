@@ -1,0 +1,137 @@
+{
+  "chapter_key": "商品開発_01",
+  "chapter_name": "商品開発編 第1章（顕在欲求を特定する）",
+  "artifacts": [
+    "成果物/商品開発編_第1章_メイン顕在欲求_EC新商品.html"
+  ],
+  "rounds": 2,
+  "result": "監査PASS",
+  "round_1": {
+    "spec_items_count": null,
+    "candidate_items_count": 97,
+    "narrowing": {
+      "note": "ラウンド2の記録を参照（同一候補セット）"
+    },
+    "step5_2_judge_result": {
+      "file": "audit_judge_result.json",
+      "合格": 7,
+      "欠落": 0,
+      "要修正": 0,
+      "対象外": 23,
+      "判定不能": 0,
+      "材料不足": 0
+    },
+    "step5_3_excess_result": {
+      "file": "audit_excess_result.json",
+      "過剰": 0
+    },
+    "step5_5_citation_check": {
+      "file": "step5_5_result.json",
+      "kept": 30,
+      "dropped": 0
+    },
+    "step6_report_guide": {
+      "file": "step6_result_2.json",
+      "failures": 0,
+      "warnings": 0
+    },
+    "step6b_result": {
+      "file": "audit_step6b_result.json",
+      "findings": 0
+    },
+    "step6_7_nihongo_audit": {
+      "type": "軽い日本語監査（成果物の日本語監査・4段目）",
+      "指摘が挙がった文の総数": 41,
+      "2人以上が挙げて直した文": 10,
+      "1人だけが挙げて直さなかった文": 31,
+      "記録ファイル": [
+        ".imt-meta/tmp/nihongo/light.tsv",
+        ".imt-meta/tmp/nihongo/heavy.tsv"
+      ]
+    },
+    "a_fixes_applied": "書き換え10件（日本語監査の反映）",
+    "b_deletions_applied": 0
+  },
+  "round_2_re_audit": {
+    "step4_result": "候補97件・前回と完全一致（差分なし）。ファイル: audit_items_re.json",
+    "step4b_result": "候補一覧 audit_kept_re.json",
+    "step5_1_narrowing": {
+      "received_count": 97,
+      "narrow_A": {"file": "audit_narrow_A_re.json", "kept": 14},
+      "narrow_B": {"file": "audit_narrow_B_re.json", "kept": 26},
+      "union_both": 14,
+      "union_either_only": 12,
+      "union_total_kept": 26,
+      "dropped": 71
+    },
+    "step5_2_judge_result": {
+      "file": "audit_judge_result_re.json",
+      "total": 26,
+      "合格": 7,
+      "欠落": 0,
+      "要修正": 0,
+      "対象外": 19,
+      "判定不能": 0,
+      "材料不足": 0
+    },
+    "step5_3_excess_result": {
+      "file": "audit_excess_result_re.json",
+      "過剰候補": 1,
+      "detail": "活用先セクション表の最終行「公開後の見直し」を過剰候補として提示"
+    },
+    "step5_5_citation_check": {
+      "merged_input": "audit_merged_5-2_5-3_re.json（27件＝判定26件＋過剰候補1件）",
+      "judged": 27,
+      "kept": 26,
+      "dropped": 1,
+      "dropped_detail": [
+        {
+          "item_id": "商品開発_01_1-005",
+          "reason": "合格 の artifact_quote が成果物に存在しない（引用に充てたファイル名の文字列がHTML本文中に見つからず、機械検証で落とされた。実体は<title>タグとして存在し、かつ実ファイル名も商品開発編_第1章_メイン顕在欲求_EC新商品.htmlで正しく命名されており、ラウンド1の判定（<title>タグを引用に使用）では合格として確認済み。citationの選び方による機械的な取りこぼしで、実欠落ではない"
+        }
+      ],
+      "kept_by_verdict": {"対象外": 19, "合格": 6, "過剰": 1}
+    },
+    "step6_report_guide": {
+      "passed": true,
+      "failures": 0,
+      "warnings": 0,
+      "文の長さの警告": "0件（警告なし）"
+    },
+    "step6b_result": {
+      "file": "audit_step6b_result_re.json",
+      "findings_raised": 1,
+      "finding_detail": "「この成果物について」が第2〜8章すべてをこの欲求の上に積み上がると述べる一方、「活用先」は第2章と公開後の見直しの2工程のみ列挙",
+      "citation_check": "verify_citations.py --artifact-only で artifact_quote の実在は確認（手動grepでも一致を確認）。ただしスクリプトは4段目専用のreplacement必須チェックを持つため、このStep6-b用途では機械dropと手動確認を併用した"
+    },
+    "step7_classification": {
+      "過剰候補の根拠探索（Step5-3の1件）": {
+        "判定": "過剰ではない（正しい状態）",
+        "根拠": "レポートガイド B-21「活用先セクション」に『最後の行は必ず「公開後の見直し」にする』と明記されている（knowledge_レポートガイド.md:1060, 3908）。ナレッジ全体（レポートガイドを含む）を検索して根拠が見つかったため、Step7表の「過剰｜根拠が見つかった｜何もしない」に該当",
+        "action": "none"
+      },
+      "step6bのfindingの扱い": {
+        "判定": "乖離ではない（真の矛盾ではない）",
+        "根拠": "レポートガイド A-I-4「列挙範囲のルール」に『「後続章」はSI§12章間接続テーブルで本章成果物を直接インプットに持つ章に限定する。間接的に影響する後続章は列挙しない』と明記（knowledge_レポートガイド.md:1064付近）。SI§12商品開発編の章間接続テーブルでは、第1章の成果物を直接インプットに持つのは第2章のみ。一方『この成果物について』（A-I-3）には活用先と同じ『直接のみ』の限定ルールが無く、間接的な後続章への接続を書くことが許容されている。したがって両セクションの記述範囲の違いは、ガイド上の別々のルール（A-I-3は広い言及可、A-I-4は直接インプットのみに限定）が適用された結果であり、矛盾・乖離ではない",
+        "action": "none（成果物は修正しない）"
+      },
+      "a_fixes": [],
+      "b_deletions": [],
+      "notify": [],
+      "settled": [],
+      "unresolved": []
+    },
+    "step8": "修正対象なし（a_fixes・b_deletions ともに0件のためサブエージェント起動なし）",
+    "step6_7_nihongo_audit_round2": {
+      "実施": false,
+      "理由": "imt_nihongo_check.py --changed で前回の成果物の写し（before_step6.7.html）と現成果物を比較した結果、変わった文は12件（行870・882×2・942・956・962×2・997・1119・1208・1385・1477）。この12件は全て、ラウンド1のStep6.7で2人以上が挙げたlight.tsvの10行（870・882・942・956・962・997・1119・1208・1385・1477）に対する反映であり、新規に生じた変化は無いことを確認した。SKILL.md Step6.7(d)「並んだ文が無ければ、その回のStep6.7は行わない」の対象と判断し、ラウンド2では成果物の日本語監査を実施していない"
+    }
+  },
+  "audit_runlog_check": {
+    "exit_code": 0,
+    "message": "[audit_runlog] 機械照合はそろっています: 商品開発編_第1章_メイン顕在欲求_EC新商品.html"
+  },
+  "settled_gaps_count": 0,
+  "unresolved_count": 0,
+  "final_verdict": "監査PASS（4段とも乖離ゼロ・unresolved 0件）"
+}
