@@ -1,0 +1,1991 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>メイン顕在欲求 — ギターケース｜商品開発編 第1章</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* B-2 配色パレット */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f5f4f0;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --text: #1a1a1a;
+  --text-secondary: #6b6860;
+  --text-muted: #9b978f;
+  --accent: #2563eb;
+  --accent-light: #eff4ff;
+  --accent-border: #c7d7fd;
+  --positive: #0c7a5c;
+  --positive-bg: #eef8f4;
+  --positive-border: #c4e8db;
+  --caution: #92400e;
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --negative: #dc4a22;
+  --negative-bg: #fef2ee;
+  --negative-border: #fcd5c8;
+  --accent-purple: #6d28d9;
+  --accent-purple-bg: #ede9fe;
+  --accent-purple-border: #c4b5fd;
+  --emphasis-band: #4f46e5;
+  --step-1: #eef1f6;
+  --step-2: #d5dfef;
+  --step-3: #b3c6e6;
+  --step-4: #8aa8d8;
+  --step-5: #5f83c4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+/* B-3 タイポグラフィ */
+:root {
+  --font-sans: 'Noto Sans JP', -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+h1, h2, h3, h4, th, .summary-card .label, .summary-card .sub { word-break: auto-phrase; }
+th, td, .summary-card { text-wrap: pretty; }
+
+/* B-1 ページ全体の骨格 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sec {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.sec:last-child { border-bottom: none; }
+.sec h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.sec h3 {
+  font-size: 20px;
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin: 48px 0 12px;
+}
+.sec h2 + h3 { margin-top: 24px; }
+.sec h3:first-child { margin-top: 0; }
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.report-footer {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding: 22px 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.report-footer p { margin: 0; }
+
+/* B-1 ヒーローヘッダー */
+.hero {
+  background: linear-gradient(135deg, #f8f7f4 0%, #eef0f5 50%, #f0f4ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '01';
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  font-family: var(--font-serif);
+  font-size: 220px;
+  font-weight: 600;
+  color: rgba(37,99,235,.05);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-meta span::before { content: '— '; }
+
+/* A-I-3 見出し */
+.sec h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 40px 0 8px;
+}
+.sec h2 + h4, .sec h3 + h4 { margin-top: 24px; }
+.sec h4:first-child { margin-top: 0; }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; }
+.about-card > div { margin-bottom: 18px; }
+.about-card > div:last-child { margin-bottom: 0; }
+
+/* B-4 コンテンツ要素 */
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.guide-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.guide-box h4 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.guide-box p { margin-bottom: 8px; }
+.guide-box p:last-child { margin-bottom: 0; }
+
+.prose {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.market-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+.market-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.def-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
+.def-card h4 { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+.def-card .def-body { font-size: 13px; line-height: 1.75; }
+
+/* B-5 テーブル */
+.table-container { margin-bottom: 24px; }
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafaf6; }
+tbody td {
+  min-width: 140px;
+}
+tbody td.col-fixed-vocab {
+  white-space: nowrap;
+  text-align: center;
+}
+tbody td.col-longtext {
+  min-width: 260px;
+}
+.table-wrap-sub {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.table-wrap-sub table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sub-table-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 8px; }
+
+/* B-16 コンテナ内縦スクロール固定ヘッダー */
+.table-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+@media print {
+  .table-scroll { max-height: none; overflow: visible; }
+}
+
+/* B-14 スティッキー文脈列（左固定） */
+.table-scroll thead th.col-ctx-1,
+.table-scroll tbody td.col-ctx-1 {
+  position: sticky;
+  left: 0;
+  width: 70px;
+  min-width: 70px;
+  white-space: nowrap;
+}
+.table-scroll thead th.col-ctx-2,
+.table-scroll tbody td.col-ctx-2 {
+  position: sticky;
+  left: 70px;
+  min-width: 200px;
+}
+.table-scroll tbody td.col-ctx-1,
+.table-scroll tbody td.col-ctx-2 {
+  background: var(--surface);
+  z-index: 5;
+}
+.table-scroll thead th.col-ctx-1,
+.table-scroll thead th.col-ctx-2 {
+  background: var(--surface-alt);
+  z-index: 11;
+}
+/* 固定した範囲の右端を示す罫線は、最後の文脈列に付ける（1列固定の表は1列目、2列固定の表は2列目） */
+.tree-table thead th.col-ctx-1,
+.tree-table tbody td.col-ctx-1 { border-right: 1px solid var(--border); }
+.cand-table thead th.col-ctx-2,
+.cand-table tbody td.col-ctx-2 { border-right: 1px solid var(--border); }
+/* 表ごとの列幅 */
+.tree-table td.col-layer { min-width: 240px; }
+.cand-table td.col-want { min-width: 220px; }
+.cand-table td.col-from { min-width: 170px; }
+.cand-table td.col-voice { min-width: 300px; }
+
+/* A-III-1 テーブルの読み方ガイド */
+.read-guide {
+  display: grid;
+  grid-template-columns: fit-content(200px) 1fr;
+  gap: 8px 18px;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+.read-guide dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.read-guide dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* B-6 ボックス */
+.confirmed-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 24px 0;
+}
+.confirmed-box h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+.confirmed-box ul { margin: 0; padding-left: 18px; }
+.confirmed-box li { margin-bottom: 4px; }
+.confirmed-box li:last-child { margin-bottom: 0; }
+
+.box-quote {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 12px 0;
+}
+.box-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* B-7 バッジ */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 100px; white-space: nowrap; border: 1px solid; }
+.badge-positive { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+.badge-caution { background: var(--caution-bg); color: var(--caution); border-color: var(--caution-border); }
+.badge-negative { background: var(--negative-bg); color: var(--negative); border-color: var(--negative-border); }
+.badge-neutral { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.badge-kind { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+.badge-lg { min-width: 76px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-width: 2px; text-align: center; }
+
+/* B-9 サマリーグリッドカード */
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+.summary-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.summary-card .value { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--accent); }
+.summary-card .unit { font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+.summary-card .sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.summary-card.status-positive .value { color: var(--positive); }
+.summary-card.status-caution .value { color: var(--caution); }
+.summary-card.status-muted .value { color: var(--text-muted); }
+
+/* B-10 テーブルコピーボタン */
+.table-container { position: relative; }
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.table-container:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  z-index: 12;
+}
+.table-container:not(:has(.toolbar-left > *)) thead th:last-child { padding-right: 52px; }
+.table-container.is-scroll-x:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: static;
+  padding: 8px 0;
+  justify-content: flex-end;
+}
+.table-container.is-scroll-x thead th:last-child { padding-right: 16px; }
+.table-toolbar .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+  padding: 0;
+}
+.copy-btn:hover {
+  background: #fff;
+  color: var(--text);
+}
+.copy-btn.copied {
+  background: var(--positive);
+  color: #fff;
+  border-color: var(--positive);
+}
+
+/* B-13 テーブルのフィルター機能 */
+.table-toolbar .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.filter-group label { font-weight: 600; }
+.filter-group select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+tbody tr.filtered-out { display: none; }
+
+/* B-1 インプットデータ */
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.input-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.input-card .input-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.input-card .input-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.input-card .input-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 100px; border: 1px solid; }
+.input-badge.real { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.input-badge.mock { background: var(--surface); color: var(--text-secondary); border-color: var(--text-muted); border-style: dashed; }
+.input-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.input-list li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.input-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* B-17 フロート目次 */
+.is-float-band-l .container { padding-left: 36px; }
+.is-float-band-l .toc-toggle {
+  left: 0;
+  writing-mode: vertical-rl;
+  padding: 12px 6px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+.toc-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: all .15s;
+}
+.toc-toggle:hover {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.toc-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  width: 320px;
+  max-height: 80vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  overflow-y: auto;
+  display: none;
+}
+.toc-panel.open { display: block; }
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.toc-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.toc-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.toc-close:hover { background: var(--surface-alt); color: var(--text); }
+.toc-body { padding: 8px 0; }
+.toc-body details { border-bottom: 1px solid var(--border-light); }
+.toc-body details:last-child { border-bottom: none; }
+.toc-body summary {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toc-body summary::-webkit-details-marker { display: none; }
+.toc-body summary::before {
+  content: '\25B6';
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform .15s;
+}
+.toc-body details[open] > summary::before { transform: rotate(90deg); }
+.toc-body summary:hover { background: var(--surface-alt); }
+.toc-body summary.toc-active { color: var(--accent); background: var(--accent-light); }
+.toc-item {
+  display: block;
+  padding: 6px 18px 6px 36px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc-item:hover { background: var(--surface-alt); color: var(--text); }
+.toc-item.toc-active { color: var(--accent); font-weight: 600; }
+.toc-item-id {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 6px;
+}
+@media print { .toc-toggle, .toc-panel { display: none !important; } }
+
+/* B-20 定義集 サイドパネル */
+.glossary-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+.glossary-float[open] {
+  z-index: 1100;
+}
+.glossary-float__summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  user-select: none;
+  white-space: nowrap;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.glossary-float__summary::-webkit-details-marker { display: none; }
+.glossary-float__summary::marker { display: none; }
+.glossary-float__summary:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transform: translateY(-1px);
+}
+.glossary-float__label { line-height: 1; }
+.glossary-float[open] .glossary-float__body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, calc(100vw - 32px));
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid var(--border);
+  padding: 32px 28px 28px;
+  box-shadow: -16px 0 32px rgba(0,0,0,0.18);
+  z-index: 1001;
+  animation: glossary-slide-in 0.22s ease-out;
+}
+@keyframes glossary-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.glossary-float[open] .glossary-float__summary {
+  position: fixed;
+  bottom: 24px;
+  right: calc(min(480px, 100vw - 32px) + 16px);
+  z-index: 1002;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .glossary-float[open] .glossary-float__summary {
+    top: 0;
+    bottom: auto;
+    right: 0;
+    width: min(480px, calc(100vw - 32px));
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 15px 28px;
+  }
+  .glossary-float[open] .glossary-float__body { padding-top: 76px; }
+}
+.glossary-float[open] .glossary-float__label::after {
+  content: '  ✕';
+  margin-left: 4px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.glossary-float__body .guide-box { margin-bottom: 18px; }
+.glossary-float__body h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.glossary-float__body table { font-size: 13px; width: 100%; border-collapse: collapse; }
+.glossary-float__body table th,
+.glossary-float__body table td { padding: 8px 10px; vertical-align: top; line-height: 1.6; }
+@media (max-width: 640px) {
+  .glossary-float { bottom: 16px; right: 16px; }
+}
+.is-float-band-r .container { padding-right: 36px; }
+.is-float-band-r .glossary-float:not([open]) { right: 0; writing-mode: vertical-rl; }
+.is-float-band-r .glossary-float:not([open]) .glossary-float__summary,
+.is-float-band-r .modal-float {
+  right: 0;
+  writing-mode: vertical-rl;
+  padding: 14px 6px;
+  border-radius: 8px 0 0 8px;
+}
+
+/* 図（この成果物で作った部品） */
+.fig {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.fig-title { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.chain-row {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.chain-step {
+  flex: 1 1 150px;
+  min-width: 150px;
+  max-width: 200px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.chain-step-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.chain-step-note { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.chain-link {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+.chain-axis { font-size: 12px; color: var(--text-secondary); margin-top: 12px; }
+.grain-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grain-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.grain-cell.grain-fit { background: var(--accent-light); border-color: var(--accent-border); }
+.grain-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.grain-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.nest-outer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-alt);
+}
+.nest-outer-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.nest-inner-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.nest-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.nest-inner.nest-strong { border-width: 2px; border-color: var(--accent-border); }
+.nest-inner-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.nest-inner-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 768px) {
+  .grain-row, .nest-inner-row { grid-template-columns: 1fr; }
+  .chain-row { flex-direction: column; }
+  .chain-link { justify-content: center; transform: rotate(90deg); }
+}
+
+/* B-1 レスポンシブ */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .sec { padding: 32px 0; }
+  .sec h2 { font-size: 22px; }
+  .sec h3 { font-size: 18px; }
+  .sec h4 { font-size: 16px; }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { font-size: 24px; }
+  .hero-inner { padding: 0 16px; }
+  .input-grid { grid-template-columns: 1fr; }
+}
+
+/* B-1 印刷用スタイル */
+@media print {
+  body { background: #fff; }
+  .hero { padding: 32px 0 24px; }
+  .hero::before { display: none; }
+  .glossary-float { display: none !important; }
+  .table-toolbar { display: none; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  thead { display: table-header-group; }
+  thead th { position: static; }
+  tbody td.col-ctx-1, tbody td.col-ctx-2, tbody td.col-ctx-3,
+  thead th.col-ctx-1, thead th.col-ctx-2, thead th.col-ctx-3 { position: static; }
+  tr { break-inside: avoid; }
+  .sec, .guide-box, .def-card, .market-card,
+  .interpretation-comment, .confirmed-box { break-inside: avoid; }
+  .sec { padding: 24px 0; }
+}
+
+a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<button class="toc-toggle" onclick="toggleToc()">目次</button>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-header">
+    <span class="toc-header-title">目次</span>
+    <button class="toc-close" onclick="toggleToc()">&times;</button>
+  </div>
+  <div class="toc-body">
+    <details open>
+      <summary data-group="group-top">メイン顕在欲求 — ギターケース</summary>
+      <a class="toc-item" href="#sec-summary" onclick="tocJump(event)">サマリー</a>
+      <a class="toc-item" href="#sec-about" onclick="tocJump(event)">この成果物について</a>
+      <a class="toc-item" href="#sec-background" onclick="tocJump(event)">背景にある考え方</a>
+      <a class="toc-item" href="#sec-main" onclick="tocJump(event)">メイン顕在欲求</a>
+      <a class="toc-item" href="#sec-tree" onclick="tocJump(event)">サンプル商品の機能から広げたベネフィット</a>
+      <a class="toc-item" href="#sec-candidates" onclick="tocJump(event)">抜き出した顕在欲求の候補と検証</a>
+      <a class="toc-item" href="#sec-policy" onclick="tocJump(event)">利用者の決めごと</a>
+      <a class="toc-item" href="#sec-undecided" onclick="tocJump(event)">決めきれていないこと</a>
+      <a class="toc-item" href="#usage" onclick="tocJump(event)">活用先</a>
+      <a class="toc-item" href="#sec-input" onclick="tocJump(event)">インプットデータ</a>
+    </details>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="pill">商品開発編 第1章</div>
+    <h1>メイン顕在欲求 — ギターケース</h1>
+    <div class="hero-meta">
+      <span>出力日: 2026-12-01</span>
+      <span>モデル: claude-opus-5-5</span>
+      <span>実行環境: SI v2026-12-01_1831</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="group-top">
+
+  <section class="sec" id="sec-summary">
+    <span class="section-label">SUMMARY</span>
+    <h2>サマリー</h2>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="label">手がかりにしたサンプル商品</div>
+        <div class="value">15<span class="unit">商品</span></div>
+        <div class="sub">ケース・スタンド・エフェクターボード周り・譜面台の4種類</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">機能から広げたベネフィット</div>
+        <div class="value">29<span class="unit">件</span></div>
+        <div class="sub">1件ごとに5階層まで広げた</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">抜き出した顕在欲求の候補</div>
+        <div class="value">10<span class="unit">件</span></div>
+        <div class="sub">ベネフィットの上の層と、使った人の声から</div>
+      </div>
+      <div class="summary-card status-positive">
+        <div class="label">2つの条件を満たした候補</div>
+        <div class="value">6<span class="unit">件</span></div>
+        <div class="sub">どれもメインに置ける</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">背後の潜在欲求</div>
+        <div class="value">4<span class="unit">件</span></div>
+        <div class="sub">LF8（本能に根ざした8つ）が1件・非LF8が3件</div>
+      </div>
+    </div>
+
+    <p class="prose">これから作る商品が応える欲求を1つに決めるために、楽器の周辺用品で既に売れている15商品の機能をベネフィットに広げ、顕在欲求の候補を10件抜き出して、2つの条件で検証しました。使った人の声は、Amazon の商品ページと Yahoo!知恵袋から取ったもので、実際の見込み客にはまだ確かめていません。</p>
+
+    <div class="confirmed-box">
+      <h4>ここで確定したこと</h4>
+      <ul>
+        <li>メイン顕在欲求を「ギターを持ち運ぶ時に、傷ついたり壊れたりする心配をなくしたい」に決めた（利用者が選んだ）</li>
+        <li>この欲求は、欲求として成立しているか（条件A）と、持つ人と持たない人が分かれる大きさか（条件B）の両方を満たしている</li>
+        <li>この欲求の背後にある潜在欲求は4つで、そのうち1つは影響力の強いLF8の「恐怖、痛み、危険を免れたい」である</li>
+        <li>利用者の決めごと4つ（本格ギアであること・高単価・語れる中身・楽器の周辺用品）を、第8章で要件にするために記録した</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-about">
+    <span class="section-label">ABOUT</span>
+    <h2>この成果物について</h2>
+    <div class="about-card">
+      <div>
+        <h4>この成果物は何の文書か</h4>
+        <p>これから作る商品が、どの欲求に応えるものなのかを1つに決めた文書です。</p>
+        <p>商品開発編の出発点にあたる文書なので、前の章はありません。ここで決めた欲求を基準にして、第2章ではその欲求を満たす選択肢（競合）の範囲を決めます。続く第3章の競合調査、第4章の見込み客リサーチ、第6章のベネフィットと機能の洗い出し、第7章の提供価値の定義、第8章の商品要件の定義まで、すべてこの欲求が土台になります。ここが変わると、後の章はすべてやり直しになります。</p>
+      </div>
+      <div>
+        <h4>欲求は作れないので、既に売れている商品から見つける</h4>
+        <p>欲求は人の中に元からあるもので、売り手が作り出すことはできません。できるのは見つけることだけです。今回は、入る市場（楽器の周辺用品）は決まっていましたが、応えたい欲求は決まっていませんでした。そこで、その市場で既に売れている商品を手がかりにしました。商品が備えている機能から、使う人が得られる結果や変化をたどっていくと、その先に、その商品が応えている欲求が現れます。</p>
+        <p>手がかりにした商品と同じ商品を作る必要はありません。同じ欲求に、別のやり方で応える商品を作ってもかまいません。</p>
+      </div>
+      <div>
+        <h4>メイン顕在欲求は、事業の判断で1つに決める</h4>
+        <p>2つの条件を通った候補が何件あっても、商品の土台に置けるのは1つです。どれを選ぶかは、作れる製法や売り方との相性といった事業の条件で決まります。この成果物のメイン顕在欲求は、条件を満たした6件の中から利用者が選んだものです。</p>
+      </div>
+      <div>
+        <h4>声はネットから取り、実際の見込み客には確かめていない</h4>
+        <p>商品開発編を始める時に、利用者は、見込み客に直接聞く調べを行わずに進める方を選びました。そのため、この成果物で裏付けに使った声は、Amazon の商品ページに出ている使った人の声と、Yahoo!知恵袋の質問の冒頭だけです。実際の見込み客に聞いて確かめていない所には、<span class="badge badge-kind">実際の見込み客では未確認</span> の印を付けています。</p>
+        <p>また、利用者が決める所の一部を Claude に任せています。Claude が決めた所には <span class="badge badge-kind">Claude が決めた・変えられます</span> の印を付けています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-background">
+    <h2>背景にある考え方</h2>
+
+    <h3>顕在欲求と潜在欲求</h3>
+    <p>人の欲求には2つの層があります。潜在欲求は、本人が自覚していない根っこの欲求です。顕在欲求は、本人が自覚していて、言葉にできる欲求です。商品開発の土台に置くのは顕在欲求のほうで、潜在欲求はその背後にあるものとして併記します。背後の潜在欲求が分かっていると、後の章で、その欲求にどれだけ深く届く商品かを見分けられます。</p>
+
+    <h3>欲求が土台に使えるかを見る2つの条件</h3>
+    <p>候補に挙がった言い方が、本当に顕在欲求として使えるかを、2つの条件で確かめます。</p>
+    <p>条件Aは、欲求として成立しているかです。3つを全部満たす必要があります。1つめは、主語が見込み客であること（「このケースは衝撃に強い」は商品側の話で、欲求ではありません）。2つめは「〜したい」の形で言えること（「ケースが重い」は状態の説明で、欲求ではありません）。3つめは、やり方を指定していないこと（「ハードケースが欲しい」はやり方の指定です）。ただし、自社が応えられる範囲を示す語（「ギターを持ち運ぶ時に」など）は入れてかまいません。これがないと範囲が広がりすぎて使えなくなります。</p>
+    <p>条件Bは、その欲求を持つ人と持たない人がはっきり分かれる大きさかです。粗すぎても細かすぎても使えません。</p>
+
+    <div class="fig">
+      <div class="fig-title">条件B：欲求の大きさの見方</div>
+      <div class="grain-row">
+        <div class="grain-cell">
+          <div class="grain-head">粗すぎる</div>
+          <div class="grain-body">例：快適に暮らしたい。ほぼ全員が持っていて、持たない人がいない</div>
+        </div>
+        <div class="grain-cell grain-fit">
+          <div class="grain-head">ちょうどよい</div>
+          <div class="grain-body">例：ゴミ箱のニオイへの嫌悪感をなくしたい。持つ人と持たない人が分かれる</div>
+        </div>
+        <div class="grain-cell">
+          <div class="grain-head">細かすぎる</div>
+          <div class="grain-body">例：朝のキッチンを爽やかにしたい。場面が限られていて、当てはまる人が限られる</div>
+        </div>
+      </div>
+      <p class="chain-axis">左へ行くほど当てはまる人が増え、右へ行くほど減ります。真ん中の幅がどこまでかは、見込み客が友人に「実は○○したいんだよね」と言った時に、会話として成り立つかで見ます。抽象的すぎて会話にならなければ粗すぎ、「え、そこ？」となれば細かすぎです。</p>
+    </div>
+
+    <h3>潜在欲求の内訳</h3>
+    <p>潜在欲求は2つの群に分かれます。LF8は人間の本能に根ざした8つで、非LF8より人を動かす力が強く働きます。非LF8は19あり、LF8ほどではないものの、人を動かす動機です。背後の潜在欲求としてLF8につながっている欲求ほど、後の章で作るベネフィットの訴求力が高くなります。</p>
+
+    <div class="fig">
+      <div class="fig-title">LF8と非LF8の分かれ方</div>
+      <div class="nest-outer">
+        <div class="nest-outer-label">潜在欲求（本人が自覚していない根っこの欲求）</div>
+        <div class="nest-inner-row">
+          <div class="nest-inner nest-strong">
+            <div class="nest-inner-head">LF8（8つ）</div>
+            <div class="nest-inner-body">生き残り・人生を楽しみ・長生きしたい／食べ物、飲み物を味わいたい／恐怖、痛み、危険を免れたい／性的に交わりたい／快適に暮らしたい／他者に勝り、世の中に後れを取りたくない／愛する人を気にかけ、守りたい／社会的に認められたい</div>
+          </div>
+          <div class="nest-inner">
+            <div class="nest-inner-head">非LF8（19）</div>
+            <div class="nest-inner-body">情報が欲しい／好奇心を満たしたい／身体や環境を清潔にしたい／能率よくありたい／便利であってほしい／信頼性・質の良さが欲しい／美しさと流行を表現したい／節約し、利益を上げたい／掘り出し物を見つけたい／所属・帰属したい／自己表現・独自性を発揮したい／自尊心を満たしたい／達成感を感じたい／権力・支配欲を満たしたい／注目・称賛されたい／自由・独立を求めたい／新しさ・刺激が欲しい／安定・安心が欲しい／罪悪感を避けたい</div>
+          </div>
+        </div>
+      </div>
+      <p class="chain-axis">枠が太いほうがLF8です。2つの群に重なりはなく、どちらかに入ります。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-main">
+    <h2>メイン顕在欲求</h2>
+    <p class="section-desc">商品開発の土台になる欲求を1つに決めるために、候補10件のうち条件Aと条件Bの両方を満たした6件の中から、利用者が1件を選びました。判定の物差しは「背景にある考え方」の条件Aと条件Bです。選ばれたのは、ケースの4商品の機能から出た欲求で、ケースの中でギターが動く心配や、ケースの重さと守る力のどちらを取るかの迷いが、使った人の声に出ていました。</p>
+
+    <div class="market-card">
+      <h4>ギターを持ち運ぶ時に、傷ついたり壊れたりする心配をなくしたい</h4>
+      <p style="font-size:14px;color:var(--text-secondary);">利用者が、条件を満たした6件の中から選びました。 <span class="badge badge-kind">実際の見込み客では未確認</span></p>
+      <ul style="margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.85;">
+        <li>条件A・主語が見込み客か：<span class="badge badge-positive">○</span> 心配しているのはギターを持ち運ぶ本人で、ケースの性能の話ではない</li>
+        <li>条件A・「〜したい」で言えるか：<span class="badge badge-positive">○</span> 「心配をなくしたい」で成立している</li>
+        <li>条件A・やり方を指定していないか：<span class="badge badge-positive">○</span> ハードケース・ギグバッグといったやり方は入っていない。「ギターを持ち運ぶ時に」は自社が応える範囲を示す語なので含めてよい</li>
+        <li>条件B・人が分かれる大きさか：<span class="badge badge-positive">○</span> スタジオやライブ、引っ越しや宅配便でギターを運ぶ人は持ち、家の中でしか弾かない人は持たない。友人に「ギターを持って出かける時、ぶつけたり壊したりしないかずっと気になるんだよね」と言って会話が成り立つ</li>
+      </ul>
+    </div>
+
+    <h3>背後の潜在欲求</h3>
+
+    <div class="sub-table-label">LF8（影響力の強い8つから）</div>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap-sub">
+        <table>
+          <thead>
+            <tr><th>潜在欲求</th><th>メイン顕在欲求とのつながり</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>恐怖、痛み、危険を免れたい</td><td>大事なギターがぶつかって傷つく、ネックやヘッドが折れる、という損を避けたい</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub-table-label">非LF8（19の二次的欲求から）</div>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap-sub">
+        <table>
+          <thead>
+            <tr><th>潜在欲求</th><th>メイン顕在欲求とのつながり</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>安定・安心が欲しい</td><td>移動中にケースの中を何度も気にせず、着くまで落ち着いて過ごしたい</td></tr>
+            <tr><td>信頼性・質の良さが欲しい</td><td>このケースに入れておけば大丈夫だと、任せられる入れ物を持ちたい</td></tr>
+            <tr><td>節約し、利益を上げたい</td><td>傷や破損の修理にお金をかけたり、ギターの値打ちを下げたりしたくない</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-tree">
+    <h2>サンプル商品の機能から広げたベネフィット</h2>
+
+    <div class="guide-box">
+      <h4>ベネフィットの5階層</h4>
+      <p>ベネフィットは、商品を使うことで見込み客が得られる結果や変化です。機能から始めて5つの階層へ広げていくと、いちばん上の層で潜在欲求に行き当たります。顕在欲求は、上から2つの層（生活シーン変化と潜在欲求接続）のあたりに現れます。</p>
+      <div class="fig">
+        <div class="fig-title">機能から潜在欲求までの5階層</div>
+        <div class="chain-row">
+          <div class="chain-step">
+            <div class="chain-step-name">階層1 機能的結果</div>
+            <div class="chain-step-note">機能そのものが備えている事実。人が使っていなくても成り立つ</div>
+          </div>
+          <div class="chain-link">⇒</div>
+          <div class="chain-step">
+            <div class="chain-step-name">階層2 行動変化</div>
+            <div class="chain-step-note">使う人のやることがどう変わるか</div>
+          </div>
+          <div class="chain-link">⇒</div>
+          <div class="chain-step">
+            <div class="chain-step-name">階層3 心理変化</div>
+            <div class="chain-step-note">使う人の気持ちがどう変わるか</div>
+          </div>
+          <div class="chain-link">⇒</div>
+          <div class="chain-step">
+            <div class="chain-step-name">階層4 生活シーン変化</div>
+            <div class="chain-step-note">暮らしのどの場面がどう変わるか</div>
+          </div>
+          <div class="chain-link">⇒</div>
+          <div class="chain-step">
+            <div class="chain-step-name">階層5 潜在欲求接続</div>
+            <div class="chain-step-note">根っこのどの欲求につながるか</div>
+          </div>
+        </div>
+        <p class="chain-axis">矢印は、左が右を生むという向きです（機能的結果があるから行動が変わり、行動が変わるから気持ちが変わる）。途中の層を飛ばすと、機能と欲求が直接つながっているように見えて、本当は何に応えているのかが分からなくなります。</p>
+      </div>
+    </div>
+
+    <p class="section-desc">どの商品がどの欲求に応えているかを読み取るために、サンプル商品15商品の機能を29件のベネフィットに広げました。確かめるのは、それぞれの機能が最後にどの潜在欲求に行き着くかです。判定の物差しは、すぐ上の5階層の定義です。階層1は商品ページに書かれた事実で、階層2から階層5は、その事実と使った人の声から読み取った推論です。ケースからは危険を免れる欲求が、スタンドからは危険を免れる欲求と安心の欲求が、エフェクターボード周りと譜面台からは能率と便利さの欲求が、主に出ました。</p>
+
+    <div class="sub-table-label">ケース（4商品：Gator ハードケース GWE-ELEC 15,321円・Fender Classic Series Wood Case 24,200円・Gator Transit ギグバッグ 14,100円・CAHAYA ハードケース 12,273円）</div>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="tree-table" style="min-width: 1500px">
+            <thead>
+              <tr>
+                <th class="col-ctx-1">機能</th>
+                <th>階層1 機能的結果</th>
+                <th>階層2 行動変化</th>
+                <th>階層3 心理変化</th>
+                <th>階層4 生活シーン変化</th>
+                <th>階層5 潜在欲求接続</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-bid="B-001">
+                <td class="col-ctx-1">合板をビニールで包んだ硬い外殻（Gator GWE・Fender・CAHAYA）</td>
+                <td class="col-layer">外からぶつかったり押されたりしても殻が受け止め、中のギターに力が届きにくい</td>
+                <td class="col-layer">電車や車の中で、ケースを人や物に当てないように気を張り続けなくなる</td>
+                <td class="col-layer">移動中にギターが傷ついていないか、何度も確かめたくなる気持ちが小さくなる</td>
+                <td class="col-layer">スタジオやライブ会場でケースを開けた時に、出かける前と同じ状態のギターを取り出せる</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／安定・安心が欲しい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-002">
+                <td class="col-ctx-1">硬い外殻（宅配便や引っ越しで送る時）</td>
+                <td class="col-layer">箱の中で他の荷物と重なっても、殻の形が崩れない</td>
+                <td class="col-layer">ギターを送る時に、自分で段ボールや緩衝材を集めて梱包しなくなる</td>
+                <td class="col-layer">運送中に壊れないか、という気がかりが小さくなる</td>
+                <td class="col-layer">引っ越しや修理でギターを送る日に、ケースに入れて送り出すだけで済む</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／能率よくありたい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-003">
+                <td class="col-ctx-1">ギターの形に合わせた内寸とネック・ブリッジのパッド（Gator GWE・Fender はストラト・テレ用、CAHAYA はパッド付き）</td>
+                <td class="col-layer">ケースの中でギターの胴とネックが支えられ、動く隙間が狭くなる</td>
+                <td class="col-layer">運ぶ時に、ケースを傾けないようにそっと持たなくなる</td>
+                <td class="col-layer">ヘッドやネックが中でぶつかっていないか、という不安が小さくなる</td>
+                <td class="col-layer">ケースを立てたり寝かせたりしながら運んでも、着いた時にヘッドやネックに傷が無い</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／信頼性・質の良さが欲しい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-004">
+                <td class="col-ctx-1">鍵付きのラッチ（Gator GWE は鍵で二重ロック、CAHAYA は金属ラッチ3つと鍵）</td>
+                <td class="col-layer">ラッチを閉めて鍵をかけると、ふたが勝手に開かず、他人も開けられない</td>
+                <td class="col-layer">持ち上げた時にふたが開いてギターが落ちないかを、毎回確かめなくなる</td>
+                <td class="col-layer">ケースを人に預けたり、会場に置いたりする時の心配が小さくなる</td>
+                <td class="col-layer">ライブハウスの楽屋や移動の車に、ケースを置いたまま離れられる</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／安定・安心が欲しい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-005">
+                <td class="col-ctx-1">耐水性のある外張り（Gator GWE の Tolex PVC）</td>
+                <td class="col-layer">表面が水をはじき、雨や水はねが中にしみにくい</td>
+                <td class="col-layer">雨の日でも、ケースにビニールをかぶせたり、出かけるのをやめたりしなくなる</td>
+                <td class="col-layer">天気予報を見て、ギターを持ち出すか迷うことが減る</td>
+                <td class="col-layer">雨の日の練習やライブにも、いつもと同じケースで出かけられる</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／安定・安心が欲しい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-006">
+                <td class="col-ctx-1">ケースの中の小物入れ（Gator GWE・Fender・CAHAYA）</td>
+                <td class="col-layer">ケースの中に、弦・ケーブル・ピックなどを入れる場所がある</td>
+                <td class="col-layer">小物を別の袋に分けて持たず、ケース1つで出かける</td>
+                <td class="col-layer">忘れ物をしていないか、という気がかりが小さくなる</td>
+                <td class="col-layer">スタジオに着いてから、弦やピックを忘れて買いに走ることがなくなる</td>
+                <td class="col-layer">能率よくありたい（非LF8）／便利であってほしい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-007">
+                <td class="col-ctx-1">20mm 厚のパッドとマイクロフリースの内装（Gator Transit）</td>
+                <td class="col-layer">布のケースでも、厚いパッドが外からの衝撃をやわらげ、柔らかい布が塗装に触れる</td>
+                <td class="col-layer">ハードケースより軽いケースを選んでも、ギターを守ることを諦めない</td>
+                <td class="col-layer">軽いケースにしたせいでギターを傷めないか、という迷いが小さくなる</td>
+                <td class="col-layer">ケースを背負って電車や自転車で移動する日も、ギターを持ち出せる</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／便利であってほしい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-008">
+                <td class="col-ctx-1">ハードケースより軽い重さ（Gator Transit は 1.97kg。ハードケースは 4.51〜6kg）</td>
+                <td class="col-layer">ケースの重さが、ハードケースの半分以下になる</td>
+                <td class="col-layer">ギターを持って歩く距離が長い日でも、ケースを持って出かける</td>
+                <td class="col-layer">ギターを持って出かけること自体を、おっくうに感じにくくなる</td>
+                <td class="col-layer">練習やライブの帰りに、肩や腕の疲れを引きずらずに過ごせる</td>
+                <td class="col-layer">快適に暮らしたい（LF8）</td>
+              </tr>
+              <tr data-bid="B-009">
+                <td class="col-ctx-1">A4 が入る外ポケットと電子機器用の収納（Gator Transit）</td>
+                <td class="col-layer">ケースを開けずに、楽譜・ケーブル・小さな機器を出し入れできる</td>
+                <td class="col-layer">楽譜とケーブルを別のかばんに入れず、ケース1つで出かける</td>
+                <td class="col-layer">両手がふさがって荷物を落とす心配が小さくなる</td>
+                <td class="col-layer">スタジオに入るまで、手に持つ荷物がケース1つで済む</td>
+                <td class="col-layer">能率よくありたい（非LF8）／便利であってほしい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-010">
+                <td class="col-ctx-1">メーカーのロゴと昔ながらの見た目（Fender）</td>
+                <td class="col-layer">ケースにメーカーのロゴが入り、昔ながらの形と黒い内装で作られている</td>
+                <td class="col-layer">ギターに付いてきた布のケースから、メーカーのそろったケースに替える</td>
+                <td class="col-layer">自分のギターにふさわしい入れ物に入っている、と思える</td>
+                <td class="col-layer">スタジオや会場に、そのケースを持って堂々と入れる</td>
+                <td class="col-layer">自己表現・独自性を発揮したい（非LF8）／信頼性・質の良さが欲しい（非LF8）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-table-label">スタンド（4商品：HERCULES GS525B 15,950円・HERCULES GS432B PLUS 12,307円・ヤマハ L-85 13,190円・CASIO CS-46P 12,650円）</div>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="tree-table" style="min-width: 1500px">
+            <thead>
+              <tr>
+                <th class="col-ctx-1">機能</th>
+                <th>階層1 機能的結果</th>
+                <th>階層2 行動変化</th>
+                <th>階層3 心理変化</th>
+                <th>階層4 生活シーン変化</th>
+                <th>階層5 潜在欲求接続</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-bid="B-011">
+                <td class="col-ctx-1">ギターを5本並べられるラック（GS525B。荷重限度 80kg）</td>
+                <td class="col-layer">1台に5本のギターやベースを、並べて立てておける</td>
+                <td class="col-layer">ケースにしまわず、何本ものギターを出したまま置いておく</td>
+                <td class="col-layer">壁に立てかけたギターが倒れないか、という心配が小さくなる</td>
+                <td class="col-layer">その日に弾きたいギターを、並んだ中からすぐに取って弾ける</td>
+                <td class="col-layer">便利であってほしい（非LF8）／恐怖、痛み、危険を免れたい（LF8）</td>
+              </tr>
+              <tr data-bid="B-012">
+                <td class="col-ctx-1">折りたためる1本用スタンド（GS432B PLUS。折りたたむと 780×150×150mm）</td>
+                <td class="col-layer">使わない時は 780×150×150mm に折りたためる</td>
+                <td class="col-layer">部屋を片付ける時や持ち出す時に、スタンドもたたんでしまう</td>
+                <td class="col-layer">部屋が狭くてもスタンドを置ける、と思える</td>
+                <td class="col-layer">狭い部屋でも、ギターを出したままにしておく場所を作れる</td>
+                <td class="col-layer">快適に暮らしたい（LF8）／便利であってほしい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-013">
+                <td class="col-ctx-1">持ち上げてもぐらつかない土台（GS432B PLUS。ベースの半径 430mm・許容重量 30kg）</td>
+                <td class="col-layer">ギターを持ち上げたり置いたりしても、スタンドが揺れない</td>
+                <td class="col-layer">ギターを置く時に、スタンドを手で押さえなくなる</td>
+                <td class="col-layer">スタンドごと倒れてギターが傷つく、という心配が小さくなる</td>
+                <td class="col-layer">練習の合間に、ギターを片手でスタンドに戻せる</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／安定・安心が欲しい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-014">
+                <td class="col-ctx-1">ギターが当たる所のクッション（GS525B のウレタン）</td>
+                <td class="col-layer">ギターがスタンドの金属に直に当たらず、クッションに触れる</td>
+                <td class="col-layer">スタンドに置く時に、間に布を挟まなくなる</td>
+                <td class="col-layer">塗装に傷が付かないか、という心配が小さくなる</td>
+                <td class="col-layer">出したまま何か月置いておいても、ギターの表面がきれいなままである</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／信頼性・質の良さが欲しい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-015">
+                <td class="col-ctx-1">電子ピアノの型番に合わせて作ったスタンド（L-85 は YAMAHA Pシリーズ用、CS-46P は CDP-S100/S105/S110 用）</td>
+                <td class="col-layer">対応する電子ピアノを載せた時に、幅と取り付けが合う</td>
+                <td class="col-layer">テーブルや台の上に置くのをやめ、スタンドに載せて弾く</td>
+                <td class="col-layer">弾いている間に、ピアノがずれたり揺れたりしないかを気にしなくなる</td>
+                <td class="col-layer">子どもが、ガタつかない電子ピアノで毎日練習できる</td>
+                <td class="col-layer">安定・安心が欲しい（非LF8）／愛する人を気にかけ、守りたい（LF8）</td>
+              </tr>
+              <tr data-bid="B-016">
+                <td class="col-ctx-1">本体と一体に見える純正スタンド（CS-46P）</td>
+                <td class="col-layer">本体と同じメーカーが作った形で、載せると1台の楽器に見える</td>
+                <td class="col-layer">別売りの台ではなく、本体に合うスタンドを選ぶ</td>
+                <td class="col-layer">本格的な電子ピアノになった、と感じられる</td>
+                <td class="col-layer">リビングや子ども部屋に置いても、部屋の見た目から浮かない</td>
+                <td class="col-layer">美しさと流行を表現したい（非LF8）／自尊心を満たしたい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-017">
+                <td class="col-ctx-1">1人で組み立てられる作り（CS-46P）</td>
+                <td class="col-layer">説明書どおりに部品をつなぐと、1人で組み立てられる</td>
+                <td class="col-layer">店や業者に頼まず、届いた日に自分で組み立てる</td>
+                <td class="col-layer">組み立てでつまずくのではないか、という不安が小さくなる</td>
+                <td class="col-layer">届いたその日から、スタンドに載せた電子ピアノで弾き始められる</td>
+                <td class="col-layer">能率よくありたい（非LF8）／便利であってほしい（非LF8）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-table-label">エフェクターボード周り（5商品：Ghost Fire S シリーズ 11,990円・Palmer Pedalbay 50S 15,290円・AKLOT 電源内蔵ペダルボード 19,134円・Voodoo Lab PEDAL POWER 2 PLUS 43,880円・ERNIE BALL 6224 11,800円）</div>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="tree-table" style="min-width: 1500px">
+            <thead>
+              <tr>
+                <th class="col-ctx-1">機能</th>
+                <th>階層1 機能的結果</th>
+                <th>階層2 行動変化</th>
+                <th>階層3 心理変化</th>
+                <th>階層4 生活シーン変化</th>
+                <th>階層5 潜在欲求接続</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-bid="B-018">
+                <td class="col-ctx-1">軽いアルミのボード（Ghost Fire は 490g。Palmer・AKLOT もアルミ）</td>
+                <td class="col-layer">ボード本体が 490g で、エフェクターを並べても持ち上げられる</td>
+                <td class="col-layer">エフェクターをボードに載せたまま、スタジオやライブに持って行く</td>
+                <td class="col-layer">運ぶのがおっくうで、持って行くエフェクターを減らそうか、という迷いが小さくなる</td>
+                <td class="col-layer">家で組んだ音のまま、スタジオでもライブでも弾ける</td>
+                <td class="col-layer">便利であってほしい（非LF8）／自己表現・独自性を発揮したい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-019">
+                <td class="col-ctx-1">面ファスナーで留める上面（Ghost Fire は幅 3.8cm の面ファスナーを貼り付け済み、Palmer も上面に面ファスナー）</td>
+                <td class="col-layer">エフェクターの裏に面ファスナーを貼れば、ボードに留められる</td>
+                <td class="col-layer">運ぶたびに、エフェクターを並べ直さなくなる</td>
+                <td class="col-layer">運んでいる間に並びがずれないか、という心配が小さくなる</td>
+                <td class="col-layer">会場に着いたら、ボードを置いてケーブルを挿すだけで音が出せる</td>
+                <td class="col-layer">能率よくありたい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-020">
+                <td class="col-ctx-1">手前が低い傾斜（Ghost Fire のフットスタンド、Palmer の前側の足、AKLOT の傾斜）</td>
+                <td class="col-layer">ボードの奥が高くなり、奥の列のエフェクターも足で踏める角度になる</td>
+                <td class="col-layer">演奏中に、奥のスイッチを踏み外さずに踏む</td>
+                <td class="col-layer">本番で踏み間違えないか、という緊張が小さくなる</td>
+                <td class="col-layer">ライブの曲の途中で、狙った音にすぐ切り替えられる</td>
+                <td class="col-layer">達成感を感じたい（非LF8）／注目・称賛されたい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-021">
+                <td class="col-ctx-1">ボードの裏に電源（パワーサプライ）を固定できる（Palmer。最大 20cm 幅をゴムバンドで固定）</td>
+                <td class="col-layer">電源をボードの裏に留め、表の面をすべてエフェクターに使える</td>
+                <td class="col-layer">電源とボードを別々に持ち運ばなくなる</td>
+                <td class="col-layer">電源をどこに置くかで迷わなくなる</td>
+                <td class="col-layer">ボードの表の広さを電源に取られずに、エフェクターを並べて組める</td>
+                <td class="col-layer">能率よくありたい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-022">
+                <td class="col-ctx-1">電源を内蔵したボード（AKLOT。電源のインジケーター付き）</td>
+                <td class="col-layer">ボードの中に電源があり、電源を別に買って固定しなくてよい</td>
+                <td class="col-layer">電源の選び方や配線を調べずに、ボードを組む</td>
+                <td class="col-layer">どの電源が合うのか、という迷いが小さくなる</td>
+                <td class="col-layer">初めてボードを組む日でも、エフェクターをつなぐだけで音が出せる</td>
+                <td class="col-layer">便利であってほしい（非LF8）／能率よくありたい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-023">
+                <td class="col-ctx-1">収納バッグ付き（Ghost Fire・AKLOT）</td>
+                <td class="col-layer">ボードが入るバッグが付いてくる</td>
+                <td class="col-layer">ボードを運ぶためのケースを、別に探して買わなくなる</td>
+                <td class="col-layer">運ぶ途中でエフェクターのつまみが折れないか、という心配が小さくなる</td>
+                <td class="col-layer">ボードを肩にかけて、ギターと一緒に1人で運べる</td>
+                <td class="col-layer">恐怖、痛み、危険を免れたい（LF8）／便利であってほしい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-024">
+                <td class="col-ctx-1">8系統の出力を持つ電源（Voodoo Lab。9V 100mA が6系統、9V 250mA が2系統）</td>
+                <td class="col-layer">1台から8つのエフェクターに、それぞれ電源を送れる</td>
+                <td class="col-layer">エフェクターの電池を、1台ずつ入れ替えなくなる</td>
+                <td class="col-layer">電池が切れて音が出なくなる、という心配が小さくなる</td>
+                <td class="col-layer">弾きたい時に、エフェクターをつないですぐ音を出せる</td>
+                <td class="col-layer">便利であってほしい（非LF8）／安定・安心が欲しい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-025">
+                <td class="col-ctx-1">両端が平たいパッチケーブル（ERNIE BALL 6224。3インチ・6インチ・12インチなどのセット）</td>
+                <td class="col-layer">プラグが平たく、エフェクターどうしを短い間隔でつなげる</td>
+                <td class="col-layer">エフェクターを詰めて並べる</td>
+                <td class="col-layer">ボードの上がごちゃごちゃして見える、という不満が小さくなる</td>
+                <td class="col-layer">同じ大きさのボードに、もう1つエフェクターを足して組める</td>
+                <td class="col-layer">能率よくありたい（非LF8）／美しさと流行を表現したい（非LF8）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-table-label">譜面台（2商品：Manhasset M48 12,018円・Manhasset M50 14,168円）</div>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="tree-table" style="min-width: 1500px">
+            <thead>
+              <tr>
+                <th class="col-ctx-1">機能</th>
+                <th>階層1 機能的結果</th>
+                <th>階層2 行動変化</th>
+                <th>階層3 心理変化</th>
+                <th>階層4 生活シーン変化</th>
+                <th>階層5 潜在欲求接続</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-bid="B-026">
+                <td class="col-ctx-1">ネジを回さずに手で伸び縮みする高さ調節（M48・M50。高さ 77〜134cm）</td>
+                <td class="col-layer">ネジやノブがなく、手で引っ張る・押すだけで高さが変わる</td>
+                <td class="col-layer">座って弾く時と立って弾く時で、その場で高さを変える</td>
+                <td class="col-layer">高さを合わせるのに手間取って周りを待たせる、という焦りが小さくなる</td>
+                <td class="col-layer">練習の途中でも、姿勢に合った高さの楽譜を見ながら弾ける</td>
+                <td class="col-layer">能率よくありたい（非LF8）／便利であってほしい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-027">
+                <td class="col-ctx-1">広い台座と、水平になる譜面を載せる部分（M48）</td>
+                <td class="col-layer">台座が広く、譜面を載せる板を水平にできる</td>
+                <td class="col-layer">楽譜を何冊も載せたり、チューナーなどの小物を載せたりする</td>
+                <td class="col-layer">譜面台ごと倒れたり、楽譜が落ちたりする心配が小さくなる</td>
+                <td class="col-layer">練習中に楽譜をめくっても、譜面台が揺れない</td>
+                <td class="col-layer">安定・安心が欲しい（非LF8）</td>
+              </tr>
+              <tr data-bid="B-028">
+                <td class="col-ctx-1">譜面の下のラック（M50。弓・リード・オイルなどを置ける）</td>
+                <td class="col-layer">楽譜の下に、弓や鉛筆などの小物を置く棚がある</td>
+                <td class="col-layer">小物を床や椅子に置かず、譜面台の下に置く</td>
+                <td class="col-layer">弓を落として傷めないか、という心配が小さくなる</td>
+                <td class="col-layer">練習中に、鉛筆や弓に手を伸ばせばすぐ届く</td>
+                <td class="col-layer">能率よくありたい（非LF8）／恐怖、痛み、危険を免れたい（LF8）</td>
+              </tr>
+              <tr data-bid="B-029">
+                <td class="col-ctx-1">永久保証（M48・M50）</td>
+                <td class="col-layer">メーカーが期限を決めずに保証している</td>
+                <td class="col-layer">壊れたら買い替えるのではなく、保証で直す前提で使い続ける</td>
+                <td class="col-layer">高い譜面台を買っても損をしない、と思える</td>
+                <td class="col-layer">何年も同じ譜面台で練習を続けられる</td>
+                <td class="col-layer">節約し、利益を上げたい（非LF8）／信頼性・質の良さが欲しい（非LF8）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-candidates">
+    <h2>抜き出した顕在欲求の候補と検証</h2>
+    <p class="section-desc">メインに置ける欲求をもれなく並べるために、ベネフィットの上のほうの層と、使った人の不満の声から、顕在欲求の候補を10件抜き出して検証しました。確かめるのは、それぞれが欲求として成立しているか（条件A）と、持つ人と持たない人が分かれる大きさか（条件B）です。判定の物差しは「背景にある考え方」の条件Aと条件Bです。10件すべてが条件Aを満たし、条件Bでは6件が通り、3件は細かすぎ、1件は粗すぎでした。</p>
+
+    <dl class="read-guide">
+      <dt>出どころ</dt><dd>その候補を抜き出した元です。機能名は上の「サンプル商品の機能から広げたベネフィット」の機能を、カッコの中はその候補が現れた階層を指します</dd>
+      <dt>条件A・条件B</dt><dd>○は満たしている、△は満たしていないことを示します</dd>
+      <dt>判定</dt><dd>「メインに置ける」は両方を満たしたもの、「大きさが細かい」は条件Bで当てはまる人が限られすぎたもの、「大きさが粗い」は条件Bでほぼ全員が持つものです。細かいものは、メインには置けませんが、後の章で商品に足す要素としては使えます</dd>
+      <dt>既存商品に残っている不満</dt><dd>その欲求がまだ満たされていないことを示す、使った人の言葉です。Amazon の商品ページの声と Yahoo!知恵袋の質問の冒頭から、原文のまま引いています。どれも <span class="badge badge-kind">実際の見込み客では未確認</span> です</dd>
+    </dl>
+
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left">
+          <span class="filter-group">
+            <label for="flt-hantei">判定</label>
+            <select id="flt-hantei" data-filter-key="hantei" onchange="applyFilters(this)">
+              <option value="" data-label="すべて">すべて（10件）</option>
+              <option value="main" data-label="メインに置ける">メインに置ける（6件）</option>
+              <option value="fine" data-label="大きさが細かい">大きさが細かい（3件）</option>
+              <option value="coarse" data-label="大きさが粗い">大きさが粗い（1件）</option>
+            </select>
+          </span>
+          <span class="filter-group">
+            <label for="flt-genre">出どころの種類</label>
+            <select id="flt-genre" data-filter-key="genre" onchange="applyFilters(this)">
+              <option value="" data-label="すべて">すべて（10件）</option>
+              <option value="case" data-label="ケース">ケース（3件）</option>
+              <option value="stand" data-label="スタンド">スタンド（3件）</option>
+              <option value="board" data-label="エフェクターボード周り">エフェクターボード周り（1件）</option>
+              <option value="music" data-label="譜面台">譜面台（2件）</option>
+              <option value="multi" data-label="複数の種類">複数の種類（1件）</option>
+            </select>
+          </span>
+        </div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-scroll">
+          <table class="cand-table" style="min-width: 1600px">
+            <thead>
+              <tr>
+                <th class="col-ctx-1">#</th>
+                <th class="col-ctx-2">候補の欲求</th>
+                <th>出どころ</th>
+                <th>条件A</th>
+                <th>条件B</th>
+                <th>判定</th>
+                <th>既存商品に残っている不満</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-hantei="main" data-genre="case">
+                <td class="col-ctx-1">1</td>
+                <td class="col-ctx-2 col-want">ギターを持ち運ぶ時に、傷ついたり壊れたりする心配をなくしたい</td>
+                <td class="col-from">ケース：硬い外殻（階層4）・ギターの形に合わせた内寸とパッド（階層4）・鍵付きのラッチ（階層3）・20mm 厚のパッド（階層3）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">メインに置ける</span></td>
+                <td class="col-voice">「Fender社のテレキャスターを入れた際に、ヘッド先端からハードケースの上部まで約7、8cm…」（隙間ができて、運ぶ間にギターが動くことを心配している）「スリムすぎて、ちょっとギターに負荷がかからないか不安」「ES335タイプ用のハードケースに、ヤマハのセミアコSA2200が、合うのかどうかと悩んでいます。」</td>
+              </tr>
+              <tr data-hantei="main" data-genre="case">
+                <td class="col-ctx-1">2</td>
+                <td class="col-ctx-2 col-want">ギターを持って出かける時の、重さのつらさをなくしたい</td>
+                <td class="col-from">ケース：ハードケースより軽い重さ（階層3・階層4）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">メインに置ける</span></td>
+                <td class="col-voice">「付属のケースがソフトタイプでしたので追加購入しました。当然ソフトタイプより重いのです…」「ギブソンレスポールを買う予定なのですが持ち運びにセミハードケースを買うかハードケースを持ち運べるアタッチメントを買うかで悩んでいます。」</td>
+              </tr>
+              <tr data-hantei="main" data-genre="stand">
+                <td class="col-ctx-1">3</td>
+                <td class="col-ctx-2 col-want">部屋に出しておいたギターが、倒れたり傷んだりする心配をなくしたい</td>
+                <td class="col-from">スタンド：5本並べられるラック（階層3）・ぐらつかない土台（階層3）・クッション（階層3・階層4）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">メインに置ける</span></td>
+                <td class="col-voice">「ギタースタンドが倒れてギターに傷は付かなかったけれどチューナーのクリップ部分が折れてしまいま…」「良いものですが、ウレタンが痩せてクッション効果が薄れてしまいました（それでも使ってお…」</td>
+              </tr>
+              <tr data-hantei="main" data-genre="board">
+                <td class="col-ctx-1">4</td>
+                <td class="col-ctx-2 col-want">エフェクターの電源と配線を、迷わずすっきりまとめたい</td>
+                <td class="col-from">エフェクターボード周り：裏に電源を固定できる（階層3）・電源を内蔵したボード（階層3・階層4）・8系統の出力を持つ電源（階層4）・平たいパッチケーブル（階層3）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">メインに置ける</span></td>
+                <td class="col-voice">「パワーサプライを裏に設置しても、足が低いのでどうにもなりません。足の高さは足…」「エフェクターボードの電源をアップグレードしたいのですが、いいサイズのものがなくて困っています。」「エフェクターの電源供給で困っています。先日初めてエフェクターボードを組みました。」</td>
+              </tr>
+              <tr data-hantei="main" data-genre="stand">
+                <td class="col-ctx-1">5</td>
+                <td class="col-ctx-2 col-want">電子ピアノを、部屋に合う見た目で、ぐらつかずに置きたい</td>
+                <td class="col-from">スタンド：型番に合わせて作ったスタンド（階層3・階層4）・本体と一体に見える純正スタンド（階層4）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">メインに置ける</span></td>
+                <td class="col-voice">「家族が最初、別のスタンドを買ったのですが、サイズは合わんしちょっと安っぽく見…」</td>
+              </tr>
+              <tr data-hantei="main" data-genre="music">
+                <td class="col-ctx-1">6</td>
+                <td class="col-ctx-2 col-want">練習中に、楽譜や小物を崩れずに手元に置いておきたい</td>
+                <td class="col-from">譜面台：広い台座と水平になる譜面を載せる部分（階層3・階層4）・譜面の下のラック（階層4）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-positive">メインに置ける</span></td>
+                <td class="col-voice">「譜面台にスコア本は固定できますか？自分はギターをしていてスコア本も見てする事がしょっちゅう…」「他の楽譜を置くことの出来る台などがあると良いなわとは思いました今まで使ってい…」</td>
+              </tr>
+              <tr data-hantei="fine" data-genre="case">
+                <td class="col-ctx-1">7</td>
+                <td class="col-ctx-2 col-want">ギターケースの鍵や留め金の不具合で困らないようにしたい</td>
+                <td class="col-from">ケース：鍵付きのラッチ（階層2）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-caution">△</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-caution">大きさが細かい</span></td>
+                <td class="col-voice">「はじめに送られてきた製品は鍵の不具合があり、問い合わせをし返送させてもらいました。」「ギターのハードケースのバックル(パッチン錠)の錆び取りについて教えてください！」</td>
+              </tr>
+              <tr data-hantei="fine" data-genre="stand">
+                <td class="col-ctx-1">8</td>
+                <td class="col-ctx-2 col-want">ギターの塗装が、スタンドに当たる所から傷んでいくのを防ぎたい</td>
+                <td class="col-from">スタンド：ギターが当たる所のクッション（階層3）。島村楽器の記事に、ラッカー塗装のギターをスタンドのゴムに長く当てると塗装が変わるおそれがある、という注意がある</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-caution">△</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-caution">大きさが細かい</span></td>
+                <td class="col-voice">「ギターをスタンドにかけているのですが、私がスプレー系を多用するのと部屋が狭い事も相まり、ギター…」</td>
+              </tr>
+              <tr data-hantei="fine" data-genre="music">
+                <td class="col-ctx-1">9</td>
+                <td class="col-ctx-2 col-want">譜面台の高さを、ネジを回さずにすぐ合わせたい</td>
+                <td class="col-from">譜面台：手で伸び縮みする高さ調節（階層2）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-caution">△</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-caution">大きさが細かい</span></td>
+                <td class="col-voice">「台座も広く、高低もスムーズ。モノによっては高低はネジのモノもあり、急いで…」</td>
+              </tr>
+              <tr data-hantei="coarse" data-genre="multi">
+                <td class="col-ctx-1">10</td>
+                <td class="col-ctx-2 col-want">楽器を弾く時間を、気持ちよく続けたい</td>
+                <td class="col-from">4種類の階層5（快適に暮らしたい・便利であってほしい につながる行）</td>
+                <td class="col-fixed-vocab"><span class="badge badge-positive">○</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-caution">△</span></td>
+                <td class="col-fixed-vocab"><span class="badge badge-lg badge-caution">大きさが粗い</span></td>
+                <td class="col-voice">なし（1つの不満の声には当たらない）</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3>条件Bを満たさなかった4件の理由</h3>
+    <ul>
+        <li>7（鍵や留め金）：ケースを持つ人のうち、鍵や留め金が壊れた・錆びた人の場面に限られる。持ち運ぶ時の心配（1）の一部でもある</li>
+        <li>8（スタンドでの塗装の傷み）：ラッカー塗装のギターを、スタンドに長く置く人に限られる。友人に言うと「え、そこ？」となる</li>
+        <li>9（譜面台の高さ）：譜面台を使う人のうち、高さを何度も変える場面に限られる</li>
+        <li>10（気持ちよく続けたい）：楽器を弾く人のほぼ全員が持ち、持たない人がいない。友人に「実は楽器を気持ちよく続けたいんだよね」と言っても、何に困っているのかが伝わらない</li>
+      </ul>
+  </section>
+
+  <section class="sec" id="sec-policy">
+    <h2>利用者の決めごと</h2>
+    <p class="section-desc">第8章で商品の要件にするために、利用者がすでに決めている方針を、譲れないことか、そうしたいことかに分けて記録しました。分け方のうち2つは、利用者の言い方から Claude が決めたもので、利用者が変えられます。</p>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap-sub">
+        <table>
+          <thead>
+            <tr><th>決めごと</th><th>譲れないことか、そうしたいことか</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>ジャンルは本格ギア（長く使える高機能な道具）。仕様は自分で決めて作る</td><td>譲れないこと（利用者が決めた）</td></tr>
+            <tr><td>高単価で、ブランドとして勧められるものにする。価格競争の薄利多売は避ける</td><td>そうしたいこと <span class="badge badge-kind">Claude が決めた・変えられます</span></td></tr>
+            <tr><td>素材・製法・設計の背景など、語れる中身があるものにする</td><td>そうしたいこと <span class="badge badge-kind">Claude が決めた・変えられます</span></td></tr>
+            <tr><td>分野は楽器の周辺用品（ケース・スタンド・エフェクターボードなど）</td><td>利用者が6分野を比べて選んだ分野（譲れないか、そうしたいかは分けていない）</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-undecided">
+    <span class="section-label">UNDECIDED</span>
+    <h2>決めきれていないこと</h2>
+    <ul>
+      <li><strong>使った人の声が、実際の見込み客の声と同じか：</strong>候補の裏付けにした声は、Amazon の商品ページに表示された声（1商品あたり3〜7件ほど）と、Yahoo!知恵袋の質問の冒頭だけです。見込み客に直接聞く調べを行うと決めた時は、その結果で確かめます。</li>
+      <li><strong>取れなかった声に、別の不満が出ていないか：</strong>楽天の商品ごとのレビュー、Amazon のレビュー全件ページ、メーカーの公式ページ、知恵袋以外の掲示板と SNS、知恵袋の回答は読めていません。Ghost Fire・AKLOT・ERNIE BALL の3商品は日本語の声が取れていません。これらを読むと、候補の数や、どの候補に声が集まるかが変わる可能性があります。</li>
+    </ul>
+  </section>
+
+  <section class="sec application-section" id="usage">
+    <span class="section-label">APPLICATION</span>
+    <h2>活用先</h2>
+    <p class="prose">ここで決めたメイン顕在欲求と利用者の決めごとを、次の工程が受け取ります。</p>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:220px">受け取る工程</th>
+              <th style="width:290px">受け取ってやること</th>
+              <th>この成果物のどこを使うか</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>商品開発編 第2章 競合の範囲を定義する</td>
+              <td>この欲求を満たす選択肢をすべて洗い出し、どこまでを競合とみなすかの範囲を決める</td>
+              <td>メイン顕在欲求の文（範囲を示す語「ギターを持ち運ぶ時に」を含む）と、背後の潜在欲求</td>
+            </tr>
+            <tr>
+              <td>商品開発編 第8章 商品要件の定義</td>
+              <td>利用者の決めごとを、商品の要件と要望にする</td>
+              <td>利用者の決めごと（譲れないことか、そうしたいことか）</td>
+            </tr>
+            <tr>
+              <td>公開後の見直し</td>
+              <td>商品を売り出したあとに、狙った欲求を持つ人に届いているかを確かめる</td>
+              <td>メイン顕在欲求の文と、条件Aと条件Bの判定の根拠</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-input">
+    <span class="section-label">INPUT DATA</span>
+    <h2>インプットデータ</h2>
+    <div class="input-grid">
+      <div class="input-card">
+        <div class="input-title">サンプル商品の商品ページ</div>
+        <div class="input-desc">
+          機能と価格をここから取りました（Amazon.co.jp・2026-12-01 閲覧。価格はその日の税込表示）。
+          <ul class="input-list">
+            <li><span class="input-dot"></span>ケース4商品：Gator GWE-ELEC・Fender Classic Series Wood Case・Gator Transit GT-ELECTRIC-GRY・CAHAYA ハードケース</li>
+            <li><span class="input-dot"></span>スタンド4商品：HERCULES GS525B・HERCULES GS432B PLUS・ヤマハ L-85・CASIO CS-46P</li>
+            <li><span class="input-dot"></span>エフェクターボード周り5商品：Ghost Fire S シリーズ・Palmer Pedalbay 50S・AKLOT 電源内蔵ペダルボード・Voodoo Lab PEDAL POWER 2 PLUS・ERNIE BALL 6224</li>
+            <li><span class="input-dot"></span>譜面台2商品：Manhasset M48・Manhasset M50</li>
+          </ul>
+        </div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">使った人の声</div>
+        <div class="input-desc">
+          その欲求がまだ満たされていないことの裏付けに使いました（2026-12-01 閲覧）。
+          <ul class="input-list">
+            <li><span class="input-dot"></span>Amazon.co.jp の商品ページに表示された声（おすすめ順に出る8件前後まで）</li>
+            <li><span class="input-dot"></span>Yahoo!知恵袋の質問の冒頭（ケース・スタンド・エフェクターボード周り・譜面台で各3件。回答は読んでいない）</li>
+          </ul>
+        </div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">分野を選ぶ時に比べた表</div>
+        <div class="input-desc">キャンプ・登山・音響・楽器の周辺用品・釣り・自転車の6分野を、市場・高単価の売れ方・不満の濃さ・入る難しさ・隙間で比べた表。利用者はこの表を見て、楽器の周辺用品を選びました（2026-12-01）。</div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">利用者の方針</div>
+        <div class="input-desc">本格ギアであること・高単価でブランドとして勧められること・語れる中身があること。利用者から申告。</div>
+        <span class="input-badge real">実測</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="report-footer">
+  <div class="container">
+    <p>商品開発編 第1章｜メイン顕在欲求 — ギターケース</p>
+    <p>出力日: 2026-12-01</p>
+  </div>
+</footer>
+
+<details class="glossary-float">
+  <summary class="glossary-float__summary">
+    <span class="glossary-float__label">定義集</span>
+  </summary>
+  <div class="glossary-float__body">
+    <h4>この成果物で使っている言葉</h4>
+    <div class="guide-box">
+      <h4>サンプル商品</h4>
+      <p>欲求を見つける手がかりとして使う、その市場で既に売られている商品のことです。これと同じ商品を作る必要はなく、同じ欲求に別のやり方で応える商品を作ってもかまいません。</p>
+    </div>
+    <div class="guide-box">
+      <h4>ハードケースとギグバッグ</h4>
+      <p>ハードケースは、木や樹脂の硬い殻でできたギターのケースです。ギグバッグは、布にパッドを入れた柔らかいケースで、背負って運べます。</p>
+    </div>
+    <div class="guide-box">
+      <h4>ラッチ</h4>
+      <p>ケースのふたを閉じておく留め金です。パッチン錠とも呼ばれます。</p>
+    </div>
+    <div class="guide-box">
+      <h4>エフェクターとエフェクターボード</h4>
+      <p>エフェクターは、ギターの音を変える足踏み式の小さな機器です。エフェクターボードは、いくつものエフェクターを並べて留めておく板で、ペダルボードとも呼ばれます。</p>
+    </div>
+    <div class="guide-box">
+      <h4>パワーサプライとパッチケーブル</h4>
+      <p>パワーサプライは、いくつものエフェクターに電気を送る電源です。パッチケーブルは、エフェクターどうしをつなぐ短いケーブルです。</p>
+    </div>
+    <div class="guide-box">
+      <h4>Yahoo!知恵袋</h4>
+      <p>利用者どうしが質問と回答を書き込むサイトです。この成果物では、困りごとを書いた質問の冒頭を、使った人の声として使いました。</p>
+    </div>
+  </div>
+</details>
+
+<script type="application/json" id="claude-data">
+{
+  "chapter": "商品開発編 第1章",
+  "route": "市場はあるが顕在欲求が不明（サンプル商品から顕在欲求を発見）",
+  "main_desire": "ギターを持ち運ぶ時に、傷ついたり壊れたりする心配をなくしたい",
+  "main_desire_decided_by": "利用者",
+  "latent_desires": [
+    {"name": "恐怖、痛み、危険を免れたい", "group": "LF8"},
+    {"name": "安定・安心が欲しい", "group": "非LF8"},
+    {"name": "信頼性・質の良さが欲しい", "group": "非LF8"},
+    {"name": "節約し、利益を上げたい", "group": "非LF8"}
+  ],
+  "benefit_count": 29,
+  "candidates": [
+    {"no": 1, "text": "ギターを持ち運ぶ時に、傷ついたり壊れたりする心配をなくしたい", "result": "main", "from_benefits": ["B-001", "B-002", "B-003", "B-004", "B-007"]},
+    {"no": 2, "text": "ギターを持って出かける時の、重さのつらさをなくしたい", "result": "main", "from_benefits": ["B-008"]},
+    {"no": 3, "text": "部屋に出しておいたギターが、倒れたり傷んだりする心配をなくしたい", "result": "main", "from_benefits": ["B-011", "B-013", "B-014"]},
+    {"no": 4, "text": "エフェクターの電源と配線を、迷わずすっきりまとめたい", "result": "main", "from_benefits": ["B-021", "B-022", "B-024", "B-025"]},
+    {"no": 5, "text": "電子ピアノを、部屋に合う見た目で、ぐらつかずに置きたい", "result": "main", "from_benefits": ["B-015", "B-016"]},
+    {"no": 6, "text": "練習中に、楽譜や小物を崩れずに手元に置いておきたい", "result": "main", "from_benefits": ["B-027", "B-028"]},
+    {"no": 7, "text": "ギターケースの鍵や留め金の不具合で困らないようにしたい", "result": "fine", "from_benefits": ["B-004"]},
+    {"no": 8, "text": "ギターの塗装が、スタンドに当たる所から傷んでいくのを防ぎたい", "result": "fine", "from_benefits": ["B-014"]},
+    {"no": 9, "text": "譜面台の高さを、ネジを回さずにすぐ合わせたい", "result": "fine", "from_benefits": ["B-026"]},
+    {"no": 10, "text": "楽器を弾く時間を、気持ちよく続けたい", "result": "coarse", "from_benefits": ["B-008", "B-012", "B-024"]}
+  ],
+  "shown_to_user_candidates": [1, 2, 3, 4, 5, 6],
+  "unverified_with_real_prospects": true,
+  "process_choice": {"direct_research": "行わない", "delegate_to_claude": "任せる"},
+  "user_policies": [
+    {"text": "ジャンルは本格ギア。仕様は自分で決めて作る", "kind": "譲れない", "decided_by": "利用者"},
+    {"text": "高単価で、ブランドとして勧められるもの。薄利多売は避ける", "kind": "そうしたい", "decided_by": "Claude"},
+    {"text": "素材・製法・設計の背景など、語れる中身があるもの", "kind": "そうしたい", "decided_by": "Claude"},
+    {"text": "分野は楽器の周辺用品", "kind": "未分類", "decided_by": "利用者"}
+  ],
+  "sources_file": ".imt-meta/tmp/outputs/inst_samples.md",
+  "not_obtained": ["楽天の商品ごとのレビュー", "Amazon のレビュー全件ページ", "メーカー公式ページ", "知恵袋以外の掲示板・SNS", "知恵袋の回答", "Ghost Fire・AKLOT・ERNIE BALL の日本語の声"]
+}
+</script>
+
+<script>
+function toggleToc() {
+  var panel = document.getElementById('tocPanel');
+  var toggle = document.querySelector('.toc-toggle');
+  var isOpen = panel.classList.toggle('open');
+  toggle.style.display = isOpen ? 'none' : '';
+}
+
+function tocJump(e) {
+  e.preventDefault();
+  var href = e.currentTarget.getAttribute('href');
+  var target = document.querySelector(href);
+  if (target) {
+    /* リンク先がいま開いていないタブの中にある時は、そのタブを開いてから移動する（B-22） */
+    var pane = target.closest('.tab-pane');
+    if (pane && !pane.classList.contains('active')) {
+      var btn = document.querySelector('.tab-btn[data-tab="' + pane.id + '"]');
+      if (btn) { btn.click(); }
+    }
+    setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0);
+  }
+  document.getElementById('tocPanel').classList.remove('open');
+  document.querySelector('.toc-toggle').style.display = '';
+}
+
+(function() {
+  var groups = document.querySelectorAll('[id^="group-"]');
+  var cards = document.querySelectorAll('[id^="card-"]');
+  var allTargets = [];
+  groups.forEach(function(g) { allTargets.push(g); });
+  cards.forEach(function(c) { allTargets.push(c); });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var id = entry.target.id;
+      var tocEl = document.querySelector('.toc-item[href="#' + id + '"], summary[data-group="' + id + '"]');
+      if (tocEl) {
+        if (entry.isIntersecting) {
+          tocEl.classList.add('toc-active');
+        } else {
+          tocEl.classList.remove('toc-active');
+        }
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  allTargets.forEach(function(el) { observer.observe(el); });
+})();
+
+function copyTable(btn) {
+  var table = (btn.closest('.table-container') || btn.closest('.modal__panel')).querySelector('table');
+  var collapsed = Array.prototype.slice.call(table.querySelectorAll('.collapsed'));
+  collapsed.forEach(function(el) { el.classList.remove('collapsed'); });
+  var rows = [];
+  table.querySelectorAll('tr').forEach(function(tr) {
+    if (tr.classList.contains('filtered-out')) return;
+    var isHead = tr.closest('thead') !== null;
+    var cells = [];
+    tr.querySelectorAll('th, td').forEach(function(cell) {
+      var text = cell.innerText.replace(/\r\n?/g, '\n').trim();
+      if (isHead) text = text.replace(/\s*\n\s*/g, ' ');
+      cells.push({ tag: cell.tagName.toLowerCase(), text: text, span: cell.colSpan || 1 });
+    });
+    rows.push(cells);
+  });
+  collapsed.forEach(function(el) { el.classList.add('collapsed'); });
+
+  function tsvCell(t) {
+    return /[\t\n"]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  var tsv = rows.map(function(cells) {
+    var out = [];
+    cells.forEach(function(c) {
+      out.push(tsvCell(c.text));
+      for (var i = 1; i < c.span; i++) out.push('');
+    });
+    return out.join('\t');
+  }).join('\n');
+
+  function esc(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var html = '<table>' + rows.map(function(cells) {
+    return '<tr>' + cells.map(function(c) {
+      var span = c.span > 1 ? ' colspan="' + c.span + '"' : '';
+      return '<' + c.tag + span + '>' + esc(c.text).replace(/\n/g, '<br>') + '</' + c.tag + '>';
+    }).join('') + '</tr>';
+  }).join('') + '</table>';
+
+  function done() {
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  }
+  function plainOnly() { navigator.clipboard.writeText(tsv).then(done); }
+  if (window.ClipboardItem && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([tsv], { type: 'text/plain' }),
+      'text/html': new Blob([html], { type: 'text/html' })
+    })]).then(done, plainOnly);
+  } else {
+    plainOnly();
+  }
+}
+
+/* 横に送る表には is-scroll-x を付ける（コピーの印を重ねずに表の上の行へ置くため） */
+function markScrollX() {
+  document.querySelectorAll('.table-container').forEach(function (c) {
+    var s = c.querySelector('.table-scroll') || c.querySelector('.table-wrap');
+    c.classList.toggle('is-scroll-x', !!s && s.scrollWidth > s.clientWidth + 1);
+  });
+}
+document.addEventListener('DOMContentLoaded', markScrollX);
+window.addEventListener('resize', markScrollX);
+
+function applyFilters(el) {
+  var box = el.closest('.table-container') || el.closest('.modal__panel');
+  var rows = Array.prototype.slice.call(box.querySelector('table').querySelectorAll('tbody tr'));
+  var selects = Array.prototype.slice.call(box.querySelectorAll('.toolbar-left select[data-filter-key]'));
+  function hit(tr, skip) {
+    return selects.every(function(s) {
+      return s === skip || !s.value || tr.dataset[s.dataset.filterKey] === s.value;
+    });
+  }
+  rows.forEach(function(tr) { tr.classList.toggle('filtered-out', !hit(tr, null)); });
+  selects.forEach(function(s) {
+    Array.prototype.forEach.call(s.options, function(o) {
+      var n = rows.filter(function(tr) {
+        return hit(tr, s) && (!o.value || tr.dataset[s.dataset.filterKey] === o.value);
+      }).length;
+      var name = o.dataset.label || o.textContent.replace(/（\d+件）$/, '');
+      o.dataset.label = name;
+      o.textContent = name + '（' + n + '件）';
+    });
+  });
+}
+
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.glossary-float[open]').forEach(function (panel) {
+    if (!panel.contains(e.target)) panel.removeAttribute('open');
+  });
+});
+
+/* 画面に固定するボタンが本文の文字に重なる幅では、画面の端の縦の帯にする（0-4 見た目6） */
+function fitFloatButtons() {
+  var root = document.documentElement;
+  if (document.querySelector('details.glossary-float[open]')) return;
+  root.classList.remove('is-float-band-r', 'is-float-band-l');
+  var floats = Array.prototype.slice.call(document.querySelectorAll('.glossary-float, .modal-float'));
+  floats.forEach(function (f) { f.style.bottom = ''; });
+  var c = document.querySelector('.container');
+  if (!c) return;
+  var cr = c.getBoundingClientRect(), cs = getComputedStyle(c);
+  var textL = cr.left + parseFloat(cs.paddingLeft), textR = cr.right - parseFloat(cs.paddingRight);
+  var needR = floats.some(function (f) { return f.getBoundingClientRect().left < textR + 8; });
+  var t = document.querySelector('.toc-toggle');
+  var needL = !!t && getComputedStyle(t).position === 'fixed' && t.getBoundingClientRect().right > textL - 8;
+  root.classList.toggle('is-float-band-r', needR);
+  root.classList.toggle('is-float-band-l', needL);
+  if (needR) {
+    var y = window.innerWidth <= 640 ? 16 : 24;
+    floats.forEach(function (f) { f.style.bottom = y + 'px'; y += f.offsetHeight + 8; });
+  }
+}
+document.addEventListener('DOMContentLoaded', fitFloatButtons);
+window.addEventListener('load', fitFloatButtons);
+window.addEventListener('resize', fitFloatButtons);
+document.addEventListener('toggle', function (e) {
+  if (e.target.matches && e.target.matches('details.glossary-float')) fitFloatButtons();
+}, true);
+</script>
+</body>
+</html>
