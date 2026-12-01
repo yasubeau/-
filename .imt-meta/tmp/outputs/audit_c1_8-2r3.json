@@ -1,0 +1,337 @@
+{
+  "kept": [
+    {
+      "item_id": "商品開発_08_1-009",
+      "knowledge_quote": "第8章2 商品要件定義書（`商品開発編_第8章2_商品要件定義書_{商品名}.html`）",
+      "name_required": true,
+      "verdict": "合格",
+      "artifact_quote": [
+        "商品要件定義書 — EC新商品｜商品開発編 第8章"
+      ],
+      "name_required_quote": "第8章2 商品要件定義書（`商品開発編_第8章2_商品要件定義書_{商品名}.html`）"
+    },
+    {
+      "item_id": "商品開発_08_1-010",
+      "knowledge_quote": "商品要件（必須/推奨・脱落影響・代替許容度）",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "脱落影響（作れない時に成り立たなくなる案）",
+        "代替許容度",
+        "区分"
+      ]
+    },
+    {
+      "item_id": "商品開発_08_1-011",
+      "knowledge_quote": "要件1つずつ",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "要件を1つずつ、必須と推奨に分けて並べました"
+      ]
+    },
+    {
+      "item_id": "商品開発_08_1-014",
+      "knowledge_quote": "第8章2 商品要件定義書（利用者が読む。必須/推奨＋脱落影響＋代替許容度）。",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "利用者が決める所を Claude に任せていただいたので、第1章〜第8章で Claude が決めた所と、利用者がまだ確かめていない所を並べました。"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W003",
+      "knowledge_quote": "商品開発編の最終アウトプットとして、商品要件定義書を作成する。統合マーケ理論が出すのは「何を満たすべきか（要件）」であり、「どう実現するか（仕様）」は製造サイドの領域である。この境界を明確にした上で、製造サイドに渡す要件を定義する。",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "製造サイドが出す、実現できる刻みと範囲の案と、それが長く使っても保たれるか"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W004",
+      "knowledge_quote": "商品要件は、読む人ごとに2つの成果物にする。製造サイドに渡す成果物（第8章1 製造サイドに渡す要件定義書）と、利用者が読む成果物（第8章2 商品要件定義書）である。製造サイドが読むのは第8章1 だけなので、第8章1 は、前の章の成果物を読んでいない人が、それ1つだけで要件を理解できるように作る。",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "製造サイドに渡す前に、利用者が中身を確かめるための商品要件定義書です。"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W044",
+      "knowledge_quote": "第7章の提供価値案に紐づく機能：各提供価値案を実現するために必要な機能が要件になる。統合提供価値を作った時は、束ねたことで新しく要る機能も要件になる",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "届いた後に、使う人が、自宅のふだんの布団やマットレスの上で、自分で何度でも枕の高さを変え直せること"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W046",
+      "knowledge_quote": "第5章の変わりにくい条件への対応：見込み客の変わりにくい条件に合わせるために商品が満たすべき要件（横断的要件）",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "住んでいる地域に関係なく、自宅まで届けられること"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W052",
+      "knowledge_quote": "ジャンルが規制Tier 4（化粧品・医薬部外品・ひし形PSE・無線ガジェット等）に該当する場合は、投資余力・許容期間・専門家活用可否をクライアントに確認した上で、要件として組み込むかを判断する",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "要件は電気を使う形を求めていない。製造サイドの形の案が電気を使う時は、電気用品安全法の確認が要る"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W053",
+      "knowledge_quote": "(c) 迷った時のデフォルト＝Tier該当が判別できない場合はTier該当ありとして扱い、専門家確認・要件組み込みの検討対象に含める",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "枕本体とカバーのどちらが対象品目かを確定できないため、迷った時のデフォルトに従い該当として要件にした"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W055",
+      "knowledge_quote": "分類",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "区分"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W056",
+      "knowledge_quote": "基準",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "これが無いとメイン顕在欲求を満たせない／これが無いと競合に勝てなくなる／見込み客の変わりにくい条件に抵触しないために要る、のどれかに当たる要件"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W058",
+      "knowledge_quote": "必須",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "これが無いとメイン顕在欲求を満たせない／これが無いと競合に勝てなくなる／見込み客の変わりにくい条件に抵触しないために要る、のどれかに当たる要件"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W059",
+      "knowledge_quote": "これがないとメイン顕在欲求を満たせない",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "第8章②「これがないとメイン顕在欲求を満たせない」（買う前に体に合うかを確かめたい、を家の寝具の上で確かめることに置きかえる中心の働き）"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W061",
+      "knowledge_quote": "これがないと競合に対する優位性がなくなる",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "第8章②「これがないと競合に対する優位性がなくなる」（PV案-A が買った後に高さを変えられる枕に勝てるのは、刻みが粗いという不満を解いた場合に限る〔第7章 PV案-A の競合優位性〕）"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W063",
+      "knowledge_quote": "見込み客の変わりにくい条件に抵触しないための対応",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "「見込み客の変わりにくい条件に抵触しないための対応」（C-005・C-007・C-017・C-019）"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W065",
+      "knowledge_quote": "推奨",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "あれば競合との差がさらに広がる、または満たせる見込み客が増える要件。必須か推奨か決めきれない時は、推奨にしました"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W066",
+      "knowledge_quote": "あれば対応可能な顕在欲求グループが増える",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "あれば競合との差がさらに広がる、または満たせる見込み客が増える要件。必須か推奨か決めきれない時は、推奨にしました"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W068",
+      "knowledge_quote": "あれば競合との差がさらに広がる",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "第8章②「あれば競合との差がさらに広がる」（季節で硬さが変わる不満の声がある。家で合わせた硬さが冬に変わらなければ、B の強みが保たれる）"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W071",
+      "knowledge_quote": "各要件に以下の情報を付与する。",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "脱落影響（作れない時に成り立たなくなる案）",
+        "代替許容度"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W072",
+      "knowledge_quote": "脱落影響：この要件が実現できなかった場合、どの提供価値案（第7章）が脱落するか",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "統合-001・PV案-A・PV案-B が脱落する。"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W073",
+      "knowledge_quote": "代替許容度：代替手段でどこまで許容できるか",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "完全実現のみ"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W076",
+      "knowledge_quote": "商品要件定義書に必須/推奨の区分＋脱落影響（この要件が欠けると、どの提供価値案（第7章）が脱落するか）＋代替許容度を記載する。",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "脱落影響（作れない時に成り立たなくなる案）",
+        "代替許容度",
+        "区分"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W077",
+      "knowledge_quote": "販売サイド（要件定義）と製造サイド（仕様実現）の役割分担を明確にする。",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "第8章1 を渡し、要件ごとに作れるか・作れないかの回答を受ける。"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W107",
+      "knowledge_quote": "完全実現のみ",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "完全実現のみ"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W109",
+      "knowledge_quote": "段階的実現可",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "段階的実現可"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W111",
+      "knowledge_quote": "代替手段可",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "代替手段可"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W113",
+      "knowledge_quote": "これらは第8章2 に残す（画面に出さない記録は、第8章2 の `claude-data` に入れる）。",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "出力日: 2026-12-01",
+        "モデル: claude-opus-5-5"
+      ]
+    }
+  ],
+  "dropped": [
+    {
+      "item_id": "商品開発_08_1-012",
+      "knowledge_quote": "製造サイドに渡してよい中身か",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "製造サイドに渡してよい中身かを確かめるために"
+      ],
+      "drop_reasons": [
+        "合格 の artifact_quote が成果物に存在しない"
+      ]
+    },
+    {
+      "item_id": "商品開発_08_1-016",
+      "knowledge_quote": "第8章2 の「活用先」には、製造サイドに渡すのは第8章1 であることを書く。",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "製造サイドに渡すのは、第8章1 です。"
+      ],
+      "drop_reasons": [
+        "合格 の artifact_quote が成果物に存在しない"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W045",
+      "knowledge_quote": "第7章の裏付けの方向性から導かれる要件：裏付けに必要な素材（認証取得、テストデータ、専門家の監修等）で、製造・調達段階で準備が必要なもの",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "高さの刻みの幅と、変えられる範囲を数字で決め、変える前と後の高さを測って見せられること",
+        "寝た姿勢での首の角度などを測る試験（自社、または検査機関に頼む）と、専門家に関わってもらうことができること"
+      ],
+      "drop_reasons": [
+        "合格 の artifact_quote が成果物に存在しない"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W047",
+      "knowledge_quote": "第7章の条件の操作のうちリスクリバーサル：製造・調達段階で用意が要るリスクリバーサルの素材（返品・返金保証、お試しサイズ・期間、購入前に体験できる場など）。伝え方は構築編で扱う",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "合わなければ、使った後でも、届いた直後から返品・返金を申し込める売り方ができること"
+      ],
+      "drop_reasons": [
+        "合格 の artifact_quote が成果物に存在しない"
+      ]
+    },
+    {
+      "item_id": "商品開発_08-W051",
+      "knowledge_quote": "要件への反映: 認証取得が必要な場合は「裏付けの素材として認証マーク」を商品要件に含める。製造・調達段階で間に合わなければ販売開始が遅延するため、要件定義時点で確実に確認する",
+      "name_required": false,
+      "verdict": "合格",
+      "artifact_quote": [
+        "販売開始が遅れないように、枕に関わる法律の表示と認証を、規制の分類ごとに確かめました。"
+      ],
+      "drop_reasons": [
+        "合格 の artifact_quote が成果物に存在しない"
+      ]
+    }
+  ],
+  "summary": {
+    "judged": 33,
+    "kept": 28,
+    "dropped": 5,
+    "kept_by_verdict": {
+      "合格": 28
+    },
+    "dropped_by_reason": {
+      "合格 の artifact_quote が成果物に存在しない": 5
+    }
+  }
+}

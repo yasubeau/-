@@ -1,0 +1,521 @@
+{
+ "judgements": [
+  {
+   "item_id": "商品開発_08_1-001",
+   "verdict": "対象外",
+   "knowledge_quote": "成果物（ファイル名）",
+   "name_required": false,
+   "content_absent_reason": "成果物の定義の表の見出し・利用者の確認の説明・他の成果物の規定であり、第8章1の成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08_1-002",
+   "verdict": "対象外",
+   "knowledge_quote": "主役",
+   "name_required": false,
+   "content_absent_reason": "成果物の定義の表の見出し・利用者の確認の説明・他の成果物の規定であり、第8章1の成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08_1-003",
+   "verdict": "対象外",
+   "knowledge_quote": "主役を分ける単位",
+   "name_required": false,
+   "content_absent_reason": "成果物の定義の表の見出し・利用者の確認の説明・他の成果物の規定であり、第8章1の成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08_1-004",
+   "verdict": "対象外",
+   "knowledge_quote": "利用者が確かめること",
+   "name_required": false,
+   "content_absent_reason": "成果物の定義の表の見出し・利用者の確認の説明・他の成果物の規定であり、第8章1の成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08_1-005",
+   "verdict": "合格",
+   "knowledge_quote": "第8章1 製造サイドに渡す要件定義書（商品開発編_第8章1_製造サイドに渡す要件定義書_{商品名}.html）",
+   "name_required": false,
+   "artifact_quote": [
+    "高さも硬さも家で合わせ直せる枕（仮の名前） 要件定義書（製造サイド向け）"
+   ]
+  },
+  {
+   "item_id": "商品開発_08_1-006",
+   "verdict": "合格",
+   "knowledge_quote": "製造サイドに満たしてほしいこと（要件）",
+   "name_required": false,
+   "artifact_quote": [
+    "<th>満たしてほしいこと</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08_1-007",
+   "verdict": "合格",
+   "knowledge_quote": "要件1つずつ（商品の部位・働きごとにまとめる）",
+   "name_required": false,
+   "artifact_quote": [
+    "<h3>高さの調整</h3>",
+    "<h3>手入れとにおい</h3>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08_1-008",
+   "verdict": "対象外",
+   "knowledge_quote": "利用者は確かめない（読むのは製造サイド。製造サイドが、要件と要望を読んで、実現できるかを考える）",
+   "name_required": false,
+   "content_absent_reason": "成果物の定義の表の見出し・利用者の確認の説明・他の成果物の規定であり、第8章1の成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08_1-012",
+   "verdict": "対象外",
+   "knowledge_quote": "製造サイドに渡してよい中身か",
+   "name_required": false,
+   "content_absent_reason": "成果物の定義の表の見出し・利用者の確認の説明・他の成果物の規定であり、第8章1の成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08_1-013",
+   "verdict": "対象外",
+   "knowledge_quote": "- 第8章1 製造サイドに渡す要件定義書（製造サイドが読む。下の「製造サイドに渡す要件定義書（第8章1）の定義」のとおり）",
+   "name_required": false,
+   "content_absent_reason": "成果物の定義の表の見出し・利用者の確認の説明・他の成果物の規定であり、第8章1の成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08_1-015",
+   "verdict": "対象外",
+   "knowledge_quote": "成果物の定義（成果物を作る前に、get_chapter_content(area: \"商品開発\") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+   "name_required": false,
+   "content_absent_reason": "成果物の定義の表の見出し・利用者の確認の説明・他の成果物の規定であり、第8章1の成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08-W003",
+   "verdict": "対象外",
+   "knowledge_quote": "商品開発編の最終アウトプットとして、商品要件定義書を作成する。統合マーケ理論が出すのは「何を満たすべきか（要件）」であり、「どう実現するか（仕様）」は製造サイドの領域である。この境界を明確にした上で、製造サイドに渡す要件を定義する。",
+   "name_required": false,
+   "content_absent_reason": "章の目的の説明で、成果物の中身の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08-W004",
+   "verdict": "合格",
+   "knowledge_quote": "商品要件は、読む人ごとに2つの成果物にする。製造サイドに渡す成果物（第8章1 製造サイドに渡す要件定義書）と、利用者が読む成果物（第8章2 商品要件定義書）である。製造サイドが読むのは第8章1 だけなので、第8章1 は、前の章の成果物を読んでいない人が、それ1つだけで要件を理解できるように作る。",
+   "name_required": false,
+   "artifact_quote": [
+    "提供価値は、この商品が使う人に提供する価値です。この商品の提供価値は次の2つで、この文書では A・B と呼びます。"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W044",
+   "verdict": "合格",
+   "knowledge_quote": "- 第7章の提供価値案に紐づく機能：各提供価値案を実現するために必要な機能が要件になる。統合提供価値を作った時は、束ねたことで新しく要る機能も要件になる",
+   "name_required": false,
+   "artifact_quote": [
+    "届いた後に、使う人が、自宅のふだんの布団やマットレスの上で、自分で何度でも枕の高さを変え直せること"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W045",
+   "verdict": "合格",
+   "knowledge_quote": "- 第7章の裏付けの方向性から導かれる要件：裏付けに必要な素材（認証取得、テストデータ、専門家の監修等）で、製造・調達段階で準備が必要なもの",
+   "name_required": false,
+   "artifact_quote": [
+    "寝た姿勢での首の角度などを測る試験（自社、または検査機関に頼む）と、専門家に関わってもらうことができること"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W046",
+   "verdict": "合格",
+   "knowledge_quote": "- 第5章の変わりにくい条件への対応：見込み客の変わりにくい条件に合わせるために商品が満たすべき要件（横断的要件）",
+   "name_required": false,
+   "artifact_quote": [
+    "住んでいる地域に関係なく、自宅まで届けられること"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W047",
+   "verdict": "合格",
+   "knowledge_quote": "- 第7章の条件の操作のうちリスクリバーサル：製造・調達段階で用意が要るリスクリバーサルの素材（返品・返金保証、お試しサイズ・期間、購入前に体験できる場など）。伝え方は構築編で扱う",
+   "name_required": false,
+   "artifact_quote": [
+    "合わなければ、使った後でも、届いた直後から返品・返金を申し込める売り方ができること（返された品の扱いを含めて、製造・調達の段階で用意する）"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W048",
+   "verdict": "対象外",
+   "knowledge_quote": "- 第1章で記録した利用者の決めごと：利用者が商品開発編を始める時にすでに決めていた方針。出どころが利用者の決めごとだと分かるようにする（第8章1 の「なぜ要るか」の、販売サイドの決めごと）",
+   "name_required": false,
+   "content_absent_reason": "利用者の決めごとがあった時の出どころの書き方。この案件では第1章に決めごとの記録が無い（ch8_data.json に「第1章で記録した利用者の決めごとは無いため」とある）ので、載せる対象が無い"
+  },
+  {
+   "item_id": "商品開発_08-W051",
+   "verdict": "対象外",
+   "knowledge_quote": "- 要件への反映: 認証取得が必要な場合は「裏付けの素材として認証マーク」を商品要件に含める。製造・調達段階で間に合わなければ販売開始が遅延するため、要件定義時点で確実に確認する",
+   "name_required": false,
+   "content_absent_reason": "認証取得が必要な場合の判定手順の説明。この商品の要件に認証取得は無く、品質表示の法律の定め(R26)は別に載っている"
+  },
+  {
+   "item_id": "商品開発_08-W052",
+   "verdict": "対象外",
+   "knowledge_quote": "- ジャンルが規制Tier 4（化粧品・医薬部外品・ひし形PSE・無線ガジェット等）に該当する場合は、投資余力・許容期間・専門家活用可否をクライアントに確認した上で、要件として組み込むかを判断する",
+   "name_required": false,
+   "content_absent_reason": "規制Tier4に該当する場合の判断手順の説明"
+  },
+  {
+   "item_id": "商品開発_08-W071",
+   "verdict": "合格",
+   "knowledge_quote": "各要件に以下の情報を付与する。",
+   "name_required": false,
+   "artifact_quote": [
+    "<th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W072",
+   "verdict": "合格",
+   "knowledge_quote": "- 脱落影響：この要件が実現できなかった場合、どの提供価値案（第7章）が脱落するか",
+   "name_required": false,
+   "artifact_quote": [
+    "<th>失われる提供価値</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W073",
+   "verdict": "合格",
+   "knowledge_quote": "- 代替許容度：代替手段でどこまで許容できるか",
+   "name_required": false,
+   "artifact_quote": [
+    "<th>代わりの提案を受け入れるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W077",
+   "verdict": "合格",
+   "knowledge_quote": "- 販売サイド（要件定義）と製造サイド（仕様実現）の役割分担を明確にする。",
+   "name_required": false,
+   "artifact_quote": [
+    "この文書は、何を満たしてほしいかを書いたものです。素材・構造・作り方は、製造サイドに決めていただきます"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W078",
+   "verdict": "対象外",
+   "knowledge_quote": "- 調達連携ツールのフォーマットに準拠した出力を行う（フォーマット仕様は 「製造サイド連携」 ナレッジ参照）",
+   "name_required": false,
+   "content_absent_reason": "調達連携ツール(第8章3)のナレッジファイルの書式の規定。第8章1の成果物は、第8章1の定義で書き方が決まっており、そのひな形には当てはめない"
+  },
+  {
+   "item_id": "商品開発_08-W079",
+   "verdict": "合格",
+   "knowledge_quote": "- 第8章1 製造サイドに渡す要件定義書の画面に、前の章で振った番号と理論の言葉を出さない（「製造サイドに渡す要件定義書（第8章1）の定義」のとおり）",
+   "name_required": false,
+   "artifact_quote": [
+    "<dt>番号</dt><dd>要件と要望に振った通し番号です。要件どうしを指す時に使います</dd>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W081",
+   "verdict": "合格",
+   "knowledge_quote": "- 見出し・列の名前が言っていることを、その下の見出し・セルでくり返さない（例：「要件」の区切りの中のまとまりの見出しに「〜の要件」と付けない。区切りの頭に、その区切りが何の一覧かを説明する前置きを置かず、件数だけを書く）",
+   "name_required": false,
+   "artifact_quote": [
+    "<h2>要件</h2>\n    <p class=\"prose\">14件</p>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W082",
+   "verdict": "合格",
+   "knowledge_quote": "- この文書が何であるかの説明（レポートガイドの「この成果物について」に当たるもの）は置かない（要件定義書という名前で伝わる）。区切りの上の英語のラベルも置かない",
+   "name_required": false,
+   "artifact_quote": [
+    "<div class=\"hero\"><div class=\"hero-inner\"><h1>高さも硬さも家で合わせ直せる枕（仮の名前） 要件定義書（製造サイド向け）</h1></div></div>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W083",
+   "verdict": "合格",
+   "knowledge_quote": "- 表の列の名前と中身は、解説を読まなくても対応して読める言い方にする（列の名前を問いにしたら、中身はその答えにする）",
+   "name_required": false,
+   "artifact_quote": [
+    "<th class=\"col-ctx-1\">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W084",
+   "verdict": "合格",
+   "knowledge_quote": "- どの行にも同じ文がくり返し入る欄は、記号か短い言い方にして、意味は1か所に書く",
+   "name_required": false,
+   "artifact_quote": [
+    "<dt>なぜ要るか</dt><dd>使う人の声（「」で引いたもの）か、法律の定めです。「—」は、提供価値から導いた要件で、引ける声や定めが無いものです</dd>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W085",
+   "verdict": "合格",
+   "knowledge_quote": "- 関係を言っている所は図にする（レポートガイド 0-3a「図解の決まり」に従う）。図で見せたことは、文でくり返さない（含む関係のように、図だけでは読み方に迷う所は、1文で添える）",
+   "name_required": false,
+   "artifact_quote": [
+    "<div class=\"fig-title\">提供価値の関係</div>",
+    "B は、A の上に、硬さや頭に当たる感じも家で変えられることを足したものです。"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W086",
+   "verdict": "合格",
+   "knowledge_quote": "載せるもの（この順に置く）：",
+   "name_required": false,
+   "artifact_quote": [
+    "<a class=\"toc-item\" href=\"#m-overview\" onclick=\"tocJump(event)\">商品の概要</a><a class=\"toc-item\" href=\"#m-howto\" onclick=\"tocJump(event)\">要件の見方</a><a class=\"toc-item\" href=\"#m-req\" onclick=\"tocJump(event)\">要件</a><a class=\"toc-item\" href=\"#m-wish\" onclick=\"tocJump(event)\">要望</a><a class=\"toc-item\" href=\"#m-conflict\" onclick=\"tocJump(event)\">両方を満たしにくい組み合わせ</a><a class=\"toc-item\" href=\"#m-open\" onclick=\"tocJump(event)\">まだ決まっていないこと</a>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W087",
+   "verdict": "合格",
+   "knowledge_quote": "1. 商品の概要：どんな商品か（1〜2文）と、提供価値（この商品が見込み客に提供する価値。「提供価値」の語はそのまま使い、何のことかを1文で添え、中身はふだんの言葉で書く。提供価値が2つ以上ある時は、この文書の中だけで使う呼び名〔提供価値A・提供価値B など〕を付け、呼び名と中身をここに書く）。図にするのは次の2つ。商品の形が変わる商品では、形どうしの関係と、それぞれの形に当てはまる要件（要件の番号を添える）を図にする。提供価値が2つ以上あって、含む・含まれるの関係がある時は、その関係を図にする",
+   "name_required": true,
+   "name_required_quote": "1. 商品の概要：どんな商品か（1〜2文）と、提供価値（この商品が見込み客に提供する価値。「提供価値」の語はそのまま使い、何のことかを1文で添え、中身はふだんの言葉で書く。提供価値が2つ以上ある時は、この文書の中だけで使う呼び名〔提供価値A・提供価値B など〕を付け、呼び名と中身をここに書く）。図にするのは次の2つ。商品の形が変わる商品では、形どうしの関係と、それぞれの形に当てはまる要件（要件の番号を添える）を図にする。提供価値が2つ以上あって、含む・含まれるの関係がある時は、その関係を図にする",
+   "artifact_quote": [
+    "提供価値は、この商品が使う人に提供する価値です。この商品の提供価値は次の2つで、この文書では A・B と呼びます。",
+    "<strong>提供価値A</strong>",
+    "<strong>提供価値B</strong>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W088",
+   "verdict": "合格",
+   "knowledge_quote": "2. 要件の見方：次の項目の読み方を、項目ごとに1〜2文で書く。番号／要件と要望／なぜ要るか／代わりの提案を受け入れるか／仕様は製造サイドが決めること。「代わりの提案を受け入れるか」の3つの区分の意味の表は置かない（欄の言い方だけで読めるため）",
+   "name_required": false,
+   "artifact_quote": [
+    "<dt>番号</dt>",
+    "<dt>要件と要望</dt>",
+    "<dt>なぜ要るか</dt>",
+    "<dt>代わりの提案を受け入れるか</dt>",
+    "<dt>仕様は製造サイドが決めること</dt>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W089",
+   "verdict": "合格",
+   "knowledge_quote": "3. 要件：要件だけを、商品の部位・働きごとのまとまりに分けて並べる。要件1つごとに、番号（第8章2 と同じ番号）／満たしてほしいこと／なぜ要るか／失われる提供価値／代わりの提案を受け入れるか",
+   "name_required": true,
+   "name_required_quote": "3. 要件：要件だけを、商品の部位・働きごとのまとまりに分けて並べる。要件1つごとに、番号（第8章2 と同じ番号）／満たしてほしいこと／なぜ要るか／失われる提供価値／代わりの提案を受け入れるか",
+   "artifact_quote": [
+    "<th class=\"col-ctx-1\">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W090",
+   "verdict": "合格",
+   "knowledge_quote": "4. 要望：要望だけを、要件の後に、1つにまとめて並べる。要望1つごとに、番号／商品の部位・働き／叶えてほしいこと／なぜ要るか／弱まる提供価値／代わりの提案を受け入れるか",
+   "name_required": true,
+   "name_required_quote": "4. 要望：要望だけを、要件の後に、1つにまとめて並べる。要望1つごとに、番号／商品の部位・働き／叶えてほしいこと／なぜ要るか／弱まる提供価値／代わりの提案を受け入れるか",
+   "artifact_quote": [
+    "<th class=\"col-ctx-1\">番号</th><th>商品の部位・働き</th><th>叶えてほしいこと</th><th>なぜ要るか</th><th>弱まる提供価値</th><th>代わりの提案を受け入れるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W091",
+   "verdict": "合格",
+   "knowledge_quote": "5. 両方を満たしにくい要件・要望の組み合わせと、どちらを優先するか",
+   "name_required": false,
+   "artifact_quote": [
+    "<th class=\"col-ctx-1\">組み合わせ</th><th>ぶつかる理由</th><th>両立のしかた</th><th>両立しない時に優先する方</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W092",
+   "verdict": "合格",
+   "knowledge_quote": "6. まだ決まっていないこと（製造サイドの回答で決まること）",
+   "name_required": false,
+   "artifact_quote": [
+    "<th class=\"col-ctx-1\">決まっていないこと</th><th>何を見て決めるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W093",
+   "verdict": "合格",
+   "knowledge_quote": "- 製造サイドに答えてほしいこと（頼みごと）と、回答を書き込む欄。何を答えてもらうかは、案件と、製造サイドとのやりとりの段階によって違うので、要件定義書には書かず、利用者が、製造サイドとのやりとりの中で伝える",
+   "name_required": false,
+   "artifact_quote": [
+    "<th class=\"col-ctx-1\">決まっていないこと</th><th>何を見て決めるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W094",
+   "verdict": "合格",
+   "knowledge_quote": "- 前の章で振った番号（機能・ベネフィット・提供価値案・声の番号）。提供価値案や機能は、中身の文で書く。要件を指す時（要件どうしを指す時と、図で要件を指す時）だけ、要件の番号を使う",
+   "name_required": false,
+   "artifact_quote": [
+    "<th class=\"col-ctx-1\">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W095",
+   "verdict": "合格",
+   "knowledge_quote": "- 理論の言葉（ポジショニング4条件・変わりにくい条件・論理裏付け・脱落影響・代替許容度 など）。ふだんの言葉で書く（例：脱落影響は「失われる提供価値」、代替許容度は「代わりの提案を受け入れるか」）。「提供価値」だけは、そのまま使う",
+   "name_required": false,
+   "artifact_quote": [
+    "<th>失われる提供価値</th><th>代わりの提案を受け入れるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W096",
+   "verdict": "合格",
+   "knowledge_quote": "- 製造サイドが仕事で知っている一般的な説明（例：用語集〔本文に置く、用語の説明の一覧〕、「基準の値がある時は、その値を満たす」のような当たり前の注意）",
+   "name_required": false,
+   "artifact_quote": [
+    "<div class=\"hero\"><div class=\"hero-inner\"><h1>高さも硬さも家で合わせ直せる枕（仮の名前） 要件定義書（製造サイド向け）</h1></div></div>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W097",
+   "verdict": "合格",
+   "knowledge_quote": "- 定義集（サイドパネル）。この文書だけで使う言葉（提供価値の呼び名、番号の読み方、「—」の意味）は、「商品の概要」と「要件の見方」に書くので、別に置かない",
+   "name_required": false,
+   "artifact_quote": [
+    "<dt>仕様は製造サイドが決めること</dt>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W098",
+   "verdict": "合格",
+   "knowledge_quote": "- 要件と要望の件数をまとめた区切り（全体像）",
+   "name_required": false,
+   "artifact_quote": [
+    "<a class=\"toc-item\" href=\"#m-overview\" onclick=\"tocJump(event)\">商品の概要</a><a class=\"toc-item\" href=\"#m-howto\" onclick=\"tocJump(event)\">要件の見方</a><a class=\"toc-item\" href=\"#m-req\" onclick=\"tocJump(event)\">要件</a><a class=\"toc-item\" href=\"#m-wish\" onclick=\"tocJump(event)\">要望</a><a class=\"toc-item\" href=\"#m-conflict\" onclick=\"tocJump(event)\">両方を満たしにくい組み合わせ</a><a class=\"toc-item\" href=\"#m-open\" onclick=\"tocJump(event)\">まだ決まっていないこと</a>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W099",
+   "verdict": "合格",
+   "knowledge_quote": "- 必須と推奨の分け方の理論上の根拠、Claude が決めたことの印、もとにした資料の一覧",
+   "name_required": false,
+   "artifact_quote": [
+    "<script type=\"application/json\" id=\"claude-data\">{}</script>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W100",
+   "verdict": "合格",
+   "knowledge_quote": "- 出力日・モデル・実行環境（製造サイドは使わない。下の「第8章2 に残すもの」のとおり）",
+   "name_required": false,
+   "artifact_quote": [
+    "<script type=\"application/json\" id=\"claude-data\">{}</script>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W101",
+   "verdict": "合格",
+   "knowledge_quote": "- 提供価値案ごとの要件の数と、要件が欠けた時にどの提供価値案で進めるか（販売サイドが決めること）",
+   "name_required": false,
+   "artifact_quote": [
+    "<a class=\"toc-item\" href=\"#m-overview\" onclick=\"tocJump(event)\">商品の概要</a><a class=\"toc-item\" href=\"#m-howto\" onclick=\"tocJump(event)\">要件の見方</a><a class=\"toc-item\" href=\"#m-req\" onclick=\"tocJump(event)\">要件</a><a class=\"toc-item\" href=\"#m-wish\" onclick=\"tocJump(event)\">要望</a><a class=\"toc-item\" href=\"#m-conflict\" onclick=\"tocJump(event)\">両方を満たしにくい組み合わせ</a><a class=\"toc-item\" href=\"#m-open\" onclick=\"tocJump(event)\">まだ決まっていないこと</a>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W102",
+   "verdict": "合格",
+   "knowledge_quote": "- 価格と売り方の話（製造サイドの回答に要るもの＝原価の上限に関わる要件は載せる）",
+   "name_required": false,
+   "artifact_quote": [
+    "販売価格を1万円までに収められる原価であること"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W103",
+   "verdict": "合格",
+   "knowledge_quote": "なぜ要るか：見込み客の声（「」で引く）・販売サイドの決めごと・法律の定めを書く。この3つのどれも無く、提供価値だけから導いた要件は、この欄を「—」にする（「—」の意味は「要件の見方」に1回だけ書く）。欄は、「—」の行があっても外さない。",
+   "name_required": true,
+   "name_required_quote": "代わりの提案を受け入れるか：第8章2 の代替許容度の区分を、次の言い方で書く（第8章2 の列の名前と区分の名前は変えない）。競合の今の水準と、受け入れられる方法の例は、分かっていれば同じ欄に添える。",
+   "artifact_quote": [
+    "法律の定め（家庭用品品質表示法・繊維製品品質表示規程）",
+    "<td>—</td>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W104",
+   "verdict": "合格",
+   "knowledge_quote": "代わりの提案を受け入れるか：第8章2 の代替許容度の区分を、次の言い方で書く（第8章2 の列の名前と区分の名前は変えない）。競合の今の水準と、受け入れられる方法の例は、分かっていれば同じ欄に添える。",
+   "name_required": true,
+   "name_required_quote": "代わりの提案を受け入れるか：第8章2 の代替許容度の区分を、次の言い方で書く（第8章2 の列の名前と区分の名前は変えない）。競合の今の水準と、受け入れられる方法の例は、分かっていれば同じ欄に添える。",
+   "artifact_quote": [
+    "<th>代わりの提案を受け入れるか</th>",
+    "競合の今の水準：買った後に家で高さを変えられる枕はすでにある",
+    "受け入れられる方法の例：刻みのない、無段階で変えられる形"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W105",
+   "verdict": "対象外",
+   "knowledge_quote": "第8章2 の代替許容度",
+   "name_required": false,
+   "content_absent_reason": "対応表の左の列の見出し（第8章2側の列の名前）。第8章1の成果物の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08-W106",
+   "verdict": "合格",
+   "knowledge_quote": "第8章1 の「代わりの提案を受け入れるか」の欄",
+   "name_required": true,
+   "name_required_quote": "代わりの提案を受け入れるか：第8章2 の代替許容度の区分を、次の言い方で書く（第8章2 の列の名前と区分の名前は変えない）。競合の今の水準と、受け入れられる方法の例は、分かっていれば同じ欄に添える。",
+   "artifact_quote": [
+    "<th>代わりの提案を受け入れるか</th>"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W107",
+   "verdict": "対象外",
+   "knowledge_quote": "完全実現のみ",
+   "name_required": false,
+   "content_absent_reason": "対応表の左の列の値（第8章2側の区分の名前）。第8章1の成果物の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08-W108",
+   "verdict": "合格",
+   "knowledge_quote": "受け入れない",
+   "name_required": true,
+   "name_required_quote": "代わりの提案を受け入れるか：第8章2 の代替許容度の区分を、次の言い方で書く（第8章2 の列の名前と区分の名前は変えない）。競合の今の水準と、受け入れられる方法の例は、分かっていれば同じ欄に添える。",
+   "artifact_quote": [
+    "受け入れない"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W109",
+   "verdict": "対象外",
+   "knowledge_quote": "段階的実現可",
+   "name_required": false,
+   "content_absent_reason": "対応表の左の列の値（第8章2側の区分の名前）。第8章1の成果物の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08-W110",
+   "verdict": "合格",
+   "knowledge_quote": "競合を上回れば、一部の実現でも受け入れる",
+   "name_required": true,
+   "name_required_quote": "代わりの提案を受け入れるか：第8章2 の代替許容度の区分を、次の言い方で書く（第8章2 の列の名前と区分の名前は変えない）。競合の今の水準と、受け入れられる方法の例は、分かっていれば同じ欄に添える。",
+   "artifact_quote": [
+    "競合を上回れば、一部の実現でも受け入れる"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W111",
+   "verdict": "対象外",
+   "knowledge_quote": "代替手段可",
+   "name_required": false,
+   "content_absent_reason": "対応表の左の列の値（第8章2側の区分の名前）。第8章1の成果物の要求ではない"
+  },
+  {
+   "item_id": "商品開発_08-W112",
+   "verdict": "合格",
+   "knowledge_quote": "同じ結果になれば、別の方法でも受け入れる",
+   "name_required": true,
+   "name_required_quote": "代わりの提案を受け入れるか：第8章2 の代替許容度の区分を、次の言い方で書く（第8章2 の列の名前と区分の名前は変えない）。競合の今の水準と、受け入れられる方法の例は、分かっていれば同じ欄に添える。",
+   "artifact_quote": [
+    "同じ結果になれば、別の方法でも受け入れる"
+   ]
+  },
+  {
+   "item_id": "商品開発_08-W113",
+   "verdict": "合格",
+   "knowledge_quote": "第8章2 に残すもの：出力日・モデル・実行環境と、要件ごとの出どころ（前の章のどの行から出たか）と、提供価値の呼び名と第7章の提供価値案の対応は、第8章1 のファイルに残さない（画面に出さない記録〔claude-data と、行の data- の属性〕にも入れない）。第8章1 は製造サイドに渡すファイルで、ページのソースを見れば、画面に出さない記録も製造サイドが読めるので、残さない。これらは第8章2 に残す（画面に出さない記録は、第8章2 の claude-data に入れる）。",
+   "name_required": false,
+   "artifact_quote": [
+    "<script type=\"application/json\" id=\"claude-data\">{}</script>"
+   ]
+  }
+ ]
+}

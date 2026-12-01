@@ -6,6 +6,7 @@
 /.imt-meta/tmp/**/check_prompt_*.md
 /.imt-meta/tmp/**/tenken_prompt_*.md
 /.imt-meta/tmp/**/unmet_*.md
+/.imt-meta/tmp/check_answers/
 /.imt-meta/tmp/briefs/
 # 鍵（検索に使う API キー）
 /.env
@@ -21,9 +22,10 @@
 /.imt-meta/tmp/packs/.sealed/.imt-meta%2Ftmp%2Fpacks%2Fstop_state.json
 /.imt-meta/tmp/packs/.sealed/.imt-meta%2Ftmp%2Fpacks%2Fname_notice.json
 /.imt-meta/tmp/weekly_quota/
-# 配る一式から、パソコンごとに作り直すファイル（スキルの写し・理論の担当の定義）
+# 配る一式から、パソコンごとに作り直すファイル（スキルの写し・理論の担当の定義・点検の担当の定義）
 /.claude/skills/imt-*/
 /.claude/agents/imt-tanto.md
+/.claude/agents/imt-junkyo.md
 # IMT-GITIGNORE-END
 
 # 会話のやりとりの記録（貼られた文字列がそのまま残るので GitHub に上げない）

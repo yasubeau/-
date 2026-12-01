@@ -1,0 +1,6 @@
+{"chapter_key":"商品開発_04","round":"変わった所だけを確かめる回（Step 9 (c)）",
+"c1_verify_round2_passed":{"judged":14,"kept":12,"dropped":2,"dropped_items":["商品開発_04-W026","商品開発_04-W029"],"rejudged_kept":2,"rejudged_verdict":"合格"},
+"c2_check_report_guide":{"failures":0,"warnings":1,"warning_note":"SENTENCE_TOO_LONG 4件（最長98字）。例は URL の引用で、検査が数えない引用・羅列に当たるため乖離に含めず"},
+"c3_nihongo":"日本語監査（Step 6.7）は利用者の判断で行わない",
+"browser":"ブラウザでの見た目は見ないまま合格（利用者の判断）",
+"unresolved":0,"audit_runlog_check":"exit 0","step_9_5":"理論の本文2件を片付け済み"}

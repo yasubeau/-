@@ -1,0 +1,44 @@
+{
+  "artifact": "成果物/商品開発編_第3章_競合調査_EC新商品.html",
+  "guide": ".imt-meta/tmp/packs/knowledge_レポートガイド.md",
+  "passed": false,
+  "failures": [
+    {
+      "type": "APPLICATION_LAST_ROW",
+      "message": "活用先の最後の行が「公開後の見直し」ではありません（B-21）。後続章への受け渡しだけを書くと、作った本人が公開後に見返す使い方が落ちます。いまの最後の行: 「商品開発編 第7章 提供価値の定義」",
+      "severity": "fail"
+    },
+    {
+      "type": "PLACEHOLDER_LEFT",
+      "message": "埋め残しの記述が残っています: 「【要確認】」（A-I-2 記述密度）",
+      "severity": "fail"
+    },
+    {
+      "type": "IMPLICIT_REFERENCE",
+      "message": "指示語だけで前の内容を指す語が使われています: いつもの（A-0-2 消極定義5）。セクション名を書いて指してください",
+      "severity": "fail"
+    },
+    {
+      "type": "SUBJECTIVE_WORD",
+      "message": "判断の基準にならない主観語が使われています: ある程度（A-0-2 消極定義6）。判断できる基準に書き換えてください",
+      "severity": "fail"
+    },
+    {
+      "type": "SECTION_LAYER_ORDER",
+      "message": "セクション冒頭の前提が導入文より後ろにあるセクションが 1 件あります（A-II の3つの並びは前提→導入文→データの順）。例:「まだ集まっていない声」",
+      "severity": "fail"
+    },
+    {
+      "type": "TABLE_TOOLS_MISSING",
+      "message": "フィルター（`.filter-group`）が無い表が 3 件あります（B-13「値が複数のカテゴリに分かれる列にフィルターをつける」）。同じ値が繰り返し出る列があるのに、その値で行を絞れません",
+      "severity": "fail"
+    }
+  ],
+  "warnings": [
+    {
+      "type": "SENTENCE_TOO_LONG",
+      "message": "80字を超える文が 86 件あります（最長 270 字）。A-0 記述の言葉づかい「同じ意味のまま短く書けるなら短くする」に照らして、短くしても意味が変わらないものが混じっていないかを読んで確かめてください（短くすると意味が落ちる記述は長さを問いません）。引用・目次・生の言葉の羅列は数えていません。例: 「コアラマットレス：https://docs.channel.io/koalasleep_faq/ja/articles/…」",
+      "severity": "warn"
+    }
+  ]
+}

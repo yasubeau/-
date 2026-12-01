@@ -1,0 +1,16 @@
+{
+  "chapter_key": "商品開発_08",
+  "artifact": "成果物/商品開発編_第8章2_商品要件定義書_EC新商品.html",
+  "round": "変わった所だけを確かめる回 r3（Step 9 (c)）",
+  "theory_version": "2026-12-01_1831",
+  "c1_reverify": {"judged": 33, "kept_as_pass": 28, "dropped": 5, "file": ".imt-meta/tmp/outputs/audit_c1_8-2r3.json"},
+  "step_5_2_redo": {"items": 5, "verdicts": {"合格": 5}, "file": ".imt-meta/tmp/outputs/audit_5-2_8-2r3_result_1.json"},
+  "step_5_5": {"judged": 5, "kept": 5, "dropped": 0, "dropped_by_reason": {}, "knowledge_used": "商品開発_08・規制コスト・製造サイド連携・商品開発を連結したファイル"},
+  "c2_report_guide": {"fail": 0, "warn": 2, "judged_as_divergence": 0, "note": "SENTENCE_TOO_LONG 5件とREFERENCE_ONLY 1件は乖離にしない"},
+  "step_6_7": "行わない（利用者の判断）。日本語の点検はまだ",
+  "browser": "見ていない（利用者の判断で合格）",
+  "undecidable": [],
+  "insufficient_material": [],
+  "fixes": {"a": 0, "b": 0, "unresolved": 0},
+  "step_9_5_cleanup": "行っていない（第8章1 の確認が終わっていないため）"
+}

@@ -1,0 +1,227 @@
+{
+ "artifact": "### 成果物",
+ "items": [
+  {
+   "item_id": "商品開発_03_1-001",
+   "kind": "table_column",
+   "text": "成果物（ファイル名）",
+   "source_line": 87
+  },
+  {
+   "item_id": "商品開発_03_1-002",
+   "kind": "table_column",
+   "text": "主役",
+   "source_line": 87
+  },
+  {
+   "item_id": "商品開発_03_1-003",
+   "kind": "table_column",
+   "text": "主役を分ける単位",
+   "source_line": 87
+  },
+  {
+   "item_id": "商品開発_03_1-004",
+   "kind": "table_column",
+   "text": "利用者が確かめること",
+   "source_line": 87
+  },
+  {
+   "item_id": "商品開発_03_1-005",
+   "kind": "table_value",
+   "text": "競合調査（商品開発編_第3章_競合調査_{商品名}.html）",
+   "source_line": 89
+  },
+  {
+   "item_id": "商品開発_03_1-006",
+   "kind": "table_value",
+   "text": "選択肢ごとの、競合の提供内容と、使った人の満足点・不満点",
+   "source_line": 89
+  },
+  {
+   "item_id": "商品開発_03_1-007",
+   "kind": "table_value",
+   "text": "選択肢1つずつ。その下に、商品1つずつ",
+   "source_line": 89
+  },
+  {
+   "item_id": "商品開発_03_1-008",
+   "kind": "table_value",
+   "text": "競合の弱い所・強い所の読み取りが合っているか",
+   "source_line": 89
+  },
+  {
+   "item_id": "商品開発_03_1-009",
+   "kind": "line",
+   "text": "- 競合調査データ（競合ごとの提供内容・訴求内容・価格・チャネル）",
+   "source_line": 82
+  },
+  {
+   "item_id": "商品開発_03_1-010",
+   "kind": "line",
+   "text": "- 見込み客の声の分析データ（満足点・不満点・頻出する言葉の整理）",
+   "source_line": 83
+  },
+  {
+   "item_id": "商品開発_03_1-011",
+   "kind": "line",
+   "text": "成果物の定義（成果物を作る前に、get_chapter_content(area: \"商品開発\") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+   "source_line": 85
+  },
+  {
+   "item_id": "商品開発_03_1-013",
+   "kind": "line",
+   "text": "💡 競合の実態が分かった。しかし競合調査はあくまで他社と既存顧客の情報。「まだ商品を買っていない見込み客自身」の欲求・条件・行動は、直接聞かなければ分からない（見込み客に直接聞く調べを行わない方を選んだ時は、ネットの声と公開されている調査で確かめ、確かめていないことを残す）。",
+   "source_line": 92
+  },
+  {
+   "item_id": "商品開発_03-W020",
+   "kind": "table_cell_outside_output",
+   "text": "競合の種類",
+   "source_line": 52
+  },
+  {
+   "item_id": "商品開発_03-W021",
+   "kind": "table_cell_outside_output",
+   "text": "収集する情報",
+   "source_line": 52
+  },
+  {
+   "item_id": "商品開発_03-W022",
+   "kind": "table_cell_outside_output",
+   "text": "情報源",
+   "source_line": 52
+  },
+  {
+   "item_id": "商品開発_03-W023",
+   "kind": "table_cell_outside_output",
+   "text": "物理商品",
+   "source_line": 54
+  },
+  {
+   "item_id": "商品開発_03-W024",
+   "kind": "table_cell_outside_output",
+   "text": "スペック・機能・価格・訴求内容・レビュー（満足点・不満点）",
+   "source_line": 54
+  },
+  {
+   "item_id": "商品開発_03-W025",
+   "kind": "table_cell_outside_output",
+   "text": "商品ページ、LP、ECサイト、レビューサイト",
+   "source_line": 54
+  },
+  {
+   "item_id": "商品開発_03-W026",
+   "kind": "table_cell_outside_output",
+   "text": "サービス（整体、コンサルなど）",
+   "source_line": 55
+  },
+  {
+   "item_id": "商品開発_03-W027",
+   "kind": "table_cell_outside_output",
+   "text": "提供内容・価格帯・頻度・口コミ（効果・不満）",
+   "source_line": 55
+  },
+  {
+   "item_id": "商品開発_03-W028",
+   "kind": "table_cell_outside_output",
+   "text": "公式サイト、口コミサイト、SNS",
+   "source_line": 55
+  },
+  {
+   "item_id": "商品開発_03-W029",
+   "kind": "table_cell_outside_output",
+   "text": "デジタル商品（アプリ、情報商材など）",
+   "source_line": 56
+  },
+  {
+   "item_id": "商品開発_03-W030",
+   "kind": "table_cell_outside_output",
+   "text": "機能・価格・ユーザー評価・訴求内容",
+   "source_line": 56
+  },
+  {
+   "item_id": "商品開発_03-W031",
+   "kind": "table_cell_outside_output",
+   "text": "アプリストア、公式サイト、レビュー",
+   "source_line": 56
+  },
+  {
+   "item_id": "商品開発_03-W032",
+   "kind": "table_cell_outside_output",
+   "text": "代替手段（行動変容、自力での解決など）",
+   "source_line": 57
+  },
+  {
+   "item_id": "商品開発_03-W033",
+   "kind": "table_cell_outside_output",
+   "text": "実践方法・効果の評判・継続率・挫折理由",
+   "source_line": 57
+  },
+  {
+   "item_id": "商品開発_03-W034",
+   "kind": "table_cell_outside_output",
+   "text": "SNS、Q&Aサイト、ブログ、動画（YouTube等）",
+   "source_line": 57
+  },
+  {
+   "item_id": "商品開発_03-W035",
+   "kind": "table_cell_outside_output",
+   "text": "「何もしない」",
+   "source_line": 58
+  },
+  {
+   "item_id": "商品開発_03-W036",
+   "kind": "table_cell_outside_output",
+   "text": "なぜ何もしないのか（理由・障壁・諦めの声）",
+   "source_line": 58
+  },
+  {
+   "item_id": "商品開発_03-W037",
+   "kind": "table_cell_outside_output",
+   "text": "SNS、Q&Aサイト、アンケート、動画（YouTube等）",
+   "source_line": 58
+  },
+  {
+   "item_id": "商品開発_03-W039",
+   "kind": "bullet_outside_output",
+   "text": "- 満足点：何に満足しているか（＝現在満たされている欲求と条件）",
+   "source_line": 68
+  },
+  {
+   "item_id": "商品開発_03-W040",
+   "kind": "bullet_outside_output",
+   "text": "- 不満点：何に不満があるか（＝満たされていない条件、競合の弱点）",
+   "source_line": 69
+  },
+  {
+   "item_id": "商品開発_03-W041",
+   "kind": "bullet_outside_output",
+   "text": "- 見込み客の言葉：見込み客が使っている表現をそのまま記録する（第6章のベネフィット洗い出しに使う）",
+   "source_line": 70
+  },
+  {
+   "item_id": "商品開発_03-W042",
+   "kind": "requirement_outside_output",
+   "text": "判定タスク記述要件（横断原則§7・knowledge_構築編共通.md）：満足点か不満点かは、以下の順で判定する。(a) 帰属先特定＝満足・不満の言及が「誰の・何に対する・いつの」ものかを先に特定する。調査対象の競合Aのレビュー内で語られる不満が、過去に使っていた別商品・従来手段への不満である場合は競合Aの不満点に計上しない（本商品分析と同じ帰属先ルールを、調査対象の競合について適用する）。(b) 境界ケース＝正例：競合Aのレビューで「この商品は○○が使いにくい」＝競合Aへの不満→競合Aの不満点。負例：★高評価で「以前使っていた別商品は○○で困ったが、この競合Aで解決した」を、文中の否定語だけを理由に競合Aの不満点に入れるのは誤り（不満の帰属先は過去の別商品）。(c) 迷った時のデフォルト＝満足・不満のいずれか判別できない言及は満足点・不満点に計上せず、見込み客の言葉としてのみ記録する。",
+   "source_line": 72
+  },
+  {
+   "item_id": "商品開発_03-W044",
+   "kind": "bullet_outside_output",
+   "text": "- 競合ごとに提供内容・訴求・価格・チャネルを調査する。",
+   "source_line": 76
+  },
+  {
+   "item_id": "商品開発_03-W045",
+   "kind": "bullet_outside_output",
+   "text": "- 見込み客の声（満足点・不満点）を競合別に分析する。",
+   "source_line": 77
+  },
+  {
+   "item_id": "商品開発_03-W046",
+   "kind": "bullet_outside_output",
+   "text": "- 競合の種類ごとの情報源の使い分けを明確にし、ボット対策のあるプラットフォームは手動対応を案内する",
+   "source_line": 78
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "chapter": "商品開発_04",
+ "round": 1,
+ "judged": "合格12・対象外4・過剰3（うち2件は活用先・定義集でレポートガイドに根拠があり取り下げ）",
+ "verify_dropped": "1件（合格の判定の name_required_quote がナレッジに無い）",
+ "candidates": "audit_kept 17件",
+ "a_fixes": 0,
+ "b_deletions": 0,
+ "unresolved": "認知度をまたぐ仮説の節（本体の判断待ち）",
+ "step6_7": "行わない（利用者の判断）",
+ "browser": "見ていない（利用者の判断）",
+ "kousei_mitame": 4
+}

@@ -1,0 +1,66 @@
+{
+ "judgements": [
+  {
+   "item_id": "E-1",
+   "verdict": "誤り",
+   "artifact_quote": "枕・マットレス・椅子のどれでも、届いた後に使う人が自分で合わせ直せる機能（F-002・F-015・F-027）が、店で合わせても家では合わない、という不満に応えます",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "E-2",
+   "verdict": "誤り",
+   "artifact_quote": "ベネフィットを洗い出す材料にしました。",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "E-3",
+   "verdict": "誤り",
+   "artifact_quote": [
+    "<td class=\"col-ctx-1\"><strong>F-007</strong> 枕が敷き寝具の上でずれにくい</td>"
+   ],
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "I-1",
+   "verdict": "改善の提案",
+   "artifact_quote": "<div class=\"label\">必要な機能</div><div class=\"value\">29<span class=\"unit\">件</span></div><div class=\"sub\">抽象的な表現</div>",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "I-2",
+   "verdict": "改善の提案",
+   "artifact_quote": "<dt>実現するベネフィット</dt><dd>その機能があると得られるベネフィットの番号と、心理変化の文です</dd><dt>ベネフィットの数</dt><dd>多いほど、多くのベネフィットを支える機能です</dd>",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "I-3",
+   "verdict": "改善の提案",
+   "artifact_quote": "<li>B-020 「また失敗した」という落ち込みから抜け出せる</li>",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "I-4",
+   "verdict": "改善の提案",
+   "artifact_quote": "<p class=\"prose\"></p>",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "U-1",
+   "verdict": "確かめられなかった",
+   "artifact_quote": ".table-scroll thead th.col-ctx-1, .table-scroll tbody td.col-ctx-1 { position: sticky; left: 0; width: 70px; min-width: 70px; white-space: nowrap; }",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "U-2",
+   "verdict": "確かめられなかった",
+   "artifact_quote": "体に合わせられる枕を、1万円までの価格で手に入れられる",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  },
+  {
+   "item_id": "U-3",
+   "verdict": "確かめられなかった",
+   "artifact_quote": ".glossary-float { position: fixed; bottom: 24px; right: 24px; }",
+   "replacement": "（指摘のみ。直し方は作った側が決める）"
+  }
+ ]
+}

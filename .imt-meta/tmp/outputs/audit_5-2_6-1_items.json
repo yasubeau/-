@@ -1,0 +1,176 @@
+[
+ {
+  "item_id": "商品開発_06_1-001",
+  "kind": "table_column",
+  "text": "成果物（ファイル名）",
+  "source_line": 114
+ },
+ {
+  "item_id": "商品開発_06_1-002",
+  "kind": "table_column",
+  "text": "主役",
+  "source_line": 114
+ },
+ {
+  "item_id": "商品開発_06_1-003",
+  "kind": "table_column",
+  "text": "主役を分ける単位",
+  "source_line": 114
+ },
+ {
+  "item_id": "商品開発_06_1-004",
+  "kind": "table_column",
+  "text": "利用者が確かめること",
+  "source_line": 114
+ },
+ {
+  "item_id": "商品開発_06_1-005",
+  "kind": "table_value",
+  "text": "ベネフィット一覧（商品開発編_第6章1_ベネフィット一覧_{商品名}.html）",
+  "source_line": 116
+ },
+ {
+  "item_id": "商品開発_06_1-006",
+  "kind": "table_value",
+  "text": "見込み客が求めるベネフィット（5層構造）",
+  "source_line": 116
+ },
+ {
+  "item_id": "商品開発_06_1-007",
+  "kind": "table_value",
+  "text": "ベネフィット1つずつ",
+  "source_line": 116
+ },
+ {
+  "item_id": "商品開発_06_1-008",
+  "kind": "table_value",
+  "text": "ベネフィットの洗い出しに抜けや的外れが無いか",
+  "source_line": 116
+ },
+ {
+  "item_id": "商品開発_06_1-009",
+  "kind": "table_value",
+  "text": "必要な機能一覧（商品開発編_第6章2_必要な機能一覧_{商品名}.html）",
+  "source_line": 117
+ },
+ {
+  "item_id": "商品開発_06_1-010",
+  "kind": "table_value",
+  "text": "ベネフィットを実現するのに要る機能",
+  "source_line": 117
+ },
+ {
+  "item_id": "商品開発_06_1-011",
+  "kind": "table_value",
+  "text": "機能1つずつ",
+  "source_line": 117
+ },
+ {
+  "item_id": "商品開発_06_1-012",
+  "kind": "table_value",
+  "text": "機能に抜けが無いか",
+  "source_line": 117
+ },
+ {
+  "item_id": "商品開発_06_1-013",
+  "kind": "line",
+  "text": "- ベネフィット一覧（5層構造で整理、見込み客の言葉ベース）",
+  "source_line": 109
+ },
+ {
+  "item_id": "商品開発_06_1-014",
+  "kind": "line",
+  "text": "- 必要な機能一覧（抽象的な表現。各機能が紐づくベネフィットを明記）",
+  "source_line": 110
+ },
+ {
+  "item_id": "商品開発_06_1-015",
+  "kind": "line",
+  "text": "成果物の定義（成果物を作る前に、get_chapter_content(area: \"商品開発\") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+  "source_line": 112
+ },
+ {
+  "item_id": "商品開発_06_1-017",
+  "kind": "line",
+  "text": "💡 ベネフィットの整理は構築編第2章の5層構造に従う。商品開発段階でも同じ階層構造（階層1〜5）を使うことで、構築編に進んだ際にベネフィットの再整理が不要になる。",
+  "source_line": 120
+ },
+ {
+  "item_id": "商品開発_06-W022",
+  "kind": "heading_outside_output",
+  "text": "### ① ベネフィットの洗い出し",
+  "source_line": 50
+ },
+ {
+  "item_id": "商品開発_06-W023",
+  "kind": "bullet_outside_output",
+  "text": "- 第3章の競合調査データ（見込み客が使っている言葉でのベネフィット表現）",
+  "source_line": 54
+ },
+ {
+  "item_id": "商品開発_06-W024",
+  "kind": "bullet_outside_output",
+  "text": "- 第4章のリサーチ結果（見込み客が直接語った欲求と期待）",
+  "source_line": 55
+ },
+ {
+  "item_id": "商品開発_06-W025",
+  "kind": "bullet_outside_output",
+  "text": "- 第5章の条件（変わりにくい条件から導かれる「合わせるべきベネフィット」）",
+  "source_line": 56
+ },
+ {
+  "item_id": "商品開発_06-W026",
+  "kind": "bullet_outside_output",
+  "text": "- 第2章の競合選択肢の全体マップ（どの選択肢も満たせていない空白地帯を、マップの上で読み取る）",
+  "source_line": 57
+ },
+ {
+  "item_id": "商品開発_06-W027",
+  "kind": "heading_outside_output",
+  "text": "##### 商品開発編での分類と展開の手順",
+  "source_line": 61
+ },
+ {
+  "item_id": "商品開発_06-W028",
+  "kind": "bullet_outside_output",
+  "text": "1. 見込み客の声を判別テストで階層に分類する",
+  "source_line": 66
+ },
+ {
+  "item_id": "商品開発_06-W029",
+  "kind": "bullet_outside_output",
+  "text": "2. 分類した階層から上下に展開して5層をそろえる",
+  "source_line": 67
+ },
+ {
+  "item_id": "商品開発_06-W046",
+  "kind": "heading_outside_output",
+  "text": "### ② 機能の洗い出し",
+  "source_line": 93
+ },
+ {
+  "item_id": "商品開発_06-W048",
+  "kind": "table_cell_outside_output",
+  "text": "抽象的な機能（理論の範囲）",
+  "source_line": 97
+ },
+ {
+  "item_id": "商品開発_06-W049",
+  "kind": "table_cell_outside_output",
+  "text": "具体的な仕様（理論の範囲外）",
+  "source_line": 97
+ },
+ {
+  "item_id": "商品開発_06-W057",
+  "kind": "bullet_outside_output",
+  "text": "- 4つの情報源（競合調査・リサーチ・条件分析・空白地帯）を全て統合してベネフィットを洗い出す。",
+  "source_line": 104
+ },
+ {
+  "item_id": "商品開発_06-W058",
+  "kind": "bullet_outside_output",
+  "text": "- 各ベネフィットの導出源を明記する",
+  "source_line": 105
+ }
+]

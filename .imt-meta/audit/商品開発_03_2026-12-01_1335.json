@@ -1,0 +1,49 @@
+{
+ "chapter": "商品開発_03",
+ "round": "全体の監査1回目（Step 6.7〜9）",
+ "verify_step55": {
+  "kept": 39,
+  "dropped": 1,
+  "judged": {
+   "合格": 20,
+   "対象外": 17
+  }
+ },
+ "excess": {
+  "deleted": [
+   "第2章の記載と違っていた所（節ごと・目次の1行も。退避: .imt-meta/tmp/step7_removed_sec_fix.html）"
+  ],
+  "withdrawn": [
+   "体に合うかを確かめる仕組み列",
+   "競合の言葉と使った人の声の図"
+  ]
+ },
+ "report_guide": {
+  "fixed": [
+   "APPLICATION_LAST_ROW",
+   "PLACEHOLDER_LEFT",
+   "IMPLICIT_REFERENCE",
+   "SECTION_LAYER_ORDER",
+   "TABLE_TOOLS_MISSING x3"
+  ],
+  "left": [
+   "SUBJECTIVE_WORD ある程度（原文引用の中のため直さない）"
+  ],
+  "warn_SENTENCE_TOO_LONG": "86件。個別には読んでいない（日本語監査の6人が読んだ範囲）"
+ },
+ "nihongo": {
+  "mode": "軽い",
+  "kept_after_verify": 310,
+  "dropped_by_verify": 0,
+  "unique_quotes": 203,
+  "applied_unique_quotes": 158,
+  "subsumed_by_longer_quote": 45,
+  "not_taken_by_fixers": 64,
+  "conflicting_replacement_groups": 10,
+  "note": "同じ引用に違う直し案が2つ以上ある所は先に出た案を採用。長い引用が短い引用を含む所は長い方だけ適用"
+ },
+ "kousei_mitame_findings_returned_to_creator": 7,
+ "unresolved": [],
+ "second_round": "未実施（Step 6-b の指摘7件を作った側に返すため、Step 9 (a) により2回目は指摘が直ってから）",
+ "browser": "利用者が見ないまま合格と回答済み"
+}

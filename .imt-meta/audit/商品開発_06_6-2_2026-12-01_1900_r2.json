@@ -1,0 +1,44 @@
+{
+ "chapter_key": "商品開発_06",
+ "artifact": "成果物/商品開発編_第6章2_必要な機能一覧_EC新商品.html",
+ "round": "全体の監査の2回目",
+ "candidates_step4b": 80,
+ "step5_1_kept": 29,
+ "step5_2_5_3_judgements": {
+  "合格": 5,
+  "対象外": 24,
+  "過剰": 1
+ },
+ "step5_5_dropped": 0,
+ "overage": [
+  {
+   "id": "OVER-001",
+   "artifact_quote": "サマリーカード「結びつくベネフィット 39件」",
+   "search_knowledge": "2通りで問い合わせ、件数カードの根拠は見つからず（章の成果物定義は『各機能が紐づくベネフィットを明記』のみ）",
+   "action": "同じセッション生成のため削除"
+  }
+ ],
+ "settled_gaps": 0,
+ "undecidable": [],
+ "material_shortage": [],
+ "step6": {
+  "failures": 0,
+  "warnings": "SENTENCE_TOO_LONG 1件（91字）。短くすると意味が落ちるので乖離に含めず"
+ },
+ "step6b": {
+  "returned_to_maker": 7,
+  "file": ".imt-meta/tmp/outputs/audit_kousei_mitame_6-2_r2.json",
+  "dropped_by_knowledge": [
+   "主役見出し『必要な機能一覧』（章のナレッジが成果物名として決めている）",
+   "見た目の確認（利用者の判断でブラウザでは見ていない）"
+  ],
+  "first_round_items_reraised": 0,
+  "browser": "見ていない（利用者の判断で合格）"
+ },
+ "step6_7": "行わない（利用者の判断）",
+ "fixes": {
+  "b_deletions": 1,
+  "a_fixes": 0
+ },
+ "passed_round2_file": ".imt-meta/tmp/outputs/audit_passed_round2_商品開発編_第6章2_必要な機能一覧_EC新商品.json"
+}

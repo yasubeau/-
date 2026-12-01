@@ -1,0 +1,160 @@
+{
+  "kept": [
+    {
+      "item_id": "商品開発_04_1-004",
+      "verdict": "対象外",
+      "knowledge_quote": "利用者が確かめること",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_04_1-005",
+      "verdict": "合格",
+      "knowledge_quote": "商品開発編_第4章_見込み客リサーチ_{商品名}.html",
+      "name_required": true,
+      "name_required_quote": "商品開発編_第4章_見込み客リサーチ_{商品名}.html",
+      "artifact_quote": "見込み客リサーチ — EC新商品"
+    },
+    {
+      "item_id": "商品開発_04_1-006",
+      "verdict": "合格",
+      "knowledge_quote": "アンケートとインタビューの設計と結果、認知度ごとの傾向（アンケートとインタビューを行わない時は、ネットの声と公開されている調査で確かめた結果と、アンケートの設計。結果には、実際の見込み客では確かめていないと分かる印を付ける）",
+      "name_required": false,
+      "artifact_quote": [
+        "この結果は、実際の見込み客では確かめていません",
+        "あとで見込み客に直接聞けるように、アンケートの設計とインタビューの質問の案も作りました。"
+      ]
+    },
+    {
+      "item_id": "商品開発_04_1-007",
+      "verdict": "合格",
+      "knowledge_quote": "認知度1つずつ（行わない時は、ネットの声から読み取れた認知度ごと。読み取れなかった認知度は、読み取れなかったと書く）",
+      "name_required": false,
+      "artifact_quote": [
+        "ネットの声からは、声の主が認知度5だと読み取れるものは見つかりませんでした。",
+        "認知度1：需要が生まれている（買う直前）"
+      ]
+    },
+    {
+      "item_id": "商品開発_04_1-008",
+      "verdict": "合格",
+      "knowledge_quote": "聞く中身と聞く相手がこれでよいか。結果の読み取りが合っているか（行わない時は、ネットの声と公開されている調査の読み取りが合っているか）",
+      "name_required": false,
+      "artifact_quote": "仮説と判定は、Claude が立てて読み取ったものです。違うと思う所があれば、あとで変えられます。"
+    },
+    {
+      "item_id": "商品開発_04_1-009",
+      "verdict": "対象外",
+      "knowledge_quote": "アンケート結果（認知度別の集計データ）",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_04_1-010",
+      "verdict": "対象外",
+      "knowledge_quote": "インタビュー結果（主要な発見事項の整理）",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_04_1-011",
+      "verdict": "合格",
+      "knowledge_quote": "アンケートとインタビューを行わない時：ネットの声と公開されている調査で仮説を確かめた結果、実際の見込み客では確かめていないこと、アンケートの設計、インタビューの質問の案",
+      "name_required": false,
+      "artifact_quote": [
+        "ネットの声と公開されている調査で確かめた結果",
+        "実際の見込み客では確かめていないこと",
+        "あとでインタビューを行う時に、この認知度の人に聞く質問の案（4問）"
+      ]
+    },
+    {
+      "item_id": "商品開発_04_1-012",
+      "verdict": "対象外",
+      "knowledge_quote": "成果物の定義（成果物を作る前に、",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_04-W019",
+      "verdict": "合格",
+      "knowledge_quote": "アンケートには情報接触経路を把握する設問を含める。",
+      "name_required": false,
+      "artifact_quote": "「寝具や椅子について情報を得る時、どこを参考にしますか？（あてはまるものを全て選択）」"
+    },
+    {
+      "item_id": "商品開発_04-W021",
+      "verdict": "対象外",
+      "knowledge_quote": "アンケート自動作成システム（JSON出力→Google Forms＋CrowdWorks同時作成）を活用する。",
+      "name_required": false
+    },
+    {
+      "item_id": "商品開発_04-W024",
+      "verdict": "合格",
+      "knowledge_quote": "①のアンケートの設計は、あとで行えるように作っておく。アンケートの JSON の出力（アンケート自動作成システムに渡すもの）は行わず、設計までで止める",
+      "name_required": false,
+      "artifact_quote": "アンケート自動作成システムに渡すデータ（JSON）は、行う時に作ります。"
+    },
+    {
+      "item_id": "商品開発_04-W025",
+      "verdict": "合格",
+      "knowledge_quote": "インタビューは、③のとおりアンケートの結果で募集する条件が決まるので、作っておくのは質問の案までにする",
+      "name_required": false,
+      "artifact_quote": "あとでインタビューを行う時に、この認知度の人に聞く質問の案（4問）"
+    },
+    {
+      "item_id": "商品開発_04-W026",
+      "verdict": "合格",
+      "knowledge_quote": "成果物には、実際の見込み客では確かめていないことを書く",
+      "name_required": false,
+      "artifact_quote": "第5章以降で、どこを仮のまま使うかを分かるようにするために、確かめられていないことを並べました。8つあります。"
+    },
+    {
+      "item_id": "商品開発_04-W027",
+      "verdict": "合格",
+      "knowledge_quote": "あとから行ったら、その結果で成果物を直す",
+      "name_required": false,
+      "artifact_quote": "あとでアンケートとインタビューを行ったら、その結果でこの成果物を直します。"
+    },
+    {
+      "item_id": "商品開発_04-W029",
+      "verdict": "合格",
+      "knowledge_quote": "4層構造のアンケートを設計し、全認知度層（1-5）からのデータ取得を設計する。",
+      "name_required": false,
+      "artifact_quote": "アンケートは、4つの層で組み立てます。"
+    },
+    {
+      "item_id": "商品開発_04-W030",
+      "verdict": "合格",
+      "knowledge_quote": "認知度3は構造上聞ける項目が多いため詳細設問を設計する。",
+      "name_required": false,
+      "artifact_quote": "あとでアンケートを行う時に、この認知度の人に聞く設問（9問）"
+    },
+    {
+      "item_id": "商品開発_04-W032",
+      "verdict": "合格",
+      "knowledge_quote": "分岐フローチャートは必ずASCIIアートで図示する",
+      "name_required": false,
+      "artifact_quote": "【第2層：認知度の振り分け】L2 の1問（単一選択）で5つに分かれる"
+    }
+  ],
+  "dropped": [
+    {
+      "item_id": "商品開発_04-W031",
+      "verdict": "合格",
+      "knowledge_quote": "インタビュー設計を含め、感情・条件背景・言葉遣いの取得を計画する。",
+      "name_required": false,
+      "artifact_quote": "番号 | 分類 | 質問 | 取るもの | 確かめる仮説 |",
+      "drop_reasons": [
+        "合格 の artifact_quote が成果物に存在しない"
+      ]
+    }
+  ],
+  "summary": {
+    "judged": 19,
+    "kept": 18,
+    "dropped": 1,
+    "kept_by_verdict": {
+      "対象外": 5,
+      "合格": 13
+    },
+    "dropped_by_reason": {
+      "合格 の artifact_quote が成果物に存在しない": 1
+    }
+  }
+}

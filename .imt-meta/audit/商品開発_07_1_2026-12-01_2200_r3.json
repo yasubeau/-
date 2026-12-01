@@ -1,0 +1,31 @@
+{
+  "chapter_key": "商品開発_07",
+  "artifact_key": "商品開発_07_1",
+  "artifact": "成果物/商品開発編_第7章_提供価値案一覧_EC新商品.html",
+  "round": "変わった所だけを確かめる回（7r3）",
+  "theory_version": {"作り始め": "2026-12-01_1725", "取り寄せた本文": "2026-12-01_1831", "note": "設定一式は更新していない。版の違いをここに残す"},
+  "step_9_c_1": {
+    "再検証した合格の判定": 51,
+    "kept": 48,
+    "dropped": 3,
+    "dropped_item_ids": ["商品開発_07-W019", "商品開発_07-W035", "商品開発_07-W103"],
+    "files": ".imt-meta/tmp/outputs/verify_7r3.json"
+  },
+  "step_5_2_redo": {"judged": 3, "合格": 3, "判定不能": 0, "材料不足": 0, "欠落": 0, "過剰": 0, "files": ".imt-meta/tmp/outputs/audit_5-2_7r3_result_1.json"},
+  "step_5_5": {"judged": 3, "kept": 3, "dropped": 0, "dropped_reasons": {}, "note": "audit_passed_round2 の kept 48件とは合わせず、やり直した3項目の判定だけをそのまま verify_citations.py にかけた"},
+  "step_6": {
+    "machine": "最初の結果は HEADING_REPEAT 1件を含んでいた。成果物の「統合-001」の説明文から、見出しと同じ「統合-001：」を外して解消。その後の不合格は DUPLICATE_TEXT 18件のみ",
+    "DUPLICATE_TEXT_扱い": "章のナレッジ 7 ⑥4 が決めている載せ方のため乖離に含めない（前の回と同じ扱い）",
+    "files": ".imt-meta/tmp/outputs/guide_7r3.json",
+    "step_6b": "行わない（(c) の決まり）。ブラウザでは見ていない（利用者の判断で合格）"
+  },
+  "step_6_7": "行わない（利用者の判断）。日本語の点検はまだ",
+  "settled_gaps": {"件数": 0, "警告": "PyYAML が無く、決着済み項目の記録（settled_gaps.yaml）が読めない警告が出た。決着済みとして外した項目があるかは確かめられていない"},
+  "判定不能": [],
+  "材料不足": [],
+  "guide_vs_knowledge_conflicts": "前の回（商品開発_07_1_2026-12-01_1915_r2.json）の guide_vs_knowledge_conflicts と同じ2件（統合提供価値の中身が束ねた案の写しになる所〔DUPLICATE_TEXT 18件〕、欲求接続・市場規模の載せ方）。この回で増えたものは無い",
+  "step_7": {"a_fixes": 0, "b_deletions": 0, "notify": 0, "unresolved": 0, "note": "この回の判定からの直しは無し。HEADING_REPEAT の直しは、本体が成果物に行った"},
+  "step_8": "直す項目が無いので行わない",
+  "step_9_5": "build_step_pack.py --cleanup で理論の本文のファイル2件を片付けた",
+  "step_10": "audit_runlog.py --check は、機械照合がそろっているとして終了コード0。報告は監査完了（r2 で作った側に返した指摘 audit_kousei_mitame_7r2.json があるため）"
+}

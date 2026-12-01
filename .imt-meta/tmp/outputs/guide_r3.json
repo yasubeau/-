@@ -1,0 +1,13 @@
+{
+  "artifact": "成果物/商品開発編_第8章1_製造サイドに渡す要件定義書_EC新商品.html",
+  "guide": ".imt-meta/tmp/packs/knowledge_レポートガイド.md",
+  "passed": true,
+  "failures": [],
+  "warnings": [
+    {
+      "type": "REFERENCE_ONLY",
+      "message": "参照のみの記述の疑いが 1 件あります（A-I-2 禁止パターン「参照のみの記述」）。例: 「合う高さと硬さを、店員などの判断によらず、決まった手順（説明書など、商品に付けるもの）に沿って、使う人が自分で寝た感覚か」",
+      "severity": "warn"
+    }
+  ]
+}

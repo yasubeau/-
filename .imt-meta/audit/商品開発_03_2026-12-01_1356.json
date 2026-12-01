@@ -1,0 +1,46 @@
+{
+ "chapter": "商品開発_03",
+ "round": "全体の監査の2回目",
+ "artifact": "成果物/商品開発編_第3章_競合調査_EC新商品.html",
+ "candidates": 63,
+ "kept_after_5_1": 43,
+ "judged": {
+  "合格": 21,
+  "対象外": 22,
+  "欠落": 0,
+  "要修正": 0,
+  "判定不能": 0,
+  "材料不足": 0
+ },
+ "citation_verify": {
+  "judged": 51,
+  "kept": 49,
+  "dropped": 2,
+  "dropped_reasons": {
+   "name_required_quote がナレッジ本文に存在しない": 1,
+   "過剰の artifact_quote が成果物に存在しない": 1
+  }
+ },
+ "excess": {
+  "listed": 8,
+  "kept": 7,
+  "root_search": "search_knowledge と商品開発編共通の成果物の定義（作業の経緯・数え方や探し方の説明は載せない）。根拠なし6件は同一セッションのため該当部分だけ削除、番号の凡例の1文も削除。取れなかった旨の報告の文は章のナレッジに根拠があり残した",
+  "deleted_phrases": 7
+ },
+ "report_guide": {
+  "failures": [
+   "SUBJECTIVE_WORD ある程度（引用の原文のため直さない）"
+  ],
+  "warnings": "SENTENCE_TOO_LONG は短くすると意味が落ちる記述のため乖離に含めず"
+ },
+ "nihongo": {
+  "mode": "軽い日本語監査",
+  "fixed": 9,
+  "verify_dropped": 0
+ },
+ "kousei_mitame": "audit_kousei_mitame.json 4件（誤り1・改善の提案1・確かめられなかった2）を作った側へ返す",
+ "browser": "ブラウザでは見ていない（利用者の判断で合格）",
+ "settled_gaps": 0,
+ "unresolved": 0,
+ "applied_fixes": 16
+}

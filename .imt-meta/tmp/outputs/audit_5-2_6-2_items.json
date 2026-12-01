@@ -1,0 +1,152 @@
+[
+ {
+  "item_id": "商品開発_06_1-001",
+  "kind": "table_column",
+  "text": "成果物（ファイル名）",
+  "source_line": 114
+ },
+ {
+  "item_id": "商品開発_06_1-002",
+  "kind": "table_column",
+  "text": "主役",
+  "source_line": 114
+ },
+ {
+  "item_id": "商品開発_06_1-003",
+  "kind": "table_column",
+  "text": "主役を分ける単位",
+  "source_line": 114
+ },
+ {
+  "item_id": "商品開発_06_1-004",
+  "kind": "table_column",
+  "text": "利用者が確かめること",
+  "source_line": 114
+ },
+ {
+  "item_id": "商品開発_06_1-009",
+  "kind": "table_value",
+  "text": "必要な機能一覧（商品開発編_第6章2_必要な機能一覧_{商品名}.html）",
+  "source_line": 117
+ },
+ {
+  "item_id": "商品開発_06_1-010",
+  "kind": "table_value",
+  "text": "ベネフィットを実現するのに要る機能",
+  "source_line": 117
+ },
+ {
+  "item_id": "商品開発_06_1-011",
+  "kind": "table_value",
+  "text": "機能1つずつ",
+  "source_line": 117
+ },
+ {
+  "item_id": "商品開発_06_1-012",
+  "kind": "table_value",
+  "text": "機能に抜けが無いか",
+  "source_line": 117
+ },
+ {
+  "item_id": "商品開発_06_1-014",
+  "kind": "line",
+  "text": "- 必要な機能一覧（抽象的な表現。各機能が紐づくベネフィットを明記）",
+  "source_line": 110
+ },
+ {
+  "item_id": "商品開発_06_1-015",
+  "kind": "line",
+  "text": "成果物の定義（成果物を作る前に、get_chapter_content(area: \"商品開発\") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+  "source_line": 112
+ },
+ {
+  "item_id": "商品開発_06_1-017",
+  "kind": "line",
+  "text": "💡 ベネフィットの整理は構築編第2章の5層構造に従う。商品開発段階でも同じ階層構造（階層1〜5）を使うことで、構築編に進んだ際にベネフィットの再整理が不要になる。",
+  "source_line": 120
+ },
+ {
+  "item_id": "商品開発_06-W026",
+  "kind": "bullet_outside_output",
+  "text": "- 第2章の競合選択肢の全体マップ（どの選択肢も満たせていない空白地帯を、マップの上で読み取る）",
+  "source_line": 57
+ },
+ {
+  "item_id": "商品開発_06-W046",
+  "kind": "heading_outside_output",
+  "text": "### ② 機能の洗い出し",
+  "source_line": 93
+ },
+ {
+  "item_id": "商品開発_06-W047",
+  "kind": "table_cell_outside_output",
+  "text": "例",
+  "source_line": 97
+ },
+ {
+  "item_id": "商品開発_06-W048",
+  "kind": "table_cell_outside_output",
+  "text": "抽象的な機能（理論の範囲）",
+  "source_line": 97
+ },
+ {
+  "item_id": "商品開発_06-W049",
+  "kind": "table_cell_outside_output",
+  "text": "具体的な仕様（理論の範囲外）",
+  "source_line": 97
+ },
+ {
+  "item_id": "商品開発_06-W050",
+  "kind": "table_cell_outside_output",
+  "text": "ゴミ箱",
+  "source_line": 99
+ },
+ {
+  "item_id": "商品開発_06-W051",
+  "kind": "table_cell_outside_output",
+  "text": "ゴミ箱上部から臭気が漏れない",
+  "source_line": 99
+ },
+ {
+  "item_id": "商品開発_06-W052",
+  "kind": "table_cell_outside_output",
+  "text": "横開きシャッター方式で密閉する",
+  "source_line": 99
+ },
+ {
+  "item_id": "商品開発_06-W053",
+  "kind": "table_cell_outside_output",
+  "text": "枕",
+  "source_line": 100
+ },
+ {
+  "item_id": "商品開発_06-W054",
+  "kind": "table_cell_outside_output",
+  "text": "高さを一人ひとりの首と頭に合わせられる",
+  "source_line": 100
+ },
+ {
+  "item_id": "商品開発_06-W055",
+  "kind": "table_cell_outside_output",
+  "text": "パイプ素材の量を調整できる構造",
+  "source_line": 100
+ },
+ {
+  "item_id": "商品開発_06-W056",
+  "kind": "heading_outside_output",
+  "text": "### 品質深化要件",
+  "source_line": 102
+ },
+ {
+  "item_id": "商品開発_06-W057",
+  "kind": "bullet_outside_output",
+  "text": "- 4つの情報源（競合調査・リサーチ・条件分析・空白地帯）を全て統合してベネフィットを洗い出す。",
+  "source_line": 104
+ },
+ {
+  "item_id": "商品開発_06-W058",
+  "kind": "bullet_outside_output",
+  "text": "- 各ベネフィットの導出源を明記する",
+  "source_line": 105
+ }
+]

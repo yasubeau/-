@@ -1,0 +1,75 @@
+{
+ "items": [
+  {
+   "item_id": "E-1",
+   "kind": "誤り",
+   "artifact_quote": "枕・マットレス・椅子のどれでも、届いた後に使う人が自分で合わせ直せる機能（F-002・F-015・F-027）が、店で合わせても家では合わない、という不満に応えます",
+   "rule_quoted": "0-2 コンテンツ1 の点検",
+   "note": "要点の2つ目の文が表の中身と合わない（F-002 の B-002 だけが当たる。F-015・F-027 は当たらない）"
+  },
+  {
+   "item_id": "E-2",
+   "kind": "誤り",
+   "artifact_quote": "ベネフィットを洗い出す材料にしました。",
+   "rule_quoted": "0-2 コンテンツ1 の「役割」",
+   "note": "インプットデータに、直接の元になった第6章1 が無い"
+  },
+  {
+   "item_id": "E-3",
+   "kind": "誤り",
+   "artifact_quote": [
+    "<td class=\"col-ctx-1\"><strong>F-007</strong> 枕が敷き寝具の上でずれにくい</td>"
+   ],
+   "rule_quoted": "0-2 コンテンツ4「同じ粒度で同じことを2回言ったら重複」",
+   "note": "もとにした機能的結果の列が機能の文を繰り返している（F-003・005・007・008・009・011・013・014・019・022 など）"
+  },
+  {
+   "item_id": "I-1",
+   "kind": "改善の提案",
+   "artifact_quote": "<div class=\"label\">必要な機能</div><div class=\"value\">29<span class=\"unit\">件</span></div><div class=\"sub\">抽象的な表現</div>",
+   "rule_quoted": "A-0 書く時に守ること4",
+   "note": "サマリーの注記「抽象的な表現」が何を指すか分からない（章のナレッジは機能を抽象的な表現にと決めている）"
+  },
+  {
+   "item_id": "I-2",
+   "kind": "改善の提案",
+   "artifact_quote": "<dt>実現するベネフィット</dt><dd>その機能があると得られるベネフィットの番号と、心理変化の文です</dd><dt>ベネフィットの数</dt><dd>多いほど、多くのベネフィットを支える機能です</dd>",
+   "rule_quoted": "",
+   "note": "表の読み方ガイドが4列のうち2列しか説明しない"
+  },
+  {
+   "item_id": "I-3",
+   "kind": "改善の提案",
+   "artifact_quote": "<li>B-020 「また失敗した」という落ち込みから抜け出せる</li>",
+   "rule_quoted": "",
+   "note": "B-020 が4機能に出る理由と、合計42件とサマリー39件の食い違いの理由が書いていない"
+  },
+  {
+   "item_id": "I-4",
+   "kind": "改善の提案",
+   "artifact_quote": "<p class=\"prose\"></p>",
+   "rule_quoted": "",
+   "note": "中身のない段落 <p class=\"prose\"></p>"
+  },
+  {
+   "item_id": "U-1",
+   "kind": "確かめられなかった",
+   "artifact_quote": ".table-scroll thead th.col-ctx-1, .table-scroll tbody td.col-ctx-1 { position: sticky; left: 0; width: 70px; min-width: 70px; white-space: nowrap; }",
+   "rule_quoted": "",
+   "note": "機能の列の幅と表の横の広がりをブラウザで見ていない"
+  },
+  {
+   "item_id": "U-2",
+   "kind": "確かめられなかった",
+   "artifact_quote": "体に合わせられる枕を、1万円までの価格で手に入れられる",
+   "rule_quoted": "",
+   "note": "F-021・F-025 も含め、機能の文が作り方に踏み込んでいないか確かめられなかった"
+  }
+ ],
+ "dropped_by_machine": [
+  {
+   "item_id": "U-3",
+   "reason": "artifact_quote が成果物に存在しない"
+  }
+ ]
+}

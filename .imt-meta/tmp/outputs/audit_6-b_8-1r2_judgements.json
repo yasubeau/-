@@ -1,0 +1,144 @@
+{
+ "judgements": [
+  {
+   "item_id": "M-1",
+   "verdict": "過剰",
+   "artifact_quote": "どちらもそれに要る時は、提供価値A（高さを家で合わせ直せる）を成り立たせる方を、提供価値B（硬さも変えられる）より優先する",
+   "knowledge_quote": "",
+   "kind": "誤り",
+   "rule_quoted": "",
+   "note": "R4・R15 の優先が決まりと食い違う",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-2",
+   "verdict": "過剰",
+   "artifact_quote": "B は、A の上に、硬さや頭に当たる感じも家で変えられることを足したものです。",
+   "knowledge_quote": "",
+   "kind": "誤り",
+   "rule_quoted": "",
+   "note": "B が A を含むのに、A だけの行と A・B の行がそろっていない",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-3",
+   "verdict": "過剰",
+   "artifact_quote": "この商品の提供価値は次の2つで、この文書では A・B と呼びます。",
+   "knowledge_quote": "",
+   "kind": "誤り",
+   "rule_quoted": "5. **暗黙参照禁止語**: 「上記」「前述」「先述」「いつもの」「下記」「次の」",
+   "note": "暗黙参照禁止語「次の」",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-4",
+   "verdict": "過剰",
+   "artifact_quote": "販売価格を1万円までに収められる原価であること",
+   "knowledge_quote": "",
+   "kind": "確かめられなかった",
+   "rule_quoted": "",
+   "note": "なぜ要るかの声が「1万円まで」の裏付けにならない。原価の上限の数字が無い",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-5",
+   "verdict": "過剰",
+   "artifact_quote": "1万円を少し上回る見込みの時は、販売サイドが販売価格を見直す",
+   "knowledge_quote": "",
+   "kind": "改善の提案",
+   "rule_quoted": "",
+   "note": "製造サイドが取れる行動になっていない",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-6",
+   "verdict": "過剰",
+   "artifact_quote": "申し込みから短い日数で届けられること（在庫を持てること）",
+   "knowledge_quote": "",
+   "kind": "改善の提案",
+   "rule_quoted": "",
+   "note": "短い日数の数字が無い",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-7",
+   "verdict": "過剰",
+   "artifact_quote": "返す時に、送料・手数料と、梱包して送り返す手間を、買った人に求めずに済むこと",
+   "knowledge_quote": "",
+   "kind": "確かめられなかった",
+   "rule_quoted": "",
+   "note": "売り方の話に読める",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-8",
+   "verdict": "過剰",
+   "artifact_quote": "長く使っても、枕の形と、使う人が合わせた高さ・硬さが保たれること",
+   "knowledge_quote": "",
+   "kind": "改善の提案",
+   "rule_quoted": "",
+   "note": "長くの期間と耐久試験の目安が無い",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-9",
+   "verdict": "過剰",
+   "artifact_quote": "border:2px dashed var(--muted, #888)",
+   "knowledge_quote": "",
+   "kind": "確かめられなかった",
+   "rule_quoted": "",
+   "note": "図の実線と点線・青と灰の違いの意味が無い",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-10",
+   "verdict": "過剰",
+   "artifact_quote": "枕を丸ごと、またはカバーや中身を外して洗えること",
+   "knowledge_quote": "",
+   "kind": "確かめられなかった",
+   "rule_quoted": "",
+   "note": "何から導いたか確かめられない",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-11",
+   "verdict": "過剰",
+   "artifact_quote": "要望の「—」は、提供価値A・B の中身には当たらないが、使う人の安心や使い心地を足す要望です",
+   "knowledge_quote": "",
+   "kind": "改善の提案",
+   "rule_quoted": "",
+   "note": "要望の定義（弱まる）と食い違う",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-12",
+   "verdict": "過剰",
+   "artifact_quote": "要件と要望に振った通し番号です。要件どうしを指す時に使います",
+   "knowledge_quote": "",
+   "kind": "改善の提案",
+   "rule_quoted": "",
+   "note": "番号が要件と要望をまたいで飛ぶ",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-13",
+   "verdict": "過剰",
+   "artifact_quote": "寝た姿勢での首の角度などを測る試験（自社、または検査機関に頼む）と、専門家に関わってもらうことができること",
+   "knowledge_quote": "",
+   "kind": "改善の提案",
+   "rule_quoted": "",
+   "note": "専門家がどんな人か分からない",
+   "replacement": "（指摘のみ・作った側が直す）"
+  },
+  {
+   "item_id": "M-14",
+   "verdict": "過剰",
+   "artifact_quote": "同じ人が手順をくり返した時に同じ結果になることを、試験で示せること",
+   "knowledge_quote": "",
+   "kind": "改善の提案",
+   "rule_quoted": "",
+   "note": "製造サイドが何を用意するか分からない",
+   "replacement": "（指摘のみ・作った側が直す）"
+  }
+ ]
+}

@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競合調査 — EC新商品｜商品開発編 第3章</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* B-2 配色パレット */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f5f4f0;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --text: #1a1a1a;
+  --text-secondary: #6b6860;
+  --text-muted: #9b978f;
+  --accent: #2563eb;
+  --accent-light: #eff4ff;
+  --accent-border: #c7d7fd;
+  --positive: #0c7a5c;
+  --positive-bg: #eef8f4;
+  --positive-border: #c4e8db;
+  --caution: #92400e;
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --negative: #dc4a22;
+  --negative-bg: #fef2ee;
+  --negative-border: #fcd5c8;
+  --accent-purple: #6d28d9;
+  --accent-purple-bg: #ede9fe;
+  --accent-purple-border: #c4b5fd;
+  --emphasis-band: #4f46e5;
+  --step-1: #eef1f6;
+  --step-2: #d5dfef;
+  --step-3: #b3c6e6;
+  --step-4: #8aa8d8;
+  --step-5: #5f83c4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+/* B-3 タイポグラフィ */
+:root {
+  --font-sans: 'Noto Sans JP', -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+h1, h2, h3, h4, th, .summary-card .label, .summary-card .sub { word-break: auto-phrase; }
+th, td, .summary-card { text-wrap: pretty; }
+
+/* B-1 ページ全体の骨格 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sec {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.sec:last-child { border-bottom: none; }
+.sec h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.sec h3 {
+  font-size: 20px;
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin: 48px 0 12px;
+}
+.sec h2 + h3 { margin-top: 24px; }
+.sec h3:first-child { margin-top: 0; }
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.report-footer {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding: 22px 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.report-footer p { margin: 0; }
+
+/* B-1 ヒーローヘッダー */
+.hero {
+  background: linear-gradient(135deg, #f8f7f4 0%, #eef0f5 50%, #f0f4ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '02';
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  font-family: var(--font-serif);
+  font-size: 220px;
+  font-weight: 600;
+  color: rgba(37,99,235,.05);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-meta span::before { content: '— '; }
+
+/* A-I-3 見出し */
+.sec h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 40px 0 8px;
+}
+.sec h2 + h4, .sec h3 + h4 { margin-top: 24px; }
+.sec h4:first-child { margin-top: 0; }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; }
+.about-card > div { margin-bottom: 18px; }
+.about-card > div:last-child { margin-bottom: 0; }
+
+/* B-4 コンテンツ要素 */
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.guide-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.guide-box h4 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.guide-box p { margin-bottom: 8px; }
+.guide-box p:last-child { margin-bottom: 0; }
+
+.prose {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.market-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+.market-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.def-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
+.def-card h4 { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+.def-card .def-body { font-size: 13px; line-height: 1.75; }
+
+/* B-5 テーブル */
+.table-container { margin-bottom: 24px; }
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafaf6; }
+tbody td {
+  min-width: 140px;
+}
+tbody td.col-fixed-vocab {
+  white-space: nowrap;
+  text-align: center;
+}
+tbody td.col-longtext {
+  min-width: 260px;
+}
+.table-wrap-sub {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.table-wrap-sub table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sub-table-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 8px; }
+
+/* B-16 コンテナ内縦スクロール固定ヘッダー */
+.table-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+@media print {
+  .table-scroll { max-height: none; overflow: visible; }
+}
+
+/* B-14 スティッキー文脈列（左固定） */
+.table-scroll thead th.col-ctx-1,
+.table-scroll tbody td.col-ctx-1 {
+  position: sticky;
+  left: 0;
+  width: 70px;
+  min-width: 70px;
+  white-space: nowrap;
+}
+.table-scroll thead th.col-ctx-2,
+.table-scroll tbody td.col-ctx-2 {
+  position: sticky;
+  left: 70px;
+  min-width: 200px;
+}
+.table-scroll tbody td.col-ctx-1,
+.table-scroll tbody td.col-ctx-2 {
+  background: var(--surface);
+  z-index: 5;
+}
+.table-scroll thead th.col-ctx-1,
+.table-scroll thead th.col-ctx-2 {
+  background: var(--surface-alt);
+  z-index: 11;
+}
+/* 固定した範囲の右端を示す罫線は、最後の文脈列に付ける（この表は2列固定） */
+.option-table thead th.col-ctx-2,
+.option-table tbody td.col-ctx-2 { border-right: 1px solid var(--border); }
+/* 表ごとの列幅 */
+.option-table td.col-kind { min-width: 170px; }
+.option-table td.col-example { min-width: 300px; }
+.option-table td.col-how { min-width: 260px; }
+
+/* A-III-1 テーブルの読み方ガイド */
+.read-guide {
+  display: grid;
+  grid-template-columns: fit-content(200px) 1fr;
+  gap: 8px 18px;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+.read-guide dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.read-guide dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* B-6 ボックス */
+.confirmed-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 24px 0;
+}
+.confirmed-box h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+.confirmed-box ul { margin: 0; padding-left: 18px; }
+.confirmed-box li { margin-bottom: 4px; }
+.confirmed-box li:last-child { margin-bottom: 0; }
+
+.box-quote {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 12px 0;
+}
+.box-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* B-7 バッジ */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 100px; white-space: nowrap; border: 1px solid; }
+.badge-positive { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+.badge-caution { background: var(--caution-bg); color: var(--caution); border-color: var(--caution-border); }
+.badge-negative { background: var(--negative-bg); color: var(--negative); border-color: var(--negative-border); }
+.badge-neutral { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.badge-kind { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+.badge-lg { min-width: 76px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-width: 2px; text-align: center; }
+
+/* B-9 サマリーグリッドカード */
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+.summary-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.summary-card .value { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--accent); }
+.summary-card .unit { font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+.summary-card .sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.summary-card.status-positive .value { color: var(--positive); }
+.summary-card.status-caution .value { color: var(--caution); }
+.summary-card.status-muted .value { color: var(--text-muted); }
+
+/* B-10 テーブルコピーボタン */
+.table-container { position: relative; }
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.table-container:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  z-index: 12;
+}
+.table-container:not(:has(.toolbar-left > *)) thead th:last-child { padding-right: 52px; }
+.table-container.is-scroll-x:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: static;
+  padding: 8px 0;
+  justify-content: flex-end;
+}
+.table-container.is-scroll-x thead th:last-child { padding-right: 16px; }
+.table-toolbar .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+  padding: 0;
+}
+.copy-btn:hover {
+  background: #fff;
+  color: var(--text);
+}
+.copy-btn.copied {
+  background: var(--positive);
+  color: #fff;
+  border-color: var(--positive);
+}
+
+/* B-13 テーブルのフィルター機能 */
+.table-toolbar .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.filter-group label { font-weight: 600; }
+.filter-group select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+tbody tr.filtered-out { display: none; }
+
+/* B-1 インプットデータ */
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.input-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.input-card .input-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.input-card .input-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.input-card .input-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 100px; border: 1px solid; }
+.input-badge.real { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.input-badge.mock { background: var(--surface); color: var(--text-secondary); border-color: var(--text-muted); border-style: dashed; }
+.input-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.input-list li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.input-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* B-17 フロート目次 */
+.is-float-band-l .container { padding-left: 36px; }
+.is-float-band-l .toc-toggle {
+  left: 0;
+  writing-mode: vertical-rl;
+  padding: 12px 6px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+.toc-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: all .15s;
+}
+.toc-toggle:hover {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.toc-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  width: 320px;
+  max-height: 80vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  overflow-y: auto;
+  display: none;
+}
+.toc-panel.open { display: block; }
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.toc-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.toc-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.toc-close:hover { background: var(--surface-alt); color: var(--text); }
+.toc-body { padding: 8px 0; }
+.toc-body details { border-bottom: 1px solid var(--border-light); }
+.toc-body details:last-child { border-bottom: none; }
+.toc-body summary {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toc-body summary::-webkit-details-marker { display: none; }
+.toc-body summary::before {
+  content: '\25B6';
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform .15s;
+}
+.toc-body details[open] > summary::before { transform: rotate(90deg); }
+.toc-body summary:hover { background: var(--surface-alt); }
+.toc-body summary.toc-active { color: var(--accent); background: var(--accent-light); }
+.toc-item {
+  display: block;
+  padding: 6px 18px 6px 36px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc-item:hover { background: var(--surface-alt); color: var(--text); }
+.toc-item.toc-active { color: var(--accent); font-weight: 600; }
+.toc-item-id {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 6px;
+}
+@media print { .toc-toggle, .toc-panel { display: none !important; } }
+
+/* B-20 定義集 サイドパネル */
+.glossary-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+.glossary-float[open] {
+  z-index: 1100;
+}
+.glossary-float__summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  user-select: none;
+  white-space: nowrap;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.glossary-float__summary::-webkit-details-marker { display: none; }
+.glossary-float__summary::marker { display: none; }
+.glossary-float__summary:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transform: translateY(-1px);
+}
+.glossary-float__label { line-height: 1; }
+.glossary-float[open] .glossary-float__body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, calc(100vw - 32px));
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid var(--border);
+  padding: 32px 28px 28px;
+  box-shadow: -16px 0 32px rgba(0,0,0,0.18);
+  z-index: 1001;
+  animation: glossary-slide-in 0.22s ease-out;
+}
+@keyframes glossary-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.glossary-float[open] .glossary-float__summary {
+  position: fixed;
+  bottom: 24px;
+  right: calc(min(480px, 100vw - 32px) + 16px);
+  z-index: 1002;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .glossary-float[open] .glossary-float__summary {
+    top: 0;
+    bottom: auto;
+    right: 0;
+    width: min(480px, calc(100vw - 32px));
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 15px 28px;
+  }
+  .glossary-float[open] .glossary-float__body { padding-top: 76px; }
+}
+.glossary-float[open] .glossary-float__label::after {
+  content: '  ✕';
+  margin-left: 4px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.glossary-float__body .guide-box { margin-bottom: 18px; }
+.glossary-float__body h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.glossary-float__body table { font-size: 13px; width: 100%; border-collapse: collapse; }
+.glossary-float__body table th,
+.glossary-float__body table td { padding: 8px 10px; vertical-align: top; line-height: 1.6; }
+@media (max-width: 640px) {
+  .glossary-float { bottom: 16px; right: 16px; }
+}
+.is-float-band-r .container { padding-right: 36px; }
+.is-float-band-r .glossary-float:not([open]) { right: 0; writing-mode: vertical-rl; }
+.is-float-band-r .glossary-float:not([open]) .glossary-float__summary,
+.is-float-band-r .modal-float {
+  right: 0;
+  writing-mode: vertical-rl;
+  padding: 14px 6px;
+  border-radius: 8px 0 0 8px;
+}
+
+/* 図（この成果物で作った部品） */
+.fig {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.fig-title { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.fig-note { font-size: 12px; color: var(--text-secondary); margin-top: 12px; line-height: 1.7; }
+.nest-outer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-alt);
+}
+.nest-outer-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.nest-group-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.nest-group-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+.nest-inner-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.nest-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.nest-inner-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.nest-inner-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.range-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.range-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.range-cell.range-chosen { background: var(--accent-light); border-color: var(--accent-border); }
+.range-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.range-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 768px) {
+  .nest-group-row, .nest-inner-row, .range-row { grid-template-columns: 1fr; }
+}
+
+/* B-1 レスポンシブ */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .sec { padding: 32px 0; }
+  .sec h2 { font-size: 22px; }
+  .sec h3 { font-size: 18px; }
+  .sec h4 { font-size: 16px; }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { font-size: 24px; }
+  .hero-inner { padding: 0 16px; }
+  .input-grid { grid-template-columns: 1fr; }
+}
+
+/* B-1 印刷用スタイル */
+@media print {
+  body { background: #fff; }
+  .hero { padding: 32px 0 24px; }
+  .hero::before { display: none; }
+  .glossary-float { display: none !important; }
+  .table-toolbar { display: none; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  thead { display: table-header-group; }
+  thead th { position: static; }
+  tbody td.col-ctx-1, tbody td.col-ctx-2, tbody td.col-ctx-3,
+  thead th.col-ctx-1, thead th.col-ctx-2, thead th.col-ctx-3 { position: static; }
+  tr { break-inside: avoid; }
+  .sec, .guide-box, .def-card, .market-card,
+  .interpretation-comment, .confirmed-box { break-inside: avoid; }
+  .sec { padding: 24px 0; }
+}
+
+a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<button class="toc-toggle" onclick="toggleToc()">目次</button>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-header"><span class="toc-header-title">目次</span><button class="toc-close" onclick="toggleToc()">&times;</button></div>
+  <div class="toc-body">
+    <details open>
+      <summary data-group="group-top">競合調査 — EC新商品</summary>
+      <a class="toc-item" href="#sec-summary" onclick="tocJump(event)">サマリー</a>
+      <a class="toc-item" href="#sec-about" onclick="tocJump(event)">この成果物について</a>
+      <a class="toc-item" href="#sec-background" onclick="tocJump(event)">背景にある考え方</a>
+      <a class="toc-item" href="#sec-options" onclick="tocJump(event)">選択肢ごとの競合調査</a>
+    </details>
+    <details>
+      <summary data-group="sec-options">12の選択肢</summary>
+      <a class="toc-item" href="#opt-1" onclick="tocJump(event)"><span class="toc-item-id">1</span>長期のお試し期間が付いたマットレス</a><a class="toc-item" href="#opt-2" onclick="tocJump(event)"><span class="toc-item-id">2</span>短いお試し期間が付いた寝具</a><a class="toc-item" href="#opt-3" onclick="tocJump(event)"><span class="toc-item-id">3</span>使用期間を条件にした返金保証</a><a class="toc-item" href="#opt-4" onclick="tocJump(event)"><span class="toc-item-id">4</span>測って作るオーダーメイド枕</a><a class="toc-item" href="#opt-5" onclick="tocJump(event)"><span class="toc-item-id">5</span>買った後に高さを変えられる枕</a><a class="toc-item" href="#opt-6" onclick="tocJump(event)"><span class="toc-item-id">6</span>店頭で試し寝・試座できる商品</a><a class="toc-item" href="#opt-7" onclick="tocJump(event)"><span class="toc-item-id">7</span>家具のレンタルとサブスク</a><a class="toc-item" href="#opt-8" onclick="tocJump(event)"><span class="toc-item-id">8</span>試すことと買うことをつないだプログラム</a><a class="toc-item" href="#opt-9" onclick="tocJump(event)"><span class="toc-item-id">9</span>寝具店や百貨店の計測サービス</a><a class="toc-item" href="#opt-10" onclick="tocJump(event)"><span class="toc-item-id">10</span>整体・整形外科・睡眠外来での相談</a><a class="toc-item" href="#opt-11" onclick="tocJump(event)"><span class="toc-item-id">11</span>寝具を導入しているホテルに泊まって試す</a><a class="toc-item" href="#opt-12" onclick="tocJump(event)"><span class="toc-item-id">12</span>中古やフリマで安く買って試す</a>
+    </details>
+    <details open>
+      <summary data-group="group-top">ほかの節</summary>
+      <a class="toc-item" href="#sec-voices" onclick="tocJump(event)">見込み客の声の分析</a>
+      <a class="toc-item" href="#sec-fix" onclick="tocJump(event)">第2章の記載と違っていた所</a>
+      <a class="toc-item" href="#sec-gaps" onclick="tocJump(event)">まだ集まっていない声</a>
+      <a class="toc-item" href="#usage" onclick="tocJump(event)">活用先</a>
+      <a class="toc-item" href="#sec-input" onclick="tocJump(event)">インプットデータ</a>
+    </details>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="pill">商品開発編 第3章</div>
+    <h1>競合調査 — EC新商品</h1>
+    <div class="hero-meta">
+      <span>出力日: 2026-12-01</span>
+      <span>モデル: claude-opus-5-5</span>
+      <span>実行環境: SI v2026-12-01_1208</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="group-top">
+
+  <section class="sec" id="sec-summary">
+    <span class="section-label">SUMMARY</span>
+    <h2>サマリー</h2>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="label">調べた選択肢</div><div class="value">12<span class="unit">件</span></div><div class="sub">第2章で範囲に入れたもの全部</div></div>
+      <div class="summary-card"><div class="label">調べた商品・サービス</div><div class="value">40<span class="unit">件</span></div><div class="sub">選択肢ごとに実在するもの</div></div>
+      <div class="summary-card status-positive"><div class="label">使った人の満足点</div><div class="value">106<span class="unit">件</span></div><div class="sub">原文の声つき</div></div>
+      <div class="summary-card status-caution"><div class="label">使った人の不満点</div><div class="value">121<span class="unit">件</span></div><div class="sub">原文の声つき</div></div>
+    </div>
+    <p class="prose">第1章で決めた欲求「寝具や座る道具が自分の体に合うかを、買う前に確かめたい」を、見込み客がいま何で満たしているかを知るために、第2章で決めた12の選択肢を調べました。選択肢ごとに、実在する商品やサービスの提供内容・前に出している言葉・価格・売っている場所と、使った人の満足点・不満点を集めました。</p>
+    <div class="confirmed-box">
+      <h4>ここで分かったこと</h4>
+      <ul>
+        <li>12の選択肢の確かめ方は、大きく2つに分かれる。店で確かめる形（オーダーメイド枕・店頭の試し寝・計測・ホテル）と、買った後に家で確かめる形（お試し期間・返金保証・レンタル・高さを変えられる枕）</li>
+        <li>店で確かめる形には「店では合ったのに、家では合わない」という不満が、選択肢をまたいで最も多く出ている</li>
+        <li>家で確かめる形には、先にお金を払うことと、返す時の送料・手数料・待つ期間の不満が出ている</li>
+        <li>買った後に調整できるのは、どの商品も高さだけ。硬さの不満は、寝てみて返す以外に手がない</li>
+        <li>椅子は、店で座り比べて選ぶと外れなかったという満足が多く、寝具とは様子が違う</li>
+      </ul>
+      <p>選択肢ごとの強い所・弱い所は、Claude が集めた声から読み取ったものです。違うと思う所があれば、あとで変えられます。</p>
+    </div>
+    <div class="guide-box">
+      <h4>この調べで確かめていないこと</h4>
+      <p>商品開発編の初めに、見込み客に直接聞く調べ（アンケートとインタビュー）は行わないと決めていただきました。そのため、ここに集めた声は、すでに商品やサービスを使った人と、ネットで質問している人の声です。まだ買っていない見込み客がどう考えているかは、実際の見込み客では確かめていません。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-about">
+    <span class="section-label">ABOUT</span>
+    <h2>この成果物について</h2>
+    <div class="about-card"><div>
+      <h4>この成果物は何の文書か</h4>
+      <p>第2章で調べる範囲に入れた12の選択肢について、実際に手に入る商品やサービスが何を提供していて、使った人が何に満足し、何に不満を持っているかをまとめた文書です。</p>
+      <p>この章は、第2章で決めた範囲（12の選択肢）を受け取ります。ここで集めた満足点・不満点と言葉は、第4章で見込み客について確かめる仮説を作る時と、第6章でベネフィットを洗い出す時に使います。第7章では、ここで分かった競合の弱い所をもとに、勝てる価値を考えます。</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="sec-background">
+    <h2>背景にある考え方</h2>
+    <h3>競合の言葉と、使った人の声の両方を集める</h3>
+    <p>競合が前に出している言葉だけを見ても、見込み客がそれをどう受け取ったかは分かりません。使った人の声だけを見ても、競合がその不満にどう応えているかは分かりません。両方を並べると、競合がまだ応えきれていない所が見えます。</p>
+    <div class="fig">
+      <div class="fig-title">2つを並べると見えるもの</div>
+      <div class="range-row">
+        <div class="range-cell"><div class="range-head">競合の言葉と仕組み</div><div class="range-body">何を約束しているか（例：120日お試し・返品送料無料・永年無料の調整）</div></div>
+        <div class="range-cell range-chosen"><div class="range-head">まだ応えきれていない所</div><div class="range-body">約束しているのに、使った人の不満が残っている所</div></div>
+        <div class="range-cell"><div class="range-head">使った人の声</div><div class="range-body">実際に何に満足し、何に不満を持ったか（例：店では合ったのに家では合わない）</div></div>
+      </div>
+      <p class="fig-note">左右の2つを突き合わせた結果が、真ん中の「まだ応えきれていない所」です。</p>
+    </div>
+    <h3>満足点と不満点の分け方</h3>
+    <dl class="read-guide">
+      <dt>満足点</dt><dd>その商品やサービスで、いま満たされていること</dd>
+      <dt>不満点</dt><dd>その商品やサービスで、満たされていないこと。競合の弱い所になる</dd>
+      <dt>誰の何への声か</dt><dd>声が、調べている商品への声かを先に確かめました。たとえば「前に使っていたマットレスは腰が痛かったが、これで治った」は、前のマットレスへの不満なので、調べている商品の不満点には入れていません</dd>
+      <dt>どちらとも言えない声</dt><dd>満足とも不満とも決められない声は、満足点・不満点に入れず、見込み客の言葉としてだけ残しました（各選択肢の「言葉・出典・取れなかったページを開く」の中にあります）</dd>
+    </dl>
+    <h3>競合の種類ごとに、声を集めた場所</h3>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+    <table class="option-table" style="min-width:900px"><thead><tr><th class="col-ctx-1">競合の種類</th><th>集めたこと</th><th>集めた場所</th><th>当たる選択肢</th></tr></thead><tbody>
+    <tr><td class="col-ctx-1">商品</td><td>仕様・機能・価格・前に出している言葉・使った人の満足点と不満点</td><td>公式サイト・楽天・Yahoo!ショッピング・口コミサイト（みん評など）</td><td>1〜6・12</td></tr>
+    <tr><td class="col-ctx-1">サービス</td><td>提供内容・価格・使える期間や頻度・使った人の満足点と不満点</td><td>公式サイト・口コミサイト・SNS（X）・Yahoo!知恵袋・ブログ</td><td>7〜11</td></tr>
+    </tbody></table></div></div></div>
+    <p class="fig-note">Amazon のように、自動では開けないページがありました。開けなかったページは、選択肢ごとの「取れなかったページ」と、下の「まだ集まっていない声」に載せています。</p>
+  </section>
+
+  <section class="sec" id="sec-options">
+    <h2>選択肢ごとの競合調査</h2>
+    <p class="section-desc">見込み客がこの欲求を満たす手段ごとに、どこで応えていて、どこで応えきれていないかを知るために、12の選択肢を1つずつ調べました。確かめるのは、商品やサービスごとの提供内容・前に出している言葉・価格・売っている場所と、使った人の満足点と不満点です。判定の物差しは「背景にある考え方」の満足点と不満点の分け方です。40件の商品・サービスから、満足点106件と不満点121件が集まりました。</p>
+    <dl class="read-guide">
+      <dt>強い所・弱い所</dt><dd>集めた仕組みと声から、その選択肢が欲求にどこで応えていて、どこで応えきれていないかを Claude が読み取ったものです</dd>
+      <dt>体に合うかを確かめる仕組み</dt><dd>買う前と買った後に、体に合うかを確かめる仕組みの中身です（期間・返す時の費用・返品を申し込めない期間など）</dd>
+      <dt>前に出している言葉（訴求）</dt><dd>公式ページや売り場で、その商品が前に出している言葉を原文のまま載せています</dd>
+      <dt>使った人の声（原文）</dt><dd>レビューや口コミの原文です。出どころに★の数がある時は添えています</dd>
+    </dl>
+    <div class="def-card" id="opt-1" data-opt="1">
+<h3>1. 長期のお試し期間が付いたマットレス <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> いつもの寝室で100〜120日寝てから決められ、合わなければ回収も返金も無料。「100日間の返金保証があるから」買ったという声があり、お試しが買う決め手になっている。</p>
+<p><span class="badge badge-negative">弱い所</span> 返品を申し込めるのは受け取ってから14〜15日たってから（NELL・エマ・LIMNE）、1人1回まで（エマ・LIMNE）など条件が多い。先に6〜10万円を払い、重いマットレスを受け取る必要がある。合わなかった声は「柔らかすぎて沈む」「寝返りに力がいる」と硬さに集まっていて、硬さは寝てみるまで分からない。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（5件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">コアラマットレス（オリジナルコアラマットレス／PLUS [2nd Gen]／SUPREME [2nd Gen]）<div class="fig-note">Koala JP 株式会社（コアラスリープ）</div></td>
+<td>ウレタン系のマットレス3モデル。新モデルはコンフォートレイヤーを裏返して硬さを選べる。120日間の無料トライアル付きで、公式EC・楽天・Amazon・Yahoo・ビックカメラで販売。</td><td>120日間トライアル（コアラペットベッド KUDDLE は対象外、クッション・スロー・ラグ・トートバッグは30日）。マットレス・枕・ソファーは最低14日間のお試しを推奨（推奨であり必須とは書かれていない）。返品は商品ごとに申請フォームを出し、4〜5日後にメールで回収日が届き、作業員が玄関先で回収（室内には入らない）。回収完了後に購入代金を返金。離島からの返品は不可（沖縄県本島は可）。クーポン利用時は割引額を差し引いて返金される場合あり。返送費用の記載はFAQ記事に無し（トップページは『120日間 無料トライアル』と表示）。</td><td>「14,000件以上の5つ星レビュー獲得」<br>「さらに進化した コアラマットレス、登場」<br>「120日間 無料トライアル」<br>「最短即日！送料無料 (沖縄県を除く)」</td><td>オリジナルコアラマットレス 69,900円から／PLUS [2nd Gen] 99,900円から／SUPREME [2nd Gen] 149,900円から（いずれも公式トップの『から』表示＝サイズ最低価格・2026-12-01 公式）</td><td>公式EC／ポップアップ／楽天／Amazon／Yahoo!ショッピング／ビックカメラ</td></tr><tr><td class="col-ctx-1">NELL マットレス<div class="fig-note">株式会社Morght（ブランド名 NELL）</div></td>
+<td>ポケットコイルのマットレス（楽天の型番 NE-OM-X は厚さ21cm）。寝返りのしやすさを前に出し、10年保証と120日間フリートライアルが付く。</td><td>120日間フリートライアル。『商品到着から14日以上120日以内であれば返品・全額返金を承ります。』（到着から14日未満は返品できない）。返品送料は無料。寝心地に関係ない理由（サイズ違い・色味の想定違いなど）での返品は不可。対象外の製品がある（一覧は公式ページに無し）。沖縄県本島への配送は送料がかかり、それ以外の離島は配送不可。回数制限・返金の時期は公式トライアルページに記載無し。</td><td>「睡眠中の肩や腰のお悩みに寝返りのしやすさで応えるマットレス」<br>「120日間フリートライアル」<br>「ご自宅で体験する」<br>「納得感をもってNELLをお選びいただきたいから。」</td><td>NELL マットレス 79,900円〜（公式トップの表示・2026-12-01 公式）。楽天 79,900円・Amazon 67,915円（タイムセール中）はマイベスト掲載値</td><td>公式EC／楽天／Amazon</td></tr><tr><td class="col-ctx-1">LIMNE（リムネ）マットレス（スフエアーモデル／リッチコイルモデル／エントリーモデル）<div class="fig-note">株式会社LIMNE</div></td>
+<td>ウレタンのスフエアーモデル（厚さ22cm）と、ポケットコイルのリッチコイルモデル・エントリーモデルの3モデル。公式で買うと120日間完全返金保証が付く（エントリーモデルは有償オプション）。</td><td>最低利用期間を含む商品到着後120日以内に返品依頼フォームから申し込む。最低利用期間の日数は公式ショッピングガイドに記載が無く、楽天店の案内では受取から14日間。無金利分割（ジャックス）の場合は30日以内。回収は無料。返金は返品確認後30日以内で、商品代金のみ（不要マットレス引取りサービス料37,000円・エントリーモデルの保証オプション10,000円は返金されない）。公式サイトで買った人だけが1度だけ使える。引き取り日の4日前を過ぎたキャンセルは6,000円（税込）。長期不在で引き取りできない場合は保証取り消し。一度に大量注文した場合は返金できないことがある。</td><td>「マットレスがお身体に合わない場合は、返品依頼フォームよりお申込みください。」<br>「Limneのマットレスは、無料で回収に伺います。」<br>「【送料無料 / 120日トライアル 】Limne ( リムネ ) マットレス スフエアーモデル」</td><td>スフエアーモデル 79,900円〜（楽天の商品一覧の表示・2026-12-01）。公式サイトのシングル価格は取得できず -</td><td>公式EC／楽天</td></tr><tr><td class="col-ctx-1">エマ・スリープ マットレス（エマ・ハイブリッド V2n／プレミアム V2n／ラグジュアリー V2 など）<div class="fig-note">エマ・スリープ（日本法人名は取得できず）</div></td>
+<td>ドイツ発のマットレスブランド。ハイブリッド・プレミアム・ラグジュアリーの各モデル。依頼文では100日のお試しだったが、2026-12-01 時点の日本公式サイトは『120日間 無料トライヤル』と表示している。</td><td>120日間のお試し（一部商品を除く。アクセサリー単品・セット商品の単品は対象外）。返品受付は受取翌日から15日経過後（受け取り日は数えない）。カスタマーサポートにメールし返品アンケートに回答、業者から5営業日以内に連絡があり、玄関先で受け渡し（梱包不要）。回収費用はエマが全額負担。回収後、原則10営業日以内に全額返金。過去に120日間お試しで返金を受けた人は再利用不可。複数製品を買った場合も返品・返金は1製品のみ。セット製品は全部返品が必要。硬さが合わない場合は追加のウレタンフォームを送る対応あり。ページに『製品が分解されていない場合、返金ができませんのでご注意ください。』との記載があり、『開封後でも返品できます』と並んでいるため、意味は【要確認】。</td><td>「Emmaで眠りをアップグレード」<br>「なんとなくから「科学で選ぶ」へ。」<br>「120日間 無料トライヤル」<br>「おうちでじっくり試せる120日間のトライアル（一部商品を除く）」</td><td>エマ・ハイブリッド V2n 62,490円〜／エマ・プレミアム V2n 99,990円〜／エマ・ラグジュアリー V2 139,990円〜（公式一覧の『〜』表示。いずれも在庫切れ表示・2026-12-01 公式）</td><td>公式EC／楽天／Amazon</td></tr><tr><td class="col-ctx-1">BLUEBOX マットレス（Z1マットレス スタンダード／Z1コイシマットレス やや硬め／Cubeマットレス プレミアム）<div class="fig-note">Hong Kong Jianing Limited（ブランド名 BLUEBOX。日本向けストアの販売業者は香港法人）</div></td>
+<td>メモリーフォーム・サポートフォーム・ポケットコイルを組み合わせたマットレス（Z1 は厚さ22cm とする第三者の記載あり、公式では確認できず）。公式で『厚型』と付く商品は無く、薄型の『折りたたみマットレス T2』（6cm・30日トライアル）と区別して、厚みのある Z1・Cube を調べた。100日間無料お試し・送料無料。<div class="fig-note">利用者の声そのものが少ない（公式9件・楽天2件）。不満の声は見つからなかった。公式の検索広告は「100日お試し保証」「不要マットレスの回収」を前に出している</div></td><td>商品到着日から100日間の無料トライアル。『配送後100日以内に当社へ連絡することで返品手続きを行い、当該商品の購入価格を全額返金します。』返品送料はかからず、指定業者が自宅へ回収（梱包・配送手配は不要）。『99日目であっても返品・全額返金をご利用いただけます』と記載（最低使用期間の記載なし）。北海道・沖縄・離島は100日トライアルの対象外。T2 マットレス・N2 枕は30日。全額支払い済み・購入者本人の返品・購入証明・故意の破損が無いこと・回収時の在宅が条件で、回収予定の前日17時以降の変更・不在は追加費用。大量購入と返品の繰り返しなどは返品を断ることがある。返金は購入時の支払い方法へ（できなければ銀行振込）。</td><td>「100日間無料お試し・送料無料」<br>「複雑なことを、できるだけシンプルに。」<br>「ご自宅でじっくり寝心地を確かめていただける100日間無料トライアル」<br>「店舗で数分試しただけではわからない相性を、いつもの寝室で、いつもの生活リズムのまま確認できる」</td><td>Z1マットレス スタンダード 68,800円〜（通常 82,800円）／Z1コイシマットレス 68,800円〜（通常 82,800円）／Cubeマットレス プレミアム 115,000円〜（通常 135,800円）（公式トップの『〜』表示・BLACK FRIDAY SALE 価格・2026-12-01 公式）</td><td>公式EC</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（49件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v1">声の種類</label><select id="flt-v1" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（49件）</option><option value="sat" data-label="満足点">満足点（29件）</option><option value="dis" data-label="不満点">不満点（20件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>腰痛と夜中に目が覚めることがなくなった</td><td class="box-quote">「このマットレスにしてから腰痛がなくなり、中途覚醒もなくなりました。」</td><td>マイベスト 口コミ（オリジナルコアラマットレス）</td></tr><tr data-kind="sat"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>隣の人の動きが伝わらず長く使っても寝心地が良い</td><td class="box-quote">「4年くらい使ってるけど寝心地良いと思う！隣でかずちが暴れてても気が付かない」</td><td>マイベスト 口コミ（オリジナルコアラマットレス）</td></tr><tr data-kind="sat"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>寝返りがしやすく、きしむ音がしない</td><td class="box-quote">「寝返りもしやすいし、きしみ音も全くありません。」</td><td>マイベスト 口コミ（オリジナルコアラマットレス）</td></tr><tr data-kind="sat"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>通気性と寝心地が良く、収納がコンパクト</td><td class="box-quote">「通気性も良く、寝心地の良いコアラマットレスで収納がコンパクトサイズ。」</td><td>楽天 コアラ公式ショップ ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>圧縮梱包で階段しかない家にも運び込めた</td><td class="box-quote">「圧縮包装のおかげで、エレベーターのないマンションでも運んでもらえたので助かりました。」</td><td>楽天 コアラ公式ショップ ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>睡眠が良くなった</td><td class="box-quote">「マットレスに続き枕も大変満足しています。睡眠が改善されて嬉しいです。」</td><td>楽天 コアラ公式ショップ ★5</td></tr><tr data-kind="dis"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>柔らかめなので、硬い寝心地が好きな人には合わない</td><td class="box-quote">「ただ、柔らかめのマットレスなので、固いものが好みの方にはオススメできません。」</td><td>マイベスト 口コミ（オリジナルコアラマットレス）</td></tr><tr data-kind="dis"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>沈み込むので体を動かすのに力がいる</td><td class="box-quote">「お腹で力んじゃう…下半身が動かしにくい」</td><td>マイベスト 口コミ（オリジナルコアラマットレス）</td></tr><tr data-kind="dis"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>寝返りに少し力が必要</td><td class="box-quote">「寝返りは少し力が必要だが、寝心地は心地よい」</td><td>マイベスト 口コミ（オリジナルコアラマットレス）</td></tr><tr data-kind="dis"><td class="col-ctx-1">コアラマットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>届くまで1か月以上かかった</td><td class="box-quote">「流通に１ヶ月以上かかります。」</td><td>楽天 コアラ公式ショップ ★1</td></tr><tr data-kind="sat"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>寝返りや起き上がる時の腰痛が楽になり、ぐっすり眠れる</td><td class="box-quote">「寝返りや起き上がった時の腰痛が改善され、熟睡できるようになりました。」</td><td>楽天 ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>朝起きた時の腰痛が無くなった</td><td class="box-quote">「起床時の腰痛が全くありませんでした！」</td><td>楽天 ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>長く寝ても腰が痛くならない</td><td class="box-quote">「長時間(10時間)寝ても腰が痛くならないことに感動しました。」</td><td>楽天 ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>家族も気に入り、腰痛が良くなった</td><td class="box-quote">「寝心地が良すぎます。主人も気に入り、腰痛が改善しました。」</td><td>楽天 ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>寝起きの体の痛みがなくなった</td><td class="box-quote">「毎日ぐっすり寝てます。寝起きの体の痛さがなくなりました。」</td><td>楽天 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>跳ね返りがあり寝心地が良い</td><td class="box-quote">「思ったより跳ね返りがあり、寝心地抜群です。」</td><td>マイベスト 口コミ 5点</td></tr><tr data-kind="sat"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>コンパクトに届いて搬入しやすい</td><td class="box-quote">「コンパクトな梱包で、搬入もしやすかったです。」</td><td>楽天 ★4</td></tr><tr data-kind="dis"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>柔らかすぎて沈み、寝返りの前に体を持ち上げる必要がある</td><td class="box-quote">「柔らかすぎた印象でかなり体の沈み具合が深かったので一度体をしっかり持ち上げてから寝返りを打たないといけない感覚だった」</td><td>マイベスト 口コミ 1点</td></tr><tr data-kind="dis"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>横向きになる時に体を押し上げてくれない</td><td class="box-quote">「横向きになろうとしても、マットレスから体を押し上げてもらえる感覚がほとんどなかった。」</td><td>マイベスト 口コミ 1点</td></tr><tr data-kind="dis"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>沈みすぎて寝返りしにくい</td><td class="box-quote">「沈みすぎて寝返りを打つには動きづらい。」</td><td>マイベスト 口コミ 2点</td></tr><tr data-kind="dis"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>体重のある人が乗ると沈む</td><td class="box-quote">「90kg近いパートナーが乗ると沈みます」</td><td>楽天 ★4</td></tr><tr data-kind="dis"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>とても重く、設置や運ぶのが大変</td><td class="box-quote">「重量はものすごくあるので設置に苦労しました」</td><td>楽天 ★5</td></tr><tr data-kind="dis"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>少し熱く感じる</td><td class="box-quote">「若干熱く感じることがあります」</td><td>楽天 ★4</td></tr><tr data-kind="dis"><td class="col-ctx-1">NELL マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>少しきしむ音がする</td><td class="box-quote">「少し軋み音がありましたが」</td><td>楽天 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-positive">満足点</span></td><td>よく眠れるようになった</td><td class="box-quote">「なぜもっと早く購入しなかったのかと悔やまれるくらいよく眠れます。」</td><td>楽天 ★5（スフエアーモデル）</td></tr><tr data-kind="sat"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-positive">満足点</span></td><td>寝心地が良く、腰が痛くならない</td><td class="box-quote">「寝心地が良く、腰も痛くないので良かったです。」</td><td>楽天 ★4（スフエアーモデル）</td></tr><tr data-kind="sat"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-positive">満足点</span></td><td>朝起きるのが楽になった</td><td class="box-quote">「眠りが改善されて朝起きるのが楽になりました！」</td><td>楽天 ★5（スフエアーモデル）</td></tr><tr data-kind="sat"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-positive">満足点</span></td><td>柔らかいのに沈み込みすぎない</td><td class="box-quote">「柔らかいのにしっかりしている感じで、寝心地良いです。」</td><td>楽天 ★5（スフエアーモデル）</td></tr><tr data-kind="sat"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-positive">満足点</span></td><td>寝心地を試してから決められるので安心</td><td class="box-quote">「寝心地を体験してから決められて安心」</td><td>楽天 ★4（スフエアーモデル）</td></tr><tr data-kind="sat"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-positive">満足点</span></td><td>腰痛持ちでも良い</td><td class="box-quote">「腰痛持ち。大変良い。」</td><td>楽天 ★5（スフエアーモデル）</td></tr><tr data-kind="dis"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-negative">不満点</span></td><td>開けた直後のケミカル臭が強い</td><td class="box-quote">「接着剤の様なケミカル臭が結構キツく」</td><td>楽天 ★4（スフエアーモデル）</td></tr><tr data-kind="dis"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-negative">不満点</span></td><td>かなり重い</td><td class="box-quote">「かなり重たいです」</td><td>楽天 ★4（スフエアーモデル）</td></tr><tr data-kind="dis"><td class="col-ctx-1">LIMNE</td>
+<td><span class="badge badge-negative">不満点</span></td><td>沈む感じに最初は慣れなかった</td><td class="box-quote">「沈む感じに慣れませんでしたが」</td><td>楽天 ★4（スフエアーモデル）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>へたらず、隣の人の寝返りで揺れない</td><td class="box-quote">「本当にへたらないし、隣で寝てる人が寝返り打っても揺れません！」</td><td>マイベスト 口コミ 5点（ハイブリッド V2）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>沈まず体をまっすぐ保てる</td><td class="box-quote">「全然沈まず、身体をまっすぐ保てます。」</td><td>マイベスト 口コミ 4点（ハイブリッド V2）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>硬すぎず柔らかすぎない弾力</td><td class="box-quote">「硬すぎず柔らかすぎない絶妙な弾力で寝心地が良い。」</td><td>マイベスト 口コミ 5点（ハイブリッド V2）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>部位ごとに寝姿勢に合った硬さになる</td><td class="box-quote">「部位毎に寝る姿勢に合った適切な硬さに変化するマットレス。」</td><td>マイベスト 口コミ 5点（ハイブリッド V2）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>横向きでも体が痛くならなそう</td><td class="box-quote">「横向きでも体が痛くなる心配はなさそうです。」</td><td>マイベスト 口コミ 5点（ハイブリッド V2）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>100日の返金保証があるから買う決め手になった</td><td class="box-quote">「購入したきっかけは、100日間の返金保証があるからです」</td><td>みん評 ★5（2021）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>お試し期間があったので試す気になった</td><td class="box-quote">「100日間のお試し期間もあったので、試してみることにしました」</td><td>みん評 ★4（2021）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>圧縮で届き、設置が簡単</td><td class="box-quote">「真空パックを切るという作業だったため、下準備が簡単にできた点は良かったと思います」</td><td>みん評 ★4（2021）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>寝返りが楽になった</td><td class="box-quote">「寝がえりをする時に楽で違和感がなくなりました」</td><td>みん評 ★5（2021）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>寝返りの勢いで押し返され、寝返りしにくい</td><td class="box-quote">「寝返りは柔らかいので寝返りをした勢いによっては押し返されてしまう反動を感じてしまい、やりづらい」</td><td>マイベスト 口コミ 4点（ハイブリッド V2）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>肩まわりのフィット感が物足りない</td><td class="box-quote">「肩周りのフィット感が少し物足りないという点を除けばとても快適に寝転ぶことができます。」</td><td>マイベスト 口コミ 4点（ハイブリッド V2）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>少し沈み込む</td><td class="box-quote">「寝返りの動作がスムーズだが、少し沈み込み感がある。」</td><td>マイベスト 口コミ 4点（ハイブリッド V2）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>使ってみて自分には合わなかった</td><td class="box-quote">「2025年6月に購入しましたが、自身には合いませんでしたので出品いたします」</td><td>フリマ出品ページ（エマ・ハイブリッド V2n とされる出品。出品者の文）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>体に密着するぶん蒸れる</td><td class="box-quote">「そのフィットする感じが、高反発マットレス特有の蒸れ感を生みます」</td><td>みん評 ★3（2021）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エマ・スリープ マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>1日寝ただけでは効果が分からなかった</td><td class="box-quote">「私には体圧分散の効果は正直よくわかりませんでした」</td><td>みん評 ★3（2021）</td></tr><tr data-kind="sat"><td class="col-ctx-1">BLUEBOX マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>前のマットレスより寝心地がよく、体のラインに沿って支える</td><td class="box-quote">「今まで使っていたマットレスと比べて、寝心地が格段に良くなりました。 程よい反発力があり、体のラインにフィットしながらもきちんと支えてくれます。」</td><td>楽天 ★5（検索結果の抜粋）</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>コアラマットレス：「ちょうどよい硬さ柔らかさでよかったです。」（楽天 コアラ公式ショップ ★3（対象商品の明記なし））</li><li>コアラマットレス：「スタンダードを買ったので、今度はランクを上げたマットレスを購入したいです」（楽天 コアラ公式ショップ ★5）</li><li>コアラマットレス：「縦長のデカい箱で送られてきました。収納袋も重いです。」（楽天 コアラ公式ショップ ★5）</li><li>NELL マットレス：「仰向けになって左側は反発が強く寝返りがしづらく、右側は反発が少なく寝返りがしやすかった。」（マイベスト 口コミ 3点）</li><li>NELL マットレス：「劇的に良いというわけではありませんが不満はないです。」（楽天 ★4）</li><li>NELL マットレス：「腰痛に良いと評判だったので、ずっと気になっていたマットレスです。」（楽天 ★5）</li><li>NELL マットレス：「ホテルみたいにふかふか！今のところコアラより腰の痛みは少ないかも？」（楽天 ★4）</li><li>NELL マットレス：「届きました。まだ使ってませんが、期待も込めて★5つです。」（楽天 ★5）</li><li>LIMNE：「これがベストかというとどうかなあ…」（楽天 ★4（スフエアーモデル。お試し期間で見極めるとの文脈））</li><li>LIMNE：「背中などに痛みが出ないことを祈ります。」（楽天 ★4（スフエアーモデル））</li><li>LIMNE：「柔らかくて心配でしたが」（楽天 ★4（スフエアーモデル））</li><li>LIMNE：「首、肩、腰に痛みがあることが多いので、使うのが楽しみです♪」（楽天 ★4（スフエアーモデル））</li><li>LIMNE：「初日の夜は仰向けでお尻が沈む感じに違和感がありました」（マットレス日和（筆者の使用体験））</li><li>LIMNE：「初日で返品を決めていたら、この変化には気づけずに後悔していた」（マットレス日和（筆者の使用体験））</li><li>エマ・スリープ マットレス：「まるで雲のようなふわふわ感」（マイベスト 口コミ 4点（ハイブリッド V2））</li><li>エマ・スリープ マットレス：「もっちり高反発」（マイベスト 口コミ 5点（ハイブリッド V2））</li><li>エマ・スリープ マットレス：「極上フィット感！包まれているような寝心地です…！」（マイベスト 口コミ 5点（ハイブリッド V2））</li><li>エマ・スリープ マットレス：「かなりの出費を余儀なくされましたが、その分効果も高かった」（みん評 ★4（2021））</li></ul><h4>出典</h4><ul><li>コアラマットレス：https://jp.koala.com/</li><li>コアラマットレス：https://docs.channel.io/koalasleep_faq/ja/articles/120%E6%97%A5%E3%83%88%E3%83%A9%E3%82%A4%E3%82%A2%E3%83%AB%E6%9C%9F%E9%96%93%E3%81%A8%E3%81%AF%E3%81%A9%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E3%82%82%E3%81%AE%E3%81%A7%E3%81%97%E3%82%87%E3%81%86%E3%81%8B-37ee5ca1</li><li>コアラマットレス：https://docs.channel.io/koalasleep_faq/ja/articles/%E8%BF%94%E5%93%81%E3%81%AE%E6%B5%81%E3%82%8C%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6-a7427ba4</li><li>コアラマットレス：https://my-best.com/products/591495</li><li>コアラマットレス：https://review.rakuten.co.jp/rd/0_408357_408357_0/</li><li>NELL マットレス：https://nell.life/</li><li>NELL マットレス：https://nell.life/experience/trial</li><li>NELL マットレス：https://review.rakuten.co.jp/item/1/432701_10000001/1.1/</li><li>NELL マットレス：https://my-best.com/products/3602264</li><li>LIMNE：https://limne.jp/pages/shopping_guide</li><li>LIMNE：https://item.rakuten.co.jp/limne/c/0000000002/</li><li>LIMNE：https://review.rakuten.co.jp/item/1/412008_10000015/1.1/</li><li>LIMNE：https://review.rakuten.co.jp/item/1/412008_10000015/1.1/sort6/</li><li>LIMNE：https://mattress-biyori.com/limne-henpin/</li><li>LIMNE：https://www.rakuten.co.jp/limne/info2.html</li><li>エマ・スリープ マットレス：https://www.emma-sleep.co.jp/</li><li>エマ・スリープ マットレス：https://www.emma-sleep.co.jp/pages/120-night-trial</li><li>エマ・スリープ マットレス：https://my-best.com/products/6415803</li><li>BLUEBOX マットレス：https://blueboxsleep.jp/</li><li>BLUEBOX マットレス：https://blueboxsleep.jp/pages/legal-notices</li><li>BLUEBOX マットレス：https://blueboxsleep.jp/blogs/%E7%9D%A1%E7%9C%A0%E3%82%AC%E3%82%A4%E3%83%89/100-night-free-trial</li><li>エマ・スリープ マットレス：みん評 https://minhyo.jp/emma-mattress（平均2.78・8件、全件取得）（ブラウザで補った）</li><li>BLUEBOX マットレス：公式サイト https://www.blueboxsleep.jp（Z1 スタンダードのページ内レビューは9件・平均4.8）／Google 検索結果の楽天レビュー（T2 は2件・どちらも★5）（ブラウザで補った）</li></ul><h4>取れなかったページ</h4><ul><li>コアラマットレス：https://jp.koala.com/pages/trial（公式トライアルページ（返送費用・起算日の公式文言）。404 で開けず、FAQ 記事で代えた。返送費用は FAQ にも記載が無かった）</li><li>コアラマットレス：https://www.amazon.co.jp/product-reviews/B07DFRKZKS/?filterByStar=critical（Amazon のレビュー★1〜2（合わない・返品した声）。503 で弾かれた）</li><li>コアラマットレス：https://review.rakuten.co.jp/rd/0_408357_408357_0/（楽天レビューの★1〜2の絞り込みと2ページ目以降（1ページ目のみ取得、マットレスの寝心地に関する低評価は1ページ目に無かった））</li><li>コアラマットレス：https://kakakumag.com/houseware/?id=22126（コアラマットレス PLUS の長期使用レビューの原文。文字化けで原文が取れなかった）</li><li>NELL マットレス：https://item.rakuten.co.jp/nell/ne-om-x/（楽天の商品ページの訴求文・シングル価格・返品条件の原文。文字化けで原文が取れなかった）</li><li>NELL マットレス：https://review.rakuten.co.jp/item/1/432701_10000001/1.1/rate1/（楽天レビューの★1〜2（全体で★2が2件・★1が1件ある）。絞り込みが効かず、★4〜5しか表示されなかった）</li><li>NELL マットレス：https://nell.life/pages/trial（トライアルページ。404。/experience/trial で代えた）</li><li>LIMNE：https://limne.jp/collections/mattress（公式のモデル別シングル価格・厚さ・訴求文。429（アクセス過多）で3回とも弾かれた）</li><li>LIMNE：https://limne.jp/products/entry_guarantee（エントリーモデル専用の有償保証オプションの条件の原文。429 で弾かれた）</li><li>LIMNE：https://review.rakuten.co.jp/item/1/412008_10000015/1.1/sort6/（楽天レビューの★1〜2（★2が9件・★1が7件ある）。低評価の並べ替え・絞り込みが効かず、表示されなかった）</li><li>LIMNE：https://www.rakuten.co.jp/limne/info2.html（楽天店の返品条件（最低利用期間14日）の原文。文字化けで原文が取れなかった）</li><li>エマ・スリープ マットレス：-（楽天・Amazon のエマ・ハイブリッド V2n のレビュー★1〜2。検索でレビューページが見つからず取れなかった）</li><li>エマ・スリープ マットレス：https://sakidori.co/article/2173555（返品方法を紹介した記事の本文。検索結果で該当部分が取れなかった）</li><li>BLUEBOX マットレス：https://c-everyday.com/info/items/bluebox-mattress-ayashii/（BLUEBOX の口コミと返品条件をまとめた記事。403 で弾かれた）</li><li>BLUEBOX マットレス：https://lifehacks39.jugem.jp/?eid=382（100日返品の手数料・手順・体験談。文字化けで原文が取れなかった）</li><li>BLUEBOX マットレス：-（BLUEBOX の利用者の声（楽天・Amazon・みん評・マイベスト・X）。検索で該当ページが見つからず、満足点・不満点・言葉は0件）</li></ul></details>
+</div><div class="def-card" id="opt-2" data-opt="2">
+<h3>2. 短いお試し期間が付いた寝具 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 30日間、自宅の寝床で実際に寝て確かめられる。枕やマットパッドのように、マットレスより安いものでも試せる。</p>
+<p><span class="badge badge-negative">弱い所</span> 返送料は自分持ち（エアウィーヴ・ヒツジのいらない枕）で、約3.2kgの枕やマットを送り返す手間とお金が、試すことをためらわせている。1人1回・公式で買った分だけ・事前の連絡が必要、と条件も多い。エアウィーヴには「硬すぎる」という不満が多い。マックスシェアーの30日返品保証は、公式の文面では確かめられなかった。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">エアウィーヴ（スマート01・ベッドマットレス・ピローなど公式オンラインストアの商品）<div class="fig-note">株式会社エアウィーヴ</div></td>
+<td>エアファイバー素材のマットレスパッド・ベッドマットレス・マットレストッパー・枕。公式オンラインストアでは30日間返品・返金保証と3年間の製品保証が付く。</td><td>公式オンラインストアと電話注文が対象で「最大30日間返品可能」。店舗購入は対象外。1人1回・原則1品まで（過去に返品サービスを使った人は対象外）。カスタマーセンターか問い合わせフォームへ事前連絡し、申し出から8日以内に商品が届くよう返送。返送料は購入者負担（不具合・誤配送を除く）。限定品・受注生産品・ギフトBOX仕様品は対象外。汚れ・破損があると断られる場合がある。コンビニ支払いは手数料350円（税込）を差し引いて返金。返金完了まで2〜3週間（2026-12-01 公式「返品について」）。</td><td>「質の高い眠りを追求する」<br>「寝返りが楽」<br>「高い復元性」<br>「身体への負担を軽減」</td><td>エアウィーヴ スマート 01（マットレスパッド）39,600円〜、ベッドマットレス S01 119,900円〜、ピロー スリム 17,600円〜（2026-12-01 公式オンラインストア表示。シングル単独の価格表示は確認できず）</td><td>公式EC／楽天（公式店）／Yahoo!ショッピング／百貨店などの店舗</td></tr><tr><td class="col-ctx-1">マックスシェアー 高反発マットレス（10cm・高密度30D・200N ほか）<div class="fig-note">株式会社マックスシェア（楽天・au PAY マーケットの店舗「マックスシェアー maxshare」）</div></td>
+<td>厚さ10cmの三つ折り高反発ウレタンマットレス（高密度30D、硬さ150N／180N／200N）、低反発と高反発を組み合わせた厚さ8cmのリバーシブル型など。洗えるカバー付き、1年保証。</td><td>au PAY マーケット店の商品名に「30日間返品保証」と表記。比較記事では、お試し期間30日・返送料は購入者負担・一部商品は対象外とされる。一方、楽天店舗の会社概要の返品規定は、お客様都合の返品は未開封・未使用で受け取りから14日以内に連絡、と読める。30日間返品保証の条件（期間の起点・使用後の可否・手数料・申込方法）は公式の文面で確かめられなかった。</td><td>「30日間返品保証」<br>「1年保証」<br>「高密度30D」<br>「体圧分散」</td><td>高反発マットレス（10cm）6,930円〜、低反発マットレス（8cm）7,920円〜（2026-12-01 楽天店舗トップの表示。サイズ別の税込価格は確認できず）</td><td>楽天／au PAY マーケット</td></tr><tr><td class="col-ctx-1">BLUEBOX 薄型マットレス T2／N2 まくら（メモリーフォーム）<div class="fig-note">BLUEBOX（ブルーボックス）</div></td>
+<td>T2は厚さ6cmの三つ折り薄型マットレス。N2は高さを2種類から選ぶメモリーフォームの枕。厚型マットレス（Z1など）は100日間、薄型マットレスと枕は30日間のトライアルが付く。</td><td>薄型マットレス・枕は「商品到着日から 30日間」のトライアル。トライアル期間内に返品申請をし、通常の家庭使用の範囲で使い、目立つ汚れや破損がないことが条件。回収送料はトライアル期間内ならBLUEBOXが負担し、指定の配送スタッフが自宅まで回収に来る（北海道・沖縄・離島は除く）。手数料・回数制限・購入経路の制限はFAQに記載なし（2026-12-01 公式FAQ）。</td><td>「100日間無料お試し・送料無料」<br>「新しいマットレスが体に合うかどうかは、30日ほど使ってみないとわからないこともあります。」<br>「たった6cm」<br>「仰向けも、横向きも」</td><td>T2 薄型（折りたたみ）マットレス 15,036円〜（通常17,900円）、N2 まくら 6,204円〜（通常7,299円）（税込・2026-12-01 公式、セール価格）</td><td>公式EC／楽天（BlueBox公式楽天市場店）／Amazon</td></tr><tr><td class="col-ctx-1">ヒツジのいらない枕（至極・調律ほか）<div class="fig-note">ヒツジのいらない枕公式睡眠研究所（MOON-X Japan株式会社／太陽）</div></td>
+<td>TPE素材・三角格子構造の枕。至極は枕の前後で高さ8cm／10cmを選べ、約3.2kg。調律は高さ調整シート付き。丸洗いできる。</td><td>公式サイトは「商品到着から30日以内であれば全額返金対応」。返送料は購入者負担。事前に返品希望の連絡がないと返金できない（2026-12-01 公式「返金ポリシー」）。対象は「枕商品及びマットレス商品を各１品以上ご購入のお客様」と書かれている。比較記事によると、2025年8月1日の注文分から100日間から30日間に変わった。楽天公式店もお届けから30日以内・返送料は購入者負担・事前問い合わせと保証書の同封が必要。</td><td>「30日間全額返金保証」<br>「睡眠で快適な毎日を」<br>「起きた瞬間から、元気な毎日が始まる」<br>「バランスのよい寝心地を求める方に」</td><td>至極 15,800円、調律 19,800円、極柔 22,000円、和み 17,800円（送料無料・2026-12-01 公式。税込の表記は確認できず）</td><td>公式EC／楽天（公式ショップ）／Amazon</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（33件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v2">声の種類</label><select id="flt-v2" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（33件）</option><option value="sat" data-label="満足点">満足点（13件）</option><option value="dis" data-label="不満点">不満点（20件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-positive">満足点</span></td><td>使い始めてから体が軽くなった</td><td class="box-quote">「明らかに身体が軽くなりました。」</td><td>Yahoo!ショッピング（スマートZ01）★5</td></tr><tr data-kind="dis"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>硬すぎて背中が痛くなる</td><td class="box-quote">「硬めが好きな人はいいかもしれませんが、自分は背中が痛くなってしまいます。」</td><td>X（みんかつ掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>畳の上のような硬さ</td><td class="box-quote">「まるで畳の上の寝ているかのように硬い。」</td><td>X（みんかつ掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>想定より硬く厚みがあり、小柄な体に合わない</td><td class="box-quote">「想定していたよりマットレスがかたく、又厚みがある為に寝起き時、身長156cmの私の体に合わず・・・」</td><td>公式サイトの口コミ（みんかつ掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>板の上のようで腰が浮き寝付けない</td><td class="box-quote">「板の上に寝ている感覚です。何度か試しましたが腰が浮いて寝付けません。」</td><td>公式サイトの口コミ（みんかつ掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>硬さで腰が浮き、腰とお尻が痛くなった</td><td class="box-quote">「かたすぎて腰が浮いてしまい、朝起きると腰とお尻が痛く、寝つきが悪くなり夫にあげました。」</td><td>楽天（眠ハック掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>1か月使って腰痛が悪化し、やめたら治った</td><td class="box-quote">「一か月ほど使いましたが、腰痛が酷くなり、使用をやめたら腰痛が無くなりました。」</td><td>楽天（眠ハック掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>反発が強すぎて9日で返品した</td><td class="box-quote">「エアウィーヴは9日使って返品でしたね。高反発すぎて合わなかったのかもしれません。」</td><td>X（眠ハック掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">エアウィーヴ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>5か月使っても腰が良くならなかった</td><td class="box-quote">「良くなるかと思いましたが、使って５カ月経ちましたが、大して良くなりませんでした。」</td><td>公式サイトの口コミ（みんかつ掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>起きた時の腰痛がなくなった</td><td class="box-quote">「起床後の腰痛が無くなったことが1番嬉しいです」</td><td>楽天（高反発10cm・シングル180N）★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>10cmの厚さで硬さがちょうどよい</td><td class="box-quote">「10cm厚ということもあり、思ったほど硬さが強すぎず、ちょうどよいバランスです」</td><td>楽天（高反発10cm・ダブル200N）★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>硬さが希望どおり</td><td class="box-quote">「硬さは希望通り「ちょうどいい」感触で」</td><td>楽天（高反発10cm・キング200N）★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>体を支えてくれる感じ</td><td class="box-quote">「身体がしっかり支えられる感じがして気に入りました」</td><td>楽天（高反発10cm・シングル200N）★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>ニオイが気にならず硬さもちょうどよい</td><td class="box-quote">「臭いは全く気にならないのが良かったです。硬さもちょうど良かったです、」</td><td>楽天（高反発10cm・シングル150N）★3</td></tr><tr data-kind="sat"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>安いのに起床後の腰痛がなくなった</td><td class="box-quote">「寝心地がよく、何より起床後の腰痛が無くなったことが1番嬉しいです」</td><td>楽天 ★5（2026）</td></tr><tr data-kind="sat"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>圧縮で届き女性ひとりで運べる</td><td class="box-quote">「驚くほどコンパクトに届いたので、女性1人でも部屋まで運ぶことができて助かりました」</td><td>楽天 ★5（2025）</td></tr><tr data-kind="sat"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-positive">満足点</span></td><td>同じ商品を何度も買い直すほど長持ち</td><td class="box-quote">「すのこベッドとの組み合わせで8年半使用できたので、他と比較することなく注文しました」</td><td>楽天 ★5（2026）</td></tr><tr data-kind="dis"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>圧縮から戻るまで3日ほどかかり、折れ目が戻りにくい</td><td class="box-quote">「届いてすぐに開封し、完全に戻るまで3日間ぐらいかかりました。真ん中部分の折れた感じがなかなかもとに戻らない感じでしたが…なんとか使用しています。」</td><td>楽天（高反発10cm・シングル150N）★3</td></tr><tr data-kind="dis"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>角が膨らまない</td><td class="box-quote">「角が膨らまないです もう少し様子をみますが… 他は満足しています」</td><td>楽天（高反発10cm・シングル）★3</td></tr><tr data-kind="dis"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>硬さはあるのに、お尻の支えが足りない</td><td class="box-quote">「硬さ自体は十分あるのに、臀部への支えが少し不十分で、臀部部分の沈み込みの復元があまり早くありません」</td><td>楽天 ★4（2026）</td></tr><tr data-kind="dis"><td class="col-ctx-1">マックスシェアー 高反発マットレス</td>
+<td><span class="badge badge-negative">不満点</span></td><td>沈んだ所の戻りが遅く、だんだん体が沈む</td><td class="box-quote">「自重で沈んだところの戻りが遅いのでだんだん体が沈んでいく感じがするのが少し気になる」</td><td>楽天 ★4（2025）</td></tr><tr data-kind="sat"><td class="col-ctx-1">BLUEBOX 薄型マットレス T2／N2 まくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>硬さがちょうどよく腰の負担が減った</td><td class="box-quote">「特に腰への負担が減ったと感じています。」</td><td>楽天（T2）★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">BLUEBOX 薄型マットレス T2／N2 まくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>柔らかすぎず硬すぎない</td><td class="box-quote">「柔らかすぎず堅すぎず」</td><td>楽天（T2）★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-positive">満足点</span></td><td>高さを自分で調整できる</td><td class="box-quote">「高さが自分で調整出来るので、便利です。」</td><td>Amazon（みんかつ掲載・調律）</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-positive">満足点</span></td><td>ほどよい柔らかさで凹みすぎず寝心地が良い</td><td class="box-quote">「ほどよく柔らかいので、そんなに凹む事がなく硬すぎないことで寝心地がとても良いです。」</td><td>Amazon（みんかつ掲載・調律）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>高すぎて首が痛くて眠れない</td><td class="box-quote">「高さが高すぎて首が痛くて寝れませんでした」</td><td>楽天公式ショップ／Amazon ★1〜2（第1章サンプル商品リサーチ）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>使ってすぐ頭痛が出た</td><td class="box-quote">「使ってすぐから頭痛がおさまらず、枕を変えると治った」</td><td>楽天公式ショップ／Amazon ★1〜2（第1章サンプル商品リサーチ）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>調律でも高さの調整が粗い</td><td class="box-quote">「シートは3枚のみで高さもバラバラ。細かな調整はできない」</td><td>楽天公式ショップ／Amazon ★1〜2（第1章サンプル商品リサーチ）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>高さを変えるとカバーが緩み形が崩れる</td><td class="box-quote">「調整した高さごとのカバーがないと無理」</td><td>楽天公式ショップ／Amazon ★1〜2（第1章サンプル商品リサーチ）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>合わないまま慣らし期間を求められるのがつらい</td><td class="box-quote">「2週間くらい使い続けたり頭を置く場所を変えると良くなる的なメッセージきたけど、この状態で2週間使い続けるの結構苦行」</td><td>楽天公式ショップ／Amazon ★1〜2（第1章サンプル商品リサーチ）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>重いので返品の送料と手間が負担</td><td class="box-quote">「返品できるけど、送料は購入者負担やから重さも結構ある」</td><td>楽天公式ショップ／Amazon ★1〜2（第1章サンプル商品リサーチ）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>寝返りのたびに頭が揺れて気持ち悪くなる</td><td class="box-quote">「寝返りうつたびに頭が揺れて酔ってしまい気持ち悪くなりました。」</td><td>Amazon（みんかつ掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>寒くなると硬くなり反発が強くなる</td><td class="box-quote">「トップの部分が寒くなるとかなり固くなってしまい、反発が強くなってしまう」</td><td>楽天公式ショップ／Amazon ★1〜2（第1章サンプル商品リサーチ）</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>エアウィーヴ：「一瞬寝転んだだけじゃ分からんね。固かった。。」（X（眠ハック掲載））</li><li>エアウィーヴ：「エアウィーヴはよかったけど、私のベッドには合わなかったので、ベッドから出直すことにしました。」（X（眠ハック掲載））</li><li>エアウィーヴ：「初めは硬さになじめなかったが、だんだん慣れてきました。」（公式サイトの口コミ（みんかつ掲載））</li><li>エアウィーヴ：「少し固いかな」（Yahoo!ショッピング（スマートZ01）★5）</li><li>マックスシェアー 高反発マットレス：「少し硬いかなと思ったら、敷き布団を１枚重ねて敷いてみてください」（楽天（高反発10cm・シングル200N）★4）</li><li>マックスシェアー 高反発マットレス：「こんなもんなんかな…」（楽天（高反発10cm・シングル150N）★3）</li><li>マックスシェアー 高反発マットレス：「心の中では、星五つ」（楽天 ★4（2026））</li><li>ヒツジのいらない枕：「ストレートネック民には枕高いな…って思って調律タイプ買い直して一番低いやつで寝てる。」（X（みんかつ掲載））</li><li>ヒツジのいらない枕：「一晩使いましたが熟睡できませんでした」（Amazon（みんかつ掲載））</li></ul><h4>出典</h4><ul><li>エアウィーヴ：https://sleep.airweave.jp/</li><li>エアウィーヴ：https://sleep.airweave.jp/pages/return</li><li>エアウィーヴ：https://item.rakuten.co.jp/airweave/0001/</li><li>エアウィーヴ：https://shopping.yahoo.co.jp/products/ec0c4e5f0a/review/</li><li>エアウィーヴ：https://min-katsu.com/mattress/airweave/34483/</li><li>エアウィーヴ：https://koshisssczcz.com/airweave_return/</li><li>エアウィーヴ：https://bed.shuno1.com/trial_available/</li><li>マックスシェアー 高反発マットレス：https://www.rakuten.co.jp/maxshare/</li><li>マックスシェアー 高反発マットレス：https://www.rakuten.co.jp/maxshare/info.html</li><li>マックスシェアー 高反発マットレス：https://review.rakuten.co.jp/item/1/201798_10057661/1.0/</li><li>マックスシェアー 高反発マットレス：https://review.rakuten.co.jp/item/1/201798_10057661/1.1/sort6/</li><li>マックスシェアー 高反発マットレス：https://wowma.jp/item/377222538</li><li>マックスシェアー 高反発マットレス：https://wowma.jp/item/377191603</li><li>マックスシェアー 高反発マットレス：https://bed.shuno1.com/trial_available/</li><li>BLUEBOX 薄型マットレス T2／N2 まくら：https://blueboxsleep.jp/</li><li>BLUEBOX 薄型マットレス T2／N2 まくら：https://blueboxsleep.jp/pages/faq-contact</li><li>BLUEBOX 薄型マットレス T2／N2 まくら：https://review.rakuten.co.jp/item/1/438255_10000005/1.1/</li><li>ヒツジのいらない枕：https://hitsuji-zzz.com/</li><li>ヒツジのいらない枕：https://hitsuji-zzz.com/policies/refund-policy</li><li>ヒツジのいらない枕：https://www.rakuten.co.jp/33taiyo/info2.html</li><li>ヒツジのいらない枕：https://www.lay-mattress.com/sheep-guarantee/</li><li>ヒツジのいらない枕：https://min-katsu.com/pillow/32876/</li><li>ヒツジのいらない枕：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/データ/商品開発編_第1章_サンプル商品リサーチ - 枕・姿勢ケアシート - Amazon楽天 - 20261130.md</li><li>マックスシェアー 高反発マットレス：楽天 https://review.rakuten.co.jp/item/1/201798_10057661/1.1/（平均4.28・8,321件。★1が166件・★2が183件。★での絞り込みはブラウザでも効かず、表示された30件を取得）（ブラウザで補った）</li></ul><h4>取れなかったページ</h4><ul><li>エアウィーヴ：https://item.rakuten.co.jp/airweave/0001/（楽天公式店のレビュー本文（★1〜2を含む。960件のうち本文は取れず、平均4.43のみ））</li><li>エアウィーヴ：https://shopping.yahoo.co.jp/products/ec0c4e5f0a/review/（★1〜3のレビュー本文（表示された10件はすべて★5））</li><li>エアウィーヴ：https://koshisssczcz.com/airweave_return/（返品送料（約1万〜2万円）は記事の目安で、公式の金額は取れていない）</li><li>マックスシェアー 高反発マットレス：https://wowma.jp/item/377191603（30日間返品保証の条件の文面（期間の起点・使用後の可否・返送料・手数料・申込方法）と価格。商品名しか取れなかった）</li><li>マックスシェアー 高反発マットレス：https://item.rakuten.co.jp/maxshare/max-a09374/（低反発＋高反発8cmの商品ページ（404で開けなかった））</li><li>マックスシェアー 高反発マットレス：https://review.rakuten.co.jp/item/1/201798_10057661/1.0/（★1〜2のレビュー本文（★1が166件・★2が183件あるが、評価の低い順に並べた本文は取れなかった））</li><li>マックスシェアー 高反発マットレス：https://www.rakuten.co.jp/maxshare/info.html（返品規定の原文（文字化けしていて、原文のまま引用できなかった））</li><li>BLUEBOX 薄型マットレス T2／N2 まくら：https://blueboxsleep.jp/products/%E8%96%84%E5%9E%8B%E3%83%9E%E3%83%83%E3%83%88%E3%83%AC%E3%82%B9-t2（T2の商品ページのスペック・レビュー本文（429 アクセス過多で取れなかった。公式の評価は4.7・51件））</li><li>BLUEBOX 薄型マットレス T2／N2 まくら：https://www.blueboxsleep.jp/product-page/n2（N2の商品ページのスペック・高さの説明・レビュー本文（429 アクセス過多で取れなかった。公式の評価は4.6・98件））</li><li>BLUEBOX 薄型マットレス T2／N2 まくら：https://www.amazon.co.jp/dp/B0DJQQTTX6（Amazonのレビュー（★1〜2を含む）。ボット対策のため取りに行っていない）</li><li>BLUEBOX 薄型マットレス T2／N2 まくら：https://review.rakuten.co.jp/item/1/438255_10000005/1.1/（不満の声（楽天のT2レビューは2件のみで、どちらも★5））</li><li>ヒツジのいらない枕：https://www.rakuten.co.jp/33taiyo/info2.html（楽天公式店の返品規定の原文（文字化けしていて、原文のまま引用できなかった））</li><li>ヒツジのいらない枕：https://www.37jsccm.jp/hitsuji-return/（返品保証の体験記事と利用者の声（403で弾かれた））</li><li>ヒツジのいらない枕：https://hitsuji-zzz.com/policies/refund-policy（保証書の要否・回数制限・使用済み品の扱い（ページに記載がなく、リンク先の詳細条件ページは取れていない））</li><li>ヒツジのいらない枕：https://www.amazon.co.jp/dp/B08KFTF6GX（Amazonの★1〜2レビュー一覧（第1章のリサーチでもボット確認画面で読めていない））</li></ul></details>
+</div><div class="def-card" id="opt-3" data-opt="3">
+<h3>3. 使用期間を条件にした返金保証 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 90日使ってから返金を頼めるので、高い買い物でも試そうと思える。期間中に1回だけ硬さを替えられる。</p>
+<p><span class="badge badge-negative">弱い所</span> 返金を申し込めるのは、90日たってからの14日間だけ。合わないと分かっても、すぐには返せない。返送料と手数料は自分持ちで、硬さを替えると返金は使えなくなる。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（1件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">モットン（高反発マットレス）<div class="fig-note">モットンジャパン株式会社</div></td>
+<td>日本人の腰対策をうたう高反発ウレタンマットレス。硬さはソフト（140N・体重45kg以下目安）／レギュラー（170N・46〜80kg）／ハード（280N・81kg以上）の3種類。90日間返金保証付き。</td><td>商品到着後90日経過後、2週間以内に返品フォームから返金依頼をする。本体・カバー・保証書の一式を指定倉庫へ返送。返金時は配送手数料・代引き手数料・銀行振込み手数料・印紙代（合計5万円以上の場合）・返品の送料が購入者負担。返金は依頼後30日以内。返金保証期間内なら、硬さが合わない場合に配送手数料4,500円/個で1回だけ交換でき、交換するとその後は返金保証の対象外（2026-12-01 公式購入ページ）。公式ショップ以外（楽天・Amazon等）で買った分は保証の対象外とする記事が複数ある。</td><td>「自然な寝返りをサポートする反発力と体圧分散に優れた」<br>「日本人のための腰対策マットレス「モットン」」<br>「累計販売数10万個超のベストセラーマットレスに。」<br>「高反発マットレスのモットンは 100回以上の失敗から生まれました。」</td><td>-（公式ページから税込価格を取れなかった。比較記事ではシングル39,800円・44,800円の2通りの記載があり、公式の値は未確認）</td><td>公式EC（電話注文を含む）／楽天／Amazon／Yahoo!ショッピング</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（10件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v3">声の種類</label><select id="flt-v3" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（10件）</option><option value="sat" data-label="満足点">満足点（6件）</option><option value="dis" data-label="不満点">不満点（4件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-positive">満足点</span></td><td>腰痛がなくなった</td><td class="box-quote">「腰痛無くなったし。」</td><td>X（みんかつ掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-positive">満足点</span></td><td>寝心地がとても良い</td><td class="box-quote">「今のとこめちゃめちゃ寝心地いい」</td><td>X（みんかつ掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-positive">満足点</span></td><td>返金できる安心感</td><td class="box-quote">「高いけど返金できるのは良いやなぁ。」</td><td>X（みんかつ掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-positive">満足点</span></td><td>硬めがちょうどよい（170N）</td><td class="box-quote">「硬めなのがちょうど良い」</td><td>楽天（みんかつ掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-positive">満足点</span></td><td>ハードを選んで正解だった（280N）</td><td class="box-quote">「ハードにして正解でした」</td><td>楽天（みんかつ掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-positive">満足点</span></td><td>腰が楽になった（140N）</td><td class="box-quote">「腰が楽になった」</td><td>楽天・Amazon（みんかつ掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-negative">不満点</span></td><td>腰痛が悪化した</td><td class="box-quote">「腰痛悪化…」</td><td>X（みんかつ掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-negative">不満点</span></td><td>2か月使って合わないと分かった</td><td class="box-quote">「どうやら俺には合わないようだ」</td><td>X（みんかつ掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-negative">不満点</span></td><td>腰痛が改善しきらない</td><td class="box-quote">「マシにはなったけど起きたら痛い」</td><td>口コミ（haikuru 掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">モットン</td>
+<td><span class="badge badge-negative">不満点</span></td><td>硬すぎて反発が強すぎる</td><td class="box-quote">「私には硬すぎる反発しすぎる」</td><td>口コミ（haikuru 掲載）</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>出典</h4><ul><li>モットン：https://motton-japan.com/</li><li>モットン：https://motton-japan.com/motton/</li><li>モットン：https://motton-japan.com/lp/mat/purchase/?ad_code=ofmotton</li><li>モットン：https://min-katsu.com/mattress/motton/1329/</li><li>モットン：https://haikuru.co.jp/sleep/motton-return/</li><li>モットン：https://akumanokuchikomi.com/motton-failure/</li></ul><h4>取れなかったページ</h4><ul><li>モットン：https://shop.motton-japan.com/（サイズ別の税込価格・厚さ・サイズ（トップページに記載がなく、商品ページのURLが分からなかった））</li><li>モットン：https://xn--t8j4aa4nqk4b9a4m2eng.jp/motton-returns/（返品の体験記（費用・手続き・返金までの日数）。サイトに接続できなかった）</li><li>モットン：https://www.amazon.co.jp/（Amazon・楽天のモットンの★1〜2レビュー本文。ボット対策のため取りに行けておらず、楽天の商品レビュー一覧のURLも特定できなかった）</li><li>モットン：https://haikuru.co.jp/sleep/motton-return/（返品した人の声の全文（取れたのは短い引用2件。ページ末尾に読み手のAIへの指示の形をした文があったため、その文には従わずに材料から外した））</li></ul></details>
+</div><div class="def-card" id="opt-4" data-opt="4">
+<h3>4. 測って作るオーダーメイド枕 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 店で体を測り、その場で寝て高さを合わせてから持ち帰れる。買った後も無料で高さを直してもらえる（じぶんまくらは製品の寿命まで）。「店舗で測ってもらった高さがちょうどいい」という満足がある。</p>
+<p><span class="badge badge-negative">弱い所</span> 店のマットレスで合わせるので、家の布団やマットレスでは合わないという声が多い。直してもらうたびに店へ通う必要があり、予約が取れない・来店のたびに別の商品を勧められるという不満がある（じぶんまくら）。オーダー品で返品できない店がある。同じ店でも、人によって勧める高さが違う（ロフテー）。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">じぶんまくら（レギュラー／プレミアム／頂）<div class="fig-note">株式会社タナカふとんサービス（じぶんまくら）</div></td>
+<td>店頭で非接触の測定器（IBMirror）で立った姿勢を測り、硬さの違う8種類の中材から選んで、14に分かれた部屋ごとに高さを調整した枕をその場で作って持ち帰る。作るのにかかる時間の目安は約1時間。全国約170店舗。</td><td>買う前: 店頭で作った枕に実際に寝て、高さと硬さを調整してから持ち帰る。買った後: 製品の寿命まで、高さ調整・中材交換（中材補充）が何度でも無料（じぶんまくら ライトは1回1,100円）。どの店舗でも受けられるが予約制（アプリ・電話）。目安は約半年後の点検と約1年後の点検。返品はできない（オーダー品・衛生寝具のため）。購入後の種類の変更（レギュラーからプレミアムなど）もできない。1年以内の製品不良は無料交換。</td><td>「既製品ではなし得ない。」<br>「体感・調整をして最幸のまくらへ。その場でお持ち帰り。」<br>「ずっと、無料メンテナンス。」<br>「店舗でまくらをつくっても、すぐに効果はわかりません。自宅のベッドで寝ていただき、あなたの睡眠環境に合ったまくらに少しずつ調整していきます。」</td><td>レギュラー 33,000円（税込・2026年3月30日からの価格。それまでは27,500円）／プレミアム 44,000円（税込）／頂 66,000円（税込）（2026-12-01 公式サイト）</td><td>店舗（全国約170店舗）／公式オンラインショップ・楽天（ギフト券）</td></tr><tr><td class="col-ctx-1">nishikawaのオーダーまくら<div class="fig-note">西川株式会社</div></td>
+<td>オリジナル測定器（プレスシェイパー）で後頭部や首の高さを測り、9種類の素材から選ぶトップユニット・高さを決めるベースユニット・寝心地アップシートの3層構造で、最大14ヶ所の高さ調整ポイントを使ってその場で作る。即日持ち帰り可（在庫による）。店舗により素材・層の数は異なる。</td><td>買う前: 選んだ高さと素材で試し寝をし、高さ調節シートで微調整してから作る。買った後: 高さ調整などの定期的なメンテナンスに対応（無料かどうか・期間・返品の条件は今回確かめられなかった）。</td><td>「自分だけのオンリーワンまくらがその場で完成、当日お持ち帰りでき、その日の夜から快眠へ」<br>「眠りのプロによるパーソナルフィッティングで理想のまくらをお作りする」<br>「最大14ヶ所の高さ調整ポイントを設け、オリジナル測定器での測定とプロのフィッティングによってきめ細かく高さを調整。」<br>「購入後も高さ調整などの定期的なメンテナンスに対応し、長く快適にご使用いただける」</td><td>33,000円（税込・ジェル付きウレタントップユニット。2026-06-26 西川株式会社プレスリリース）</td><td>日本橋西川5店舗／寝具専門店／百貨店／オーダーまくら専門店 PILLOW STAND</td></tr><tr><td class="col-ctx-1">ロフテー枕工房（ピローフィッターによるセミオーダーの快眠枕）<div class="fig-note">ロフテー株式会社</div></td>
+<td>枕の専門資格を持つピローフィッター®が首のカーブの深さを計測し、ベッドで試し寝をしてから、中身が5つのパーツに分かれた快眠枕をセミオーダーの形で提供する。直営店と全国の百貨店の寝具売場にある。</td><td>買う前: 店頭で首のカーブの計測と試し寝。公式オンラインショップ（楽天店を含む）限定の「30日間安心保証」で、枕・抱き枕は商品到着後30日間、使用後でも返品できる（返送の送料はお客負担、返金は商品代金のみ、事前連絡が必要）。店頭で買った時の返品・調整の条件は今回確かめられなかった。</td><td>「ロフテー枕工房では枕の専門資格を持ったピローフィッター®が、お客様一人ひとりにあった枕をご提案いたします。」<br>「洋服の試着のように、ベッドで“試し寝”をしていただいたのち、最終的にセミオーダーという形で『快眠枕』をご提供する流れになっています」<br>「お買い上げいただきました「枕・抱き枕」にご満足いただけない場合、商品到着後30日間に限り、ご使用いただいた後でもご返品いただけます。」<br>「自分に最適な高さになるよう細かな高さ調整が可能。」</td><td>-（店頭のセミオーダーの公式価格は確かめられなかった）</td><td>直営店（ロフテー枕工房）／百貨店の寝具売場／公式オンラインショップ／楽天</td></tr><tr><td class="col-ctx-1">まくらぼ（オーダーメイド枕）<div class="fig-note">昭和西川株式会社</div></td>
+<td>測定をもとに高さと硬さを調整して作るオーダーメイド枕。2mm単位の高さ調整、分割されたポケットで仰向き・横向きの高さを保つ。レギュラータイプとプレミアムリバーシブルタイプ。測定から作成・フィッティングまで約90分。オーダーメイド枕ギフト券もある。</td><td>買う前: 作った枕で寝姿勢・寝心地を確かめながら2mm単位で高さを調整する。買った後: 高さの調整メンテナンスが無料で、ベストな使用感になるまで何度でも調整する（店舗に来店）。返品の条件は今回確かめられなかった。</td><td>「世界にひとつだけのオーダーメイド枕を贈りませんか？」<br>「お作りしたオーダーメイド枕で寝姿勢・寝心地を確認しながら、2mm単位の高さ調整であなたに合った最適な高さの枕を作ります。」<br>「ベストな使用感になるまで何度でも調整いたしますのでお気軽にご来店ください。」<br>「いつでも無料メンテナンス」</td><td>-（公式の値は今回確かめられなかった）</td><td>店舗／西川ストア公式 ヤフー店（ギフト券）</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（47件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v4">声の種類</label><select id="flt-v4" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（47件）</option><option value="sat" data-label="満足点">満足点（16件）</option><option value="dis" data-label="不満点">不満点（31件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>首の痛みがなくなり肩こりが軽くなった</td><td class="box-quote">「この枕を使うと首が痛いのはなくなり肩凝りは軽減されました。」</td><td>みん評（検索結果に出た抜粋。ページ本体は開けず★不明）</td></tr><tr data-kind="sat"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>肩こりが多少軽くなった</td><td class="box-quote">「たしかに多少は肩こり軽減されたとは思います。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="sat"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>高さを合わせてもらったので寝心地がよい</td><td class="box-quote">「高さを合わせてもらっただけあって寝心地はいいと感じています。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="sat"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>調整が無料で続けられること</td><td class="box-quote">「メンテナンスはあくまでサービスなので、他で買うと有料だから、あの値段で無料で受けられるのならそんなに文句言えません。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="sat"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>高さが合ってからは手間が減った</td><td class="box-quote">「高さがあってからは、半年に1回のメンテナンスで済んでいるので、私はこの枕気に入っています。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="sat"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>肩こりが少し軽くなった</td><td class="box-quote">「今までひどかった肩こりが少し改善されました」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>使い始めてから首・肩のこりや頭痛がひどくなった</td><td class="box-quote">「購入して1ヶ月ほど経ちましたが、変えてから夜中に起きるようになったり首や肩のこり、頭痛がひどくなりました。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>何度メンテナンスに通っても合わず、かえって悪くなった</td><td class="box-quote">「27500円もする枕を購入して何回もメンテナンスを行っているのに肩こりや首痛が余計に悪化していく。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>自分に合う高さに調整してもらえない</td><td class="box-quote">「それを全然自分に合う高さに調整してもらえないので」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>メンテナンスで高さを上げ下げするだけで、根拠が見えない</td><td class="box-quote">「しかしメンテナンスも専門家が行う訳ではなく、高さが高いと言えば低くし、低いと言えば高くすることしかしてくれない。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>メンテナンスの予約が取れず、自分で調整している</td><td class="box-quote">「メンテナンスはまず2か3週間後しか予約出来ないから自分で高さ調整する感じです。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>メンテナンスの予約が取れない</td><td class="box-quote">「メンテナンスに出そうと思ってもメンテナンスの予約は全然取れないので本当に最悪です。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店のよいマットレスで合わせたので、家では合わない</td><td class="box-quote">「お店ではいいマットレスで試してるので家に帰ると全くフィットしないです。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店舗によってメンテナンスの質が違う</td><td class="box-quote">「店舗によってメンテナンスが適当です。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店で合わせても家で寝ると高さが合わない</td><td class="box-quote">「なお私はオーダーメイド店「じ〇んまくら」で一旦調整してもらい、家に帰ってビニール袋に入れたまま寝てみましたが結局高さが合わず、ビニール袋から出しておらず布団や身体に接触していないことを理由に返品にしてもらいました。」</td><td>Yahoo!知恵袋 回答</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>首が痛いと伝えても高くされ続ける</td><td class="box-quote">「首が痛いと言っているのに「高さがない」と言ってどんどん高くなる枕。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>調整の予約が取れない・時間が長い</td><td class="box-quote">「メンテも予約を取らないとだし、とにかく長い。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>調整の予約が取れない</td><td class="box-quote">「メンテしてもらおうとしても予約も取れず。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>高さ調整が大まか</td><td class="box-quote">「高さ調整もとても大ざっぱにされます。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>中材がすぐへたって低くなる</td><td class="box-quote">「中の綿がすぐヘタって変に低くなるから、逆に肩こる。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>数か月で違和感が出る</td><td class="box-quote">「3ヶ月ぐらいで違和感が出てきてヘタってる感じがします。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>調整のたびにマットレスなどを勧められる</td><td class="box-quote">「メンテナンスに行くたびに高級なマットレスやら何やら営業されて疲れる。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>無料メンテナンスの予約が取れない</td><td class="box-quote">「いつ電話しても予約いっぱい」</td><td>みん評（評価なし・2023）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>調整してもらっても合わず、首が痛くなった</td><td class="box-quote">「メンテナンスも下手で首が痛くなりひどいめにあった」</td><td>みん評（評価なし・2023）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>メンテナンスで来店するたびに高額な別商品を勧められる</td><td class="box-quote">「枕の無料メンテナンスで伺いましたがムートンシーツの勧誘がすごくて話が一方的で本当に時間が無駄になった」</td><td>みん評（評価なし・2021）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>次の調整から合わなくなり、売り込みで帰れない</td><td class="box-quote">「次回からは全然合わない調整をする他に、強引な他商品の売り込みが激しく買うまで帰れない」</td><td>みん評（評価なし・2019）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>別商品を断ったあと、測定もなく雑に扱われた</td><td class="box-quote">「枕の高さや首の測定もなく枕を渡され」</td><td>みん評（評価なし・2022）</td></tr><tr data-kind="dis"><td class="col-ctx-1">じぶんまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店で勧められて買い、帰ってから後悔しても取り消せない</td><td class="box-quote">「家に帰ってから後悔して購入して店舗に行き返品、キャンセルしたい旨を伝えるとセールスの態度が急変し」</td><td>みん評（評価なし・2022）</td></tr><tr data-kind="sat"><td class="col-ctx-1">nishikawaのオーダーまくら</td>
+<td><span class="badge badge-positive">満足点</span></td><td>肩のこわばりがなくなり首が楽になった</td><td class="box-quote">「使ってみると、今までとは大違い。肩のこわばりがなくなり、首も楽になりました。」</td><td>みん評「東京西川 まくら」（検索結果に出た抜粋。★不明。現行の nishikawaのオーダーまくら か以前の東京西川のオーダー枕かは区別できない）</td></tr><tr data-kind="dis"><td class="col-ctx-1">nishikawaのオーダーまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>試した時のシートと実際に入る中材が違い、硬くて合わなかった</td><td class="box-quote">「体験の時は高さ調整にやわらかいシートを使うのに、実際に入るのはプラスチックのチップです。」</td><td>みん評「東京西川 まくら」（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">nishikawaのオーダーまくら</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店舗が閉まり、調整に通えなくなる心配</td><td class="box-quote">「購入の際は、間もなく閉店予定がないか、確認した方が良いようです」</td><td>みん評「東京西川 まくら」（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="sat"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-positive">満足点</span></td><td>店舗で測ってもらった高さがちょうどよかった</td><td class="box-quote">「店舗で測ってもらい、最初低いかなと思いましたがちょうどいいです。」</td><td>楽天 ロフテー楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-positive">満足点</span></td><td>店頭で試して選んだ枕で毎日よく眠れる</td><td class="box-quote">「事前に店頭で試した結果、この枕が1番だったようで、毎日の睡眠タイムが楽しみになっております。」</td><td>楽天 ロフテー楽天市場店 ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-positive">満足点</span></td><td>実店舗で確かめた番手で合った</td><td class="box-quote">「実店舗で確認してから購入。普通体型の男性ですがこちらの２番で良いそうです。よく眠れると喜んでおります。」</td><td>楽天 ロフテー楽天市場店 ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-positive">満足点</span></td><td>一ヶ月お試しで返品できることが購入の後押しになった</td><td class="box-quote">「一ヶ月お試しで返品OKが背中を押してくれました。そろそろ一ヶ月。返品しなくて良さそうです。」</td><td>楽天 ロフテー楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-positive">満足点</span></td><td>30日返品保証があるので、ネットでも安心して試せた</td><td class="box-quote">「高額な枕を購入するのは初めてで、枕は合う合わないがあるのでネット購入が心配でしたが、30日返品保証もあるので安心して試しに購入してみる事が出来ました。」</td><td>楽天 ロフテー楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-positive">満足点</span></td><td>使っても返品できるので納得して買えた</td><td class="box-quote">「使っても返品できるので、納得して購入することが出来ました。」</td><td>楽天 ロフテー楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-positive">満足点</span></td><td>最初は低く感じたが数日でなじんだ</td><td class="box-quote">「使い始めは低く感じ、頭を載せると首の違和感があり返品を考えたほどでしたが、数日経つと寝起きの首肩のだるさが軽減されてきたように感じています。」</td><td>楽天 ロフテー楽天市場店 ★4</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-negative">不満点</span></td><td>同じロフテーでも店舗によって勧められる高さが違い、混乱した</td><td class="box-quote">「再度計測してもらうと、今回は2番目に低い枕を勧められました。同じロフティーでもお勧めの高さが違うので混乱してしまい、早々に店を出ました。」</td><td>マイネ王 掲示板</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-negative">不満点</span></td><td>購入後のアフターケアがない</td><td class="box-quote">「アフターサービスなど皆無」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-negative">不満点</span></td><td>寿命が短く、アフターケアも悪い</td><td class="box-quote">「寿命が短く、アフターケアも悪い。」</td><td>みん評（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-negative">不満点</span></td><td>ひと月もたたずにへたった</td><td class="box-quote">「まだひと月も経っていないのにこのヘタレ具合は最悪です。」</td><td>楽天 ロフテー楽天市場店 ★5</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー枕工房</td>
+<td><span class="badge badge-negative">不満点</span></td><td>ネットでは枕の高さが分からない</td><td class="box-quote">「枕の高さの表示があると助かります。」</td><td>楽天 ロフテー楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">まくらぼ</td>
+<td><span class="badge badge-positive">満足点</span></td><td>一晩で首周りの痛みがなくなった</td><td class="box-quote">「長い事肩こりと首の痛みに悩んでおりました。思い切って「まくらぼ」のオーダーメイド枕を購入し、一晩で首周りの痛みから解放されたのでびっくりしました！！」</td><td>西川ストア公式 ヤフー店の掲載「お客様の声」（販売者が載せた声）</td></tr><tr data-kind="sat"><td class="col-ctx-1">まくらぼ</td>
+<td><span class="badge badge-positive">満足点</span></td><td>頭の形にフィットしている</td><td class="box-quote">「自分の頭の形にフィットしているのが最高です。」</td><td>西川ストア公式 ヤフー店の掲載「お客様の声」（販売者が載せた声）</td></tr><tr data-kind="dis"><td class="col-ctx-1">まくらぼ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店で合わせて買っても家の布団では合わない</td><td class="box-quote">「店で枕を調整し、自分用に合わせて貰って、自分用枕購入！家に帰ると自分の布団に合わない。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">まくらぼ</td>
+<td><span class="badge badge-negative">不満点</span></td><td>返品できないと言われた</td><td class="box-quote">「一度購入した物は返品できませんと言われた」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>じぶんまくら：「我が家は店舗で購入しましたが、店内のベッドで横になって高さなどを調整しても自宅の布団とは違うわけですから、後日再調整が必要でした。」（Yahoo!知恵袋（2011年の回答））</li><li>じぶんまくら：「自宅のマットがやわらかいと言ったせいもあり、調整時に測定結果より高めにしてくれました。」（みん評（検索結果に出た抜粋。★不明））</li><li>じぶんまくら：「私は35000円のオーダーメイド枕を買い、家で2日使って高さが合わないと思ってすぐアフターサービス受けました。」（みん評（検索結果に出た抜粋。★不明））</li><li>じぶんまくら：「じぶん枕は3年程前に購入しました。メンテナンスは3ヶ月に1回程度で通ってます。予約は数日前にアプリでチェックするので」（みん評（検索結果に出た抜粋。★不明））</li><li>じぶんまくら：「お店では合うと思っていても、いざ家で毎日使って寝るとどうなのか聞きたいです。」（Yahoo!知恵袋（2025年の質問。購入を考えている人））</li><li>じぶんまくら：「ららぽーと福岡の「じぶんまくら」で予約しましたが、実際にはほとんどが高額寝具(ムートン敷き布団など)の営業でした。」（みん評（検索結果に出た抜粋。★不明））</li><li>じぶんまくら：「購入した最初は高さが合わず、すぐに初回メンテをしてもらいしばらくは良かったです。」（みん評（検索結果に出た本文の抜粋））</li><li>じぶんまくら：「それとFutontoの「まくらぼ」やタナカふとんの「じぶんまくら」は絶対におススメできません。ここで買うとそのあとに定期的に催事があるとか言ってセールの電話が頻繁にかかってきます。」（Yahoo!知恵袋 回答（まくらぼ・じぶんまくらの両方への言及））</li><li>じぶんまくら：「高いおかねはらってこんなもんか」（みん評（評価なし・2023））</li><li>nishikawaのオーダーまくら：「寝違えて首肩が痛くなり寝起きが悪くなっていきました」（みん評「東京西川 まくら」（検索結果に出た抜粋。★不明。オーダー枕に変えた後の話か前の枕の話か、抜粋からは決められない））</li><li>ロフテー枕工房：「予約していたロフティー枕工房に行ってきました。しかし、迷って買わずに帰ってきました。枕選びは難しいです😓。」（マイネ王 掲示板）</li><li>ロフテー枕工房：「値段は、25,000円でした。」（マイネ王 掲示板（ロフテー枕工房で勧められた枕について））</li><li>ロフテー枕工房：「本来ならば首の高さ?長さ?を測って店頭で試用してからの方が良かったのかもしれないですが、コロナの最中で外出が難しいため思い切ってネットで購入しました。」（楽天 ロフテー楽天市場店 ★4）</li><li>まくらぼ：「どうしても身体に合わない場合は返金対応もあるそうなので、悩んでる方は相談だけでも行ってみるのが良いと思います。」（みん評（検索結果に出た本文の抜粋））</li></ul><h4>出典</h4><ul><li>じぶんまくら：https://www.jibunmakura.com/jibunmakura/</li><li>じぶんまくら：https://www.jibunmakura.com/faq/</li><li>じぶんまくら：https://www.jibunmakura.com/orderflow/</li><li>じぶんまくら：https://www.jibunmakura.com/</li><li>じぶんまくら：https://minhyo.jp/jibunmakura</li><li>じぶんまくら：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1062757430</li><li>じぶんまくら：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11322363466</li><li>じぶんまくら：https://jibunmakura.com/faq/</li><li>じぶんまくら：https://jibunmakura.com/jibunmakura/</li><li>じぶんまくら：https://www.pricey.jp/web/articles/1953</li><li>じぶんまくら：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11266528526</li><li>じぶんまくら：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13237648548</li><li>nishikawaのオーダーまくら：https://www.zaikei.co.jp/releases/3496241/</li><li>nishikawaのオーダーまくら：https://minhyo.jp/toukyounisikawa-makura</li><li>ロフテー枕工房：https://www.rakuten.co.jp/lofty/info.html</li><li>ロフテー枕工房：https://lofty.co.jp/pages/shop</li><li>ロフテー枕工房：https://www.eloan.co.jp/times/donano/11/</li><li>ロフテー枕工房：https://king.mineo.jp/reports/286514</li><li>ロフテー枕工房：https://review.rakuten.co.jp/item/1/322878_10000117/1.1/</li><li>ロフテー枕工房：https://review.rakuten.co.jp/item/1/322878_10000272/1.1/</li><li>ロフテー枕工房：https://minhyo.jp/lofty</li><li>まくらぼ：https://shopping.geocities.jp/nishikawastore/makura-gift/</li><li>まくらぼ：https://www.excite.co.jp/news/article/Prtimes_2025-05-02-31377-205/</li><li>まくらぼ：https://www.excite.co.jp/news/article/Prtimes_2024-08-07-31377-51/</li><li>まくらぼ：https://pricey.jp/web/articles/2760</li><li>まくらぼ：https://minhyo.jp/makulab</li><li>じぶんまくら：みん評 https://minhyo.jp/jibunmakura（平均3.36・654件、満足度の低い順の1ページ目10件を取得。元従業員の投稿2件と、枕以外の商品〔敷ふとん・マットレス・靴底〕への不満は計上していない）（ブラウザで補った）</li></ul><h4>取れなかったページ</h4><ul><li>nishikawaのオーダーまくら：https://minhyo.jp/toukyounisikawa-makura（口コミの本文の全体と★の数（403で弾かれた））</li><li>nishikawaのオーダーまくら：https://www.nishikawa1566.com/（nishikawaのオーダーまくら の公式ページ（メンテナンスの無料・期間、返品の条件）。予想したURLはどれも404で、公式ページの場所を見つけられなかった）</li><li>ロフテー枕工房：https://www.lofty.co.jp/（店頭のセミオーダー枕の価格、店頭で買った時の高さ調整・返品の条件（403と429で弾かれた））</li><li>ロフテー枕工房：https://lofty.co.jp/collections/height_2/products/5esc（商品ページの価格と高さ調整の説明（429で弾かれた））</li><li>ロフテー枕工房：https://minhyo.jp/lofty（口コミの本文の全体と★の数（403で弾かれた））</li><li>まくらぼ：https://minhyo.jp/makulab（みん評の口コミ178件の本文と★（403。引用は検索結果に出た本文の抜粋のみ））</li><li>まくらぼ：https://www.makulab.jp/（公式の価格・メンテナンス・返品の条件（接続できなかった））</li></ul></details>
+</div><div class="def-card" id="opt-5" data-opt="5">
+<h3>5. 買った後に高さを変えられる枕 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 自宅の寝具で使いながら高さを変えられ、体型が変わっても合わせ直せる。ブレインスリープは30日以内に1回、サイズを替えられる。</p>
+<p><span class="badge badge-negative">弱い所</span> 変えられるのは高さだけで、刻みが粗い（シート3枚など）。高さを変えるとカバーが合わなくなる。硬さや素材の感じが合わない時は、調整では直せない。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（3件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">ヒツジのいらない枕 -調律-<div class="fig-note">MOON-X Japan株式会社 太陽カンパニー（ヒツジのいらない枕公式睡眠研究所）</div></td>
+<td>TPE（熱可塑性エラストマー）の本体に、厚さの違う3枚のクリスタルファイバー（1cm・2cm・3cm）を組み合わせて高さを変える枕。サイズ約55×35×高さ4／10.5cm（低／高）。丸洗いできる。テンセル枕カバー付き。追加・洗い替え用のクリスタルファイバーセットを別売。</td><td>買った後: 自宅でファイバーの抜き差しと枕の向きの入れ替えで高さを変える。楽天公式店限定で、商品到着後30日以内に連絡すれば商品代を全額返金（対象商品のみ。セット商品・セール対象商品は対象外。返送の送料はお客負担。同梱の「保証規定」用紙を入れて返送。事前連絡なしの返送は対象外）。お客様都合の交換は受け付けない。ショップは「枕に体が馴染むまで2週間ほどかかります。馴染むまで2週間の使用をおすすめしております。」と案内している。</td><td>「【最大15%OFF＆1,000円OFFクーポン！+30日間トライアル】」<br>「水の上のような寝心地！」<br>「ヒツジのいらない枕公式睡眠研究所楽天市場店に限り、商品お届けから30日以内に限り商品代全額を返金します。」</td><td>16,830円（税込・当店通常価格19,800円・楽天 ヒツジのいらない枕公式睡眠研究所 2026-12-01）</td><td>楽天（公式店）／家電量販店のEC（楽天ビック・ヤマダ電機など）／Amazon</td></tr><tr><td class="col-ctx-1">ブレインスリープ ピロー（別売のアジャストシートで高さを足せる）<div class="fig-note">株式会社ブレインスリープ</div></td>
+<td>高さの違うタイプ（LOW・STANDARDなど）から選ぶ枕。丸洗いできる。別売の「アジャストシート」（厚さ1.5cm）を枕の下に敷くと高さを足せる。</td><td>買った後: サイズが合わなければ、商品到着から30日以内に1回だけサイズ交換ができる（LOW・STANDARD限定。交換後の再交換・返品はできない。楽天で買った場合は公式サイトでの会員登録が必要）。少し高さが足りない時はアジャストシートを足す。お客様都合の返品は未使用・未開封で到着後8日間のみ（送料はお客負担。楽天店の規定）。</td><td>「サイズが合わなかった場合、商品到着から30日以内であれば1回限りサイズ交換が可能です（ブレインスリープ ピロー LOW・STANDARD 限定）。」<br>「「あと少し高ければ」に応える厚さ1.5cmの高さ調整シート。枕の下に敷くだけで、ちょうどいい高さへ。」<br>「シートを重ねても、枕本来の通気構造を妨げません。」</td><td>ピロー 33,000円（税込・楽天 BRAIN SLEEP 楽天市場店 2026-12-01。組み合わせにより34,100円の表示もある）／アジャストシート 5,500円（税込・同店の表示）</td><td>公式サイト／楽天／取り扱い店舗</td></tr><tr><td class="col-ctx-1">ニトリ 浮かぶような新感覚 自分に合う高さに調整できるまくら(P2414)<div class="fig-note">株式会社ニトリ</div></td>
+<td>TPE素材の枕に、3Dメッシュの高さ調整シートが全体用2枚・部分用2枚付き、頭側・首側の高さを好みに合わせて変えられる。幅55×奥行35×高さ11cm。ニトリネットのレビューは158件・平均4.25（2026-12-01）。</td><td>買った後: 付属のシートの抜き差しで自宅で高さを調整する。返品の条件は今回確かめられなかった。</td><td>「浮かぶような新感覚 自分に合う高さに調整できるまくら」<br>「高さ調整シートは全体用 (2枚) と部分用 (2枚) 付き。」<br>「頭側・首側の高さも好みに合わせて調整できる。」</td><td>6,990円（税込・ニトリネット 2026-12-01）</td><td>ニトリ店舗／ニトリネット</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（26件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v5">声の種類</label><select id="flt-v5" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（26件）</option><option value="sat" data-label="満足点">満足点（14件）</option><option value="dis" data-label="不満点">不満点（12件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-positive">満足点</span></td><td>一番薄いシート1枚がちょうどよく、高さで失敗せずに済んだ</td><td class="box-quote">「私の場合は高さの調整幅が多いこのタイプで正解でした。 1番薄いのを1枚だけがちょうど良く、他のタイプだったら高過ぎて返品しただろうなと。」</td><td>楽天 公式店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-positive">満足点</span></td><td>買って合わない心配があったが、好みの高さになるまで試せた</td><td class="box-quote">「高い枕なので買って合わないと後悔すると思うのですが、調律は何段階も調整できるので、好みの高さになるまで試せたのも良いポイントです」</td><td>楽天 公式店 ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-positive">満足点</span></td><td>様子を見ながら高さを変えられるのが安心</td><td class="box-quote">「また、様子を見て高さを変えられるのが私には安心ポイントです。」</td><td>楽天 公式店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-positive">満足点</span></td><td>毎日調整して1週間ほどで合う寝方が見つかった</td><td class="box-quote">「最初は期待外れかとがっかりしましたが 毎日高さや頭を置く位置を調整したところ1週間ほどで合う寝方に出会えました。」</td><td>楽天 公式店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-positive">満足点</span></td><td>体型が変わっても調整できる</td><td class="box-quote">「これから仮に太っても調整できるのはありがたいです。」</td><td>楽天 公式店 ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-positive">満足点</span></td><td>わたを抜く枕より手軽に高さを試せる</td><td class="box-quote">「昔買った自分でわたを抜いて調節できる枕とかより手軽に高さ変化を試せて楽です。」</td><td>楽天 楽天ビック 調律のレビュー（★は取れず）</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-positive">満足点</span></td><td>その日の体調で高さを変えられる</td><td class="box-quote">「今は低くして使っていますが、その日の体調で高さを変えられるので良いと思います。」</td><td>楽天 楽天ビック 調律のレビュー（★は取れず）</td></tr><tr data-kind="sat"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-positive">満足点</span></td><td>高い枕が合うという思い込みに気づけた</td><td class="box-quote">「これまで「高い枕が合う」と思い込んでいたのですが、実際は低めの方が自分には合っていたと気づけたのも大きかったです。」</td><td>楽天 楽天ビック 調律のレビュー（★は取れず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-negative">不満点</span></td><td>シートが3枚だけで細かな調整ができない</td><td class="box-quote">「シートは3枚のみで高さもバラバラ。細かな調整はできない」</td><td>第1章サンプル商品リサーチ（楽天公式ショップ／Amazon の★1〜2）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-negative">不満点</span></td><td>高さを変えるとカバーが合わなくなる</td><td class="box-quote">「調整した高さごとのカバーがないと無理」</td><td>第1章サンプル商品リサーチ（楽天公式ショップ／Amazon の★1〜2）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-negative">不満点</span></td><td>シートを全部外しても高く、ファイバー代がむだになる</td><td class="box-quote">「158cmの普通体型で枕が高く感じました。ファイバー全部外して使うのが良いかと思いますが、ファイバー代がなんだかもったいないので主人に使ってもらっています。」</td><td>楽天 公式店 ★4</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-negative">不満点</span></td><td>自分には高さが足りなかった</td><td class="box-quote">「商品広告の写真を見て購入したのですが、自分にとって高さが不足していました」</td><td>楽天（検索結果に出た抜粋。★不明）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-negative">不満点</span></td><td>とても重い</td><td class="box-quote">「難点はとっても重いこと。」</td><td>楽天 楽天ビック 調律のレビュー（★は取れず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-negative">不満点</span></td><td>ゴムのようなにおいが消えない</td><td class="box-quote">「ゴムのような独特の臭いがなかなか消えません。」</td><td>楽天 公式店 ★4</td></tr><tr data-kind="dis"><td class="col-ctx-1">ヒツジのいらない枕 -調律-</td>
+<td><span class="badge badge-negative">不満点</span></td><td>敷き寝具の上で枕がずれて目が覚める</td><td class="box-quote">「和室にマットレスを敷いて寝ているのですが、枕が上に逃げてしまい、直すために何度か目が覚めてしまいます。」</td><td>楽天 公式店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-positive">満足点</span></td><td>高すぎた枕をすぐ交換してもらえた</td><td class="box-quote">「低めの枕が好みですが、標準を買いました。が、高すぎて首が痛く迅速に交換していただけました。」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-positive">満足点</span></td><td>30日以内に交換できるのが安心</td><td class="box-quote">「迅速な対応でとても助かりました 30日交換が出来るのも安心です。」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-positive">満足点</span></td><td>交換した後、少し足りない高さをシートで合わせられた</td><td class="box-quote">「スタンダードだと高くてサイズ交換してもらいましたが、少し低かったためこちらを追加購入したところバッチリでした！」</td><td>楽天 BRAIN SLEEP 楽天市場店 アジャストシートの商品ページのレビュー（★は取れず）</td></tr><tr data-kind="sat"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-positive">満足点</span></td><td>高さを交換できて助かった</td><td class="box-quote">「枕の高さも交換ができて助かりました！」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-positive">満足点</span></td><td>最初は高く感じたが10日ほどでなじんだ</td><td class="box-quote">「最初はサイズ選び失敗したかな？…と思ってしまうくらい高さを感じたものの、その後10日ほど経過したら丁度良く馴染んでくれました。」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-positive">満足点</span></td><td>選んだ高さでぴったりだった</td><td class="box-quote">「高さは迷いましたが、スタンダードでバッチリでした。(身長175cm65kg)」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★5</td></tr><tr data-kind="dis"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-negative">不満点</span></td><td>選んだ高さが低く、上のサイズにすればよかった</td><td class="box-quote">「もう少し高さが欲しかったのでスタンダードにすればよかった…と思いつつもぐっすり眠れているため」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★5</td></tr><tr data-kind="dis"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-negative">不満点</span></td><td>もう少し柔らかいとよい</td><td class="box-quote">「これは好みですがもう少しだけ柔らかければ尚良かったかなと感じます。」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★4</td></tr><tr data-kind="dis"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-negative">不満点</span></td><td>メッシュのカバーで頬に跡がつく</td><td class="box-quote">「カバーがメッシュなので頬っぺたに めちゃくちゃ跡がつきます。」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★3</td></tr><tr data-kind="dis"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-negative">不満点</span></td><td>カバーがずれて中身が出てくる</td><td class="box-quote">「毎晩ずれて中身が出てくるのでストレス。」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★4</td></tr><tr data-kind="dis"><td class="col-ctx-1">ブレインスリープ ピロー</td>
+<td><span class="badge badge-negative">不満点</span></td><td>値段が高い</td><td class="box-quote">「あと一万円安かったら、と思います。」</td><td>楽天 BRAIN SLEEP 楽天市場店 ★4</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>ヒツジのいらない枕 -調律-：「生理前後になると、枕の高さがあわなくなるから、調節できた方が良いかな？と色々考え、結局面倒くさくなって、枕難民でした。」（楽天 公式店 ★5）</li><li>ヒツジのいらない枕 -調律-：「中学生の娘に購入しました  標準のものにしようかと思ったのですが、万が一高さが合わなかったら困るので、調律にしました」（楽天 公式店 ★5）</li><li>ヒツジのいらない枕 -調律-：「少しでも高さが不安な方は調律をおすすめします◎」（楽天 公式店 ★5）</li><li>ブレインスリープ ピロー：「ロータイプかスタンダードかでかなり迷いました。 取り扱い店舗でスタンダードが品切れでなかったけどロータイプを試させてもらい、ちょうど良いかもと思いロータイプを購入。」（楽天 BRAIN SLEEP 楽天市場店 ★4）</li><li>ブレインスリープ ピロー：「一年前に薄い方の枕を購入したのですが、引っ越ししてマットレスを変えたら合わなくなったので太めの方を今回購入しました。」（楽天 BRAIN SLEEP 楽天市場店 ★5）</li><li>ブレインスリープ ピロー：「使い始めの初日は、枕の高さが気になり、変な夢を見ました。」（楽天 BRAIN SLEEP 楽天市場店 ★5）</li></ul><h4>出典</h4><ul><li>ヒツジのいらない枕 -調律-：https://item.rakuten.co.jp/33taiyo/hitsuji/</li><li>ヒツジのいらない枕 -調律-：https://www.rakuten.co.jp/33taiyo/info.html</li><li>ヒツジのいらない枕 -調律-：https://item.rakuten.co.jp/33taiyo/htc-001cfs/</li><li>ヒツジのいらない枕 -調律-：https://review.rakuten.co.jp/item/1/383465_10000020/1.1/</li><li>ヒツジのいらない枕 -調律-：https://review.rakuten.co.jp/item/1/269553_14927945/1.1/</li><li>ブレインスリープ ピロー：https://item.rakuten.co.jp/brainsleep/bs147s1/</li><li>ブレインスリープ ピロー：https://item.rakuten.co.jp/brainsleep/bspadjust/</li><li>ブレインスリープ ピロー：https://www.rakuten.co.jp/brainsleep/info.html</li><li>ブレインスリープ ピロー：https://review.rakuten.co.jp/item/1/402806_10000001/1.1/</li><li>ニトリ 浮かぶような新感覚 自分に合う高さに調整できるまくら(P2414)：https://www.nitori-net.jp/ec/product/2115100015118/</li></ul><h4>取れなかったページ</h4><ul><li>ヒツジのいらない枕 -調律-：https://review.rakuten.co.jp/item/1/383465_10000020/1.1/（調律についての★1〜2のレビュー（★で絞る表示に切り替えられず、1〜60ページの本文から「調律」を含む★1〜3のレビューは見つからなかった。不満点の一部は第1章で集めた声を使った））</li><li>ヒツジのいらない枕 -調律-：https://hitsujinoiranaimakura.com/（公式サイトの価格と返金保証の規定（接続できなかった））</li><li>ヒツジのいらない枕 -調律-：Amazon の調律の商品ページ（★1〜2のレビュー（今回は取りに行っていない。第1章ではボット確認画面で読めなかった））</li><li>ブレインスリープ ピロー：https://brain-sleep.com/products/pillow（公式サイトの価格・高さの種類・30日間のサイズ交換の規定の原文（429で弾かれた））</li><li>ブレインスリープ ピロー：https://brain-sleep.com/products/pillow_adjustsheet（アジャストシートの公式の価格と説明（429で弾かれた））</li><li>ニトリ 浮かぶような新感覚 自分に合う高さに調整できるまくら(P2414)：https://www.nitori-net.jp/ec/product/2115100015118/（レビュー158件の本文と★（ページの中で後から表示される作りで、本文が取れなかった））</li></ul></details>
+</div><div class="def-card" id="opt-6" data-opt="6">
+<h3>6. 店頭で試し寝・試座できる商品 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 椅子は、店で座り比べて決めると、届いた物も思ったとおりだったという満足が多い。寝具売り場では専門家に相談できる。</p>
+<p><span class="badge badge-negative">弱い所</span> 枕とマットレスは数分では分からず、店と家では寝具が違うので、家では合わなかったという声が多い。店や人によって勧める高さが違い、かえって迷うという声もある。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（3件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測（ロフテー枕工房・西川の売場など）<div class="fig-note">-（寝具専門店・百貨店の寝具売場。例: ロフテー株式会社、西川株式会社の売場）</div></td>
+<td>店頭で首のカーブの深さなどを測り、売場のベッドで何種類かの枕に寝てみて、高さ・素材を選ぶ。</td><td>買う前: 店頭での計測と、売場のベッドでの数分の試し寝。持ち帰った後の返品・調整は店ごとに違う（オーダー品は返品できない店がある）。</td><td>「洋服の試着のように、ベッドで“試し寝”をしていただいたのち、最終的にセミオーダーという形で『快眠枕』をご提供する流れになっています」<br>「ロフテー枕工房では枕の専門資格を持ったピローフィッター®が、お客様一人ひとりにあった枕をご提案いたします。」</td><td>-</td><td>寝具専門店／百貨店の寝具売場</td></tr><tr><td class="col-ctx-1">家具店・ショールームでのマットレスの試し寝<div class="fig-note">-（家具店・寝具店・メーカーのショールーム）</div></td>
+<td>店に展示されたマットレスに横になり、硬さや寝姿勢を確かめてから選ぶ。</td><td>買う前: 店頭・ショールーム・展示会での数分の試し寝。店員が寝姿勢を見て勧めることがある。持ち帰り後の確かめ方（返品・交換）は店ごとに違う。</td><td>-</td><td>-</td><td>家具店／寝具店／メーカーのショールーム・展示会</td></tr><tr><td class="col-ctx-1">オフィスチェアのショールーム・家具店での試座（例: オカムラ Chair isn&#x27;t）<div class="fig-note">株式会社オカムラ（Chair isn&#x27;t）ほか、家具店・メーカーのショールーム</div></td>
+<td>Chair isn&#x27;t（東京都千代田区紀尾井町）は、OKAMURA Lifestyle Store で売るチェア10種類以上を常設し、予約なしで座り比べられる。床材（フローリング・カーペット）や書斎・ゲーミングルームの場面を再現している。2026年1月から予約制で「オカムラチェアマスター」が座り方とチェア選びを助言する。気に入った物は OKAMURA Lifestyle Store で買う。営業時間11時〜19時、休館日は火・水・祝日（土日を除く）・年末年始。</td><td>買う前: 店で座り比べる。オカムラは「1～2分という短時間ではなく、30分程度座ってみることが重要」としている。買った後の返品・交換の条件は今回確かめていない。</td><td>「チェア選びでは「1～2分という短時間ではなく、30分程度座ってみることが重要」とし、じっくりと座り心地を体験できるという。」<br>「自宅での使用をイメージした空間で試用・体験が可能。」</td><td>-（試座の費用は確かめていない）</td><td>メーカーのショールーム・サロン／家具店</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（17件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v6">声の種類</label><select id="flt-v6" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（17件）</option><option value="sat" data-label="満足点">満足点（7件）</option><option value="dis" data-label="不満点">不満点（10件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測</td>
+<td><span class="badge badge-positive">満足点</span></td><td>専門家に相談でき、いろいろな枕を試せる</td><td class="box-quote">「日本橋の老舗、西川がいいですよ。 お店にいくと、専門家がアドバイスしてくれるほか、いろいろな枕を試すことができます。」</td><td>Yahoo!知恵袋（回答）</td></tr><tr data-kind="dis"><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測</td>
+<td><span class="badge badge-negative">不満点</span></td><td>数分試しただけでは分からなかった</td><td class="box-quote">「数分のお試しでは、よく分かりませんでした。高いと数万円しますし、数年使うものなので失敗したくないと思うと、迷ってしまいました。」</td><td>マイネ王 掲示板</td></tr><tr data-kind="dis"><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店によって勧められる高さが違い、かえって分からなくなった</td><td class="box-quote">「ロフティーでは1番低い枕を勧められたのに、今度はミディアムで少し困惑しました。」</td><td>マイネ王 掲示板</td></tr><tr data-kind="dis"><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測</td>
+<td><span class="badge badge-negative">不満点</span></td><td>何軒も回って試した結果、合う高さがかえって分からなくなった</td><td class="box-quote">「しかし、高さについてはどれが本当に良いのか、かえって分からなくなりました(^^;;」</td><td>マイネ王 掲示板</td></tr><tr data-kind="dis"><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店で丁度よかった枕が家では高すぎた</td><td class="box-quote">「３年前にまくらを買い替えた時、お店で試した時は丁度よく、下のマットレスも同じメーカーの為、相性はいいはずだと言われたのに、家で使ってみると高すぎて安眠出来ていません。」</td><td>Yahoo!知恵袋（2016年の質問）</td></tr><tr data-kind="dis"><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店でよい印象でも家では高さが合わない</td><td class="box-quote">「しかし、店でよい印象でも自宅で使ってみると高さが自分に合わない気がする。それも高価な買い物だった。」</td><td>Yahoo!知恵袋（2013年の質問）</td></tr><tr data-kind="dis"><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店で良くても数日寝ないと合うか分からない</td><td class="box-quote">「また、店頭で良いと思っても実際に数日寝てみないと本当に合っているのかどうかわかりません。」</td><td>Yahoo!知恵袋（2013年の質問）</td></tr><tr data-kind="dis"><td class="col-ctx-1">寝具専門店・百貨店の枕売場での試し寝と計測</td>
+<td><span class="badge badge-negative">不満点</span></td><td>測定して設定してもらっても、家で寝ると違和感がある</td><td class="box-quote">「ただ、これでも実際に家で寝てみると違和感がありますね。」</td><td>Yahoo!知恵袋（2020年の回答。店舗で背面の形を装置で測って設定してもらった話）</td></tr><tr data-kind="dis"><td class="col-ctx-1">家具店・ショールームでのマットレスの試し寝</td>
+<td><span class="badge badge-negative">不満点</span></td><td>ショールームではよかったのに、買って寝ると眠れない</td><td class="box-quote">「ショールームで寝たときは適度な硬さでよいとおもったのですが、いざ買って寝たところ、とにもかくにもねれません。」</td><td>Yahoo!知恵袋（2012年の質問）</td></tr><tr data-kind="dis"><td class="col-ctx-1">家具店・ショールームでのマットレスの試し寝</td>
+<td><span class="badge badge-negative">不満点</span></td><td>数分試しただけでは分からない</td><td class="box-quote">「腰痛があるのでマットレスを変えようと、展示会で試しましたが、数分試しただけでは正直分からないです」</td><td>Yahoo!知恵袋（2022年の質問）</td></tr><tr data-kind="dis"><td class="col-ctx-1">家具店・ショールームでのマットレスの試し寝</td>
+<td><span class="badge badge-negative">不満点</span></td><td>何度試しても、店員は毎回正しい寝姿勢と言うだけで判断できない</td><td class="box-quote">「各ショールームや家具店で複数回同じ商品を試していますが、毎回店員さんには正しい寝姿勢ですと言われ、もうよくわかりません。」</td><td>Yahoo!知恵袋（2019年の質問）</td></tr><tr data-kind="sat"><td class="col-ctx-1">オフィスチェアのショールーム・家具店での試座</td>
+<td><span class="badge badge-positive">満足点</span></td><td>店で試座してサイズを選び、ちょうどよかった</td><td class="box-quote">「162cm 50kg。店舗で試座してAタイプを選びました。サイズはちょうどいいです。」</td><td>楽天 オフィスチェア販売店のアーロンチェアのレビュー ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">オフィスチェアのショールーム・家具店での試座</td>
+<td><span class="badge badge-positive">満足点</span></td><td>ショールームで試したとおりの座り心地だった</td><td class="box-quote">「事前にショールームで試したとおり座り心地は良いです。」</td><td>楽天 オフィスチェア販売店のアーロンチェアのレビュー ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">オフィスチェアのショールーム・家具店での試座</td>
+<td><span class="badge badge-positive">満足点</span></td><td>色々な店で試座していたので思っていたとおりだった</td><td class="box-quote">「事前に色んなお店で試座してましたので、思っていた通りの商品です。」</td><td>楽天 オフィスチェア販売店のアーロンチェアのレビュー ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">オフィスチェアのショールーム・家具店での試座</td>
+<td><span class="badge badge-positive">満足点</span></td><td>試座でサイズの窮屈さに気づき、上のサイズを選べた</td><td class="box-quote">「Bサイズに試座して考えた結果、 Cサイズを選択しました。Bサイズだとお尻と太ももが少し窮屈だったため長時間使用だと 痛くなるかもと考えCサイズを選択、176cm、86kg体型ですが問題なかったです。」</td><td>楽天 オフィスチェア販売店のアーロンチェアのレビュー ★4</td></tr><tr data-kind="sat"><td class="col-ctx-1">オフィスチェアのショールーム・家具店での試座</td>
+<td><span class="badge badge-positive">満足点</span></td><td>試座で操作も教わり、届いてから自分で調整できた</td><td class="box-quote">「事前に某家具屋さんで試座して操作方法も教わっていたため、サイズ感は予想通り、操作も取扱説明書を見ただけで自分用に調整することができました。」</td><td>楽天 オフィスチェア販売店のアーロンチェアのレビュー ★5</td></tr><tr data-kind="sat"><td class="col-ctx-1">オフィスチェアのショールーム・家具店での試座</td>
+<td><span class="badge badge-positive">満足点</span></td><td>座り比べて合わない椅子を外せた</td><td class="box-quote">「ハーマンミラーのセイルチェアは、デザインが一番気にいってましたが、実際座ってみると、背中の反りが全く合わず即断念。」</td><td>楽天 オフィスチェア販売店のアーロンチェアのレビュー ★4</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>寝具専門店・百貨店の枕売場での試し寝と計測：「枕の相談に乗ってくれて、枕の「試し寝」がある程度の期間できるようなシステムはないでしょうか。」（Yahoo!知恵袋（2013年の質問））</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：「選んだ枕が自分に合ってるかは、1週間くらい使ってみないと判らないかも。でも失敗したくないですよね。それなりの金額するし。」（マイネ王 掲示板（返信））</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：「どの高さが良いのか、今一つ分かりません（枕を試しすぎて、感覚が麻痺しているのかもしれません）。」（マイネ王 掲示板）</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：「横向きで試しているうちに眠くなったとお店の方に伝えると、「枕が合っている証拠ですよ」などと言われました。後から考えると、仰向けで寝ると、少し首にシワが寄るような気もしましたが気のせいかもしれません。」（マイネ王 掲示板）</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：「店舗で試してよくても、店のベッドマットと家の布団では違うので」（Yahoo!知恵袋（2024年の質問））</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：「売り場で試し寝をして良くても、自宅の寝具とは違いますから。。」（Yahoo!知恵袋（2020年の回答））</li><li>オフィスチェアのショールーム・家具店での試座：「アーロンチェアのことは以前から聞いていたのですが、置いてあった近所の文房具店で座ってみてあまりピンとこなかったので、その時は同じくらいのお値段の、座り心地の良い高級なリクライニングチェアを買いました。ところが先日長時間書きものをしたところ腰が痛くなってしまい」（楽天 オフィスチェア販売店のアーロンチェアのレビュー ★5）</li><li>オフィスチェアのショールーム・家具店での試座：「店舗で試座できるかたは、値段の高い買い物になるので、試座されてから購入した方が良いと思われます。」（楽天 オフィスチェア販売店のアーロンチェアのレビュー ★4）</li><li>オフィスチェアのショールーム・家具店での試座：「試座できなかったのでBサイズと迷いましたが」（楽天 オフィスチェア販売店のアーロンチェアのレビュー ★5）</li></ul><h4>出典</h4><ul><li>寝具専門店・百貨店の枕売場での試し寝と計測：https://king.mineo.jp/reports/286514</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：https://www.eloan.co.jp/times/donano/11/</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：https://lofty.co.jp/pages/shop</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14100593289</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13156194903</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12106451222</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11233602131</li><li>寝具専門店・百貨店の枕売場での試し寝と計測：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11299497786</li><li>家具店・ショールームでのマットレスの試し寝：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1092835140</li><li>家具店・ショールームでのマットレスの試し寝：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12259772612</li><li>家具店・ショールームでのマットレスの試し寝：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10212658450</li><li>オフィスチェアのショールーム・家具店での試座：https://www.watch.impress.co.jp/docs/news/2061911.html</li><li>オフィスチェアのショールーム・家具店での試座：https://review.rakuten.co.jp/item/1/213411_10009294/1.1/</li><li>オフィスチェアのショールーム・家具店での試座：https://review.rakuten.co.jp/item/1/213411_10009296/1.1/</li><li>オフィスチェアのショールーム・家具店での試座：https://review.rakuten.co.jp/item/1/213411_10009291/1.1/</li><li>オフィスチェアのショールーム・家具店での試座：https://review.rakuten.co.jp/item/1/213411_10009311/1.1/</li></ul></details>
+</div><div class="def-card" id="opt-7" data-opt="7">
+<h3>7. 家具のレンタルとサブスク <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> CLAS は最低利用期間なしで借り、合わなければ返して別の物に替えられる。椅子を借りて比べ、合う物を選べたという声がある。flect では、借りて座り心地を確かめてから買い取った声がある。</p>
+<p><span class="badge badge-negative">弱い所</span> subsclife は24か月契約で、途中でやめると残りの月数分を払う（「たんなるローン」という声）。flect も最低3か月分はかかる。CLAS は使える地域が限られ、返却の集荷が10日以上先になるという声がある。寝具を借りて試した人の声は見つからなかった。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（3件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">CLAS（クラス）<div class="fig-note">株式会社クラス</div></td>
+<td>家具・家電を月額でレンタルするサービス。チェア・ベッドなども扱う。最低利用期間のない「いつでも返せるプラン」（2024年3月27日開始）と、使っている商品をあとから購入へ切り替えられる仕組み（2024年7月β版、2025年正式リリース）がある。</td><td>「いつでも返せるプラン」は最低利用期間なし（2024年3月の発表）。発表時は届ける時も返す時も配送手数料なしとされたが、moov 記事が引く公式FAQでは注文時の配送手数料と解約時のお戻し配送手数料がかかるとあり、現在の条件は公式ページを取得できず未確認。「あとから購入」は商品到着後最短8日目以降に購入へ切り替えでき、支払ったレンタル料は購入価格から差し引かれる。掲載商品の約8割が対応（一部対象外）。購入できる商品は中古が多く、新品は指定できない（2024年の報道）。返却日の指定は1週間以上先からで、時間指定は1品ごとに1,650円（利用者の投稿）。対象エリアは東京都・神奈川県・埼玉県・千葉県・大阪府・京都府・兵庫県（一部提供外の地域あり。moov 記事の時点の公式FAQ）。「あとから購入」の人気カテゴリー（2024年7月〜2025年3月）は1位掃除機、2位チェア、3位ベッド。</td><td>「あとから購入β　スタートキャンペーン」</td><td>月額は商品ごとに異なり、公式ページが取得できず未確認（-）。利用者の投稿の例: 「1ヶ月デスク&amp;ゲーミングチェア借りて4000円以下…」。返却の時間指定 1品ごとに1,650円（利用者の投稿）</td><td>公式EC（clas.style）</td></tr><tr><td class="col-ctx-1">subsclife（サブスクライフ）<div class="fig-note">株式会社サブスクライフ（subsclife by TOKYOROOMS）</div></td>
+<td>家具・家電・インテリアを24ヶ月のサブスク契約か一括購入で選べるサービス。中古品・アウトレット品と書いていないものは、サブスクでも新品が届く。ベッド・寝具のカテゴリにシングルマットレス・クイーンサイズマットレス、チェアのカテゴリもある。</td><td>サブスクの利用期間は24ヶ月。月額は購入金額（商品定価）に引渡諸経費を加えた総額を24分割した金額。24ヶ月に満たずにやめる時は残りの契約月数分の利用料金を払う。満了後は追加費用なしで購入か返却を選べ、満了月の前月末までに返却手続きがないと自動的に購入に切り替わり、切り替わった後の返却は受け付けない。依頼文の「3ヶ月から」に当たる条件は、2026-12-01 時点の公式の利用ガイドには見当たらなかった。</td><td>「少し背伸びをする憧れの名作はサブスクで気軽に、長く愛用したいものは一括購入で。」<br>「中古品・アウトレット品と記載がないものは、サブスクでも新品をお届け。」<br>「契約満了後はそのまま購入か返却を選択できます」</td><td>月額＝（商品定価＋引渡諸経費）÷24（2026-12-01 公式の利用ガイド）。商品ごとの金額は -</td><td>公式EC（subsclife.com）</td></tr><tr><td class="col-ctx-1">flect（フレクト）<div class="fig-note">株式会社ディノス・セシール（ディノス）</div></td>
+<td>ディノスで販売中の新品の家具・家電を月額でレンタルし、使いながら購入を検討できるサービス。チェア（ワークチェア・ゲーミングチェアなど）、ベッド、マットレス（例: 3つ折りポケットコイルマットレス 両面仕様 シングル）を扱う。最大24か月で、満期で気に入れば追加料金なしで自分の物になる。</td><td>最低利用期間は3か月（返却には申し出月の月額＋2か月分の月額がかかるため、最低でも3か月分を払う）。3〜24か月の間に買取か返却を選べる。途中で買い取る時は、24か月分の月額から払い済みの月額を引いた額を一括で払う。途中で返す時は、申し出月の翌月から2か月分の月額と、お届け時と同額の配送料（返却送料）がかかる。返却時の梱包は不要。公式FAQに「flectはあくまで、購入前提の商品をお試しでレンタルいただくサービスです。短期間利用を前提としたご注文はお受けいたしかねます。」とある。対象地域は沖縄県・島しょ部を除く46都道府県。</td><td>「初期費用を抑えて、新品の家具・家電を気軽にレンタル。最大24ヶ月利用OK、期間終了後はそのままあなたのものに。」<br>「24か月の満期時に気にいれば「追加料金不要」であなたのものに。」<br>「返却時の梱包は必要ございませんのでご安心ください。」</td><td>3つ折りポケットコイルマットレス 両面仕様 シングル 月額700円（ランキング表示）、配送料 880円〜15,000円（大きさによる。地域により＋1,100円・＋2,200円）（2026-12-01 公式）</td><td>公式EC（dinos.co.jp/flect）</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（24件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v7">声の種類</label><select id="flt-v7" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（24件）</option><option value="sat" data-label="満足点">満足点（14件）</option><option value="dis" data-label="不満点">不満点（10件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-positive">満足点</span></td><td>返却の手続きが簡単で、回収も手早い</td><td class="box-quote">「CLASで借りた4人用の大きめダイニングテーブルを返却したのですが、手続きも簡単で当日の手際もとても良くて10分もかからず分解して出ていかれました。ちょっと感動。」</td><td>X（moov 記事に掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-positive">満足点</span></td><td>チェアを借りて返すのが簡単</td><td class="box-quote">「レンタルも返却も簡単」</td><td>X ユート 2022年9月1日（アーロンチェアを1か月レンタル。moov 記事に掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-positive">満足点</span></td><td>チェアを自宅で試して比べたことで、自分に合う物を選べた</td><td class="box-quote">「試用したことによってよりマッチした製品を選択することができた」</td><td>ITmedia NEWS 2022年9月（筆者がCLASでチェアを約1カ月半試用）</td></tr><tr data-kind="sat"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-positive">満足点</span></td><td>合わないと分かった時に、期間を待たずに返して別の物に替えられた</td><td class="box-quote">「このように前倒しでの返却も可能なのは、CLASのメリットの1つ。」</td><td>ITmedia NEWS 2022年9月</td></tr><tr data-kind="sat"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-positive">満足点</span></td><td>借りて座り心地を確かめてから購入を決めた</td><td class="box-quote">「この椅子は座り心地良く🥰インテリアともマッチするので」</td><td>X リボンきゃらめる 2022年4月1日（イトーキの椅子を1か月借りて購入を決めた投稿。moov 記事に掲載）</td></tr><tr data-kind="sat"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-positive">満足点</span></td><td>チェアを1か月安く借りられた</td><td class="box-quote">「1ヶ月デスク&amp;ゲーミングチェア借りて4000円以下…」</td><td>X 2022年10月3日（moov 記事に掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-negative">不満点</span></td><td>返却の集荷日が10日以上先になる</td><td class="box-quote">「clas返却依頼出したけど最短が10日以上先の集荷日なんね」</td><td>X（moov 記事に掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-negative">不満点</span></td><td>返却の時間指定が1品ごとに有料</td><td class="box-quote">「時間指定料金は集荷ごとでなく、1品ごとに1650円かかります。」</td><td>X（moov 記事に掲載）</td></tr><tr data-kind="dis"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-negative">不満点</span></td><td>試せるチェアの種類が限られる</td><td class="box-quote">「国内の著名メーカーのオフィスチェアを何十種類も取り揃えているわけではない」</td><td>ITmedia NEWS 2022年9月</td></tr><tr data-kind="dis"><td class="col-ctx-1">CLAS</td>
+<td><span class="badge badge-negative">不満点</span></td><td>住んでいる地域で借りられない</td><td class="box-quote">「レンタルしようと思ったが、対応エリア外だった」</td><td>moov 記事の口コミのまとめ文</td></tr><tr data-kind="sat"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-positive">満足点</span></td><td>店で見た印象と部屋に置いた印象の違いを、置いて確かめられる</td><td class="box-quote">「お店で見た印象と自分の部屋に置いた印象が若干違って失敗したということもあったのですが、このサービスは試しに部屋に置けるというところがいいと思います」</td><td>みん評 ★4（2019）</td></tr><tr data-kind="sat"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-positive">満足点</span></td><td>じっくり試してから買い取れる</td><td class="box-quote">「じっくりと試すことができ、自分の好きなものに巡り会えたので大満足です」</td><td>みん評 ★4（2019）</td></tr><tr data-kind="sat"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-positive">満足点</span></td><td>初期費用のかかる買い物のギャンブル感がなくなる</td><td class="box-quote">「家電や家具は実際に使ってみないと分からない部分が大きいのに初期費用がかかる、というギャンブルのようなところが解消できる」</td><td>みん評 ★5（2019）</td></tr><tr data-kind="dis"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-negative">不満点</span></td><td>途中でやめると残りの利用料が手数料になり、結局商品代金を払う</td><td class="box-quote">「中途解約には手数料が発生しますが、残りの利用料が手数料になります」</td><td>みん評 ★1（2021）</td></tr><tr data-kind="dis"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-negative">不満点</span></td><td>試して合わなくても実質は購入と同じでレンタルの意味がない</td><td class="box-quote">「たんなるローンを組まされていただけでした」</td><td>みん評 ★1（2021）</td></tr><tr data-kind="dis"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-negative">不満点</span></td><td>届いたら自分で組み立てる必要があった</td><td class="box-quote">「組立と知ってたら契約しなかった」</td><td>みん評 ★1（2021）</td></tr><tr data-kind="dis"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-negative">不満点</span></td><td>審査書類のやり取りと発送に時間がかかり、届くまで1ヶ月</td><td class="box-quote">「結局来るまでに1ヶ月かかりました」</td><td>みん評 ★1（2024）</td></tr><tr data-kind="dis"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-negative">不満点</span></td><td>問い合わせがメールだけで電話がない</td><td class="box-quote">「カスタマーサービスもメールだけで電話番号もなし」</td><td>みん評 ★1（2024）</td></tr><tr data-kind="dis"><td class="col-ctx-1">subsclife</td>
+<td><span class="badge badge-negative">不満点</span></td><td>申し込み後の審査で一方的に取り消された</td><td class="box-quote">「弊社の基準がどうとかで突然すべてのレンタル品を解除された」</td><td>みん評 ★1（2022）</td></tr><tr data-kind="sat"><td class="col-ctx-1">flect</td>
+<td><span class="badge badge-positive">満足点</span></td><td>大きな家具を買う決断を、レンタル期間で軽くできた</td><td class="box-quote">「大型の家具を購入するのには決断力を要するものですが、レンタル期間があることで、気軽に取り入れられたように思います」</td><td>みん評 ★4（2023）</td></tr><tr data-kind="sat"><td class="col-ctx-1">flect</td>
+<td><span class="badge badge-positive">満足点</span></td><td>期間中に座り心地を確かめてから買えた</td><td class="box-quote">「レンタル期間を通して、実際にソファーを使用して座り心地を確かめることができ」</td><td>みん評 ★4（2023）</td></tr><tr data-kind="sat"><td class="col-ctx-1">flect</td>
+<td><span class="badge badge-positive">満足点</span></td><td>買う前に使い心地を確かめ、そのまま買い取れた</td><td class="box-quote">「家具を購入する前に、使い心地を確かめたかったのでレンタルサービスを利用してみました」</td><td>みん評 ★5（2022）</td></tr><tr data-kind="sat"><td class="col-ctx-1">flect</td>
+<td><span class="badge badge-positive">満足点</span></td><td>組み立て済みで届く</td><td class="box-quote">「予め組み上がった状態で届けてもらえた点も、ありがたかったです」</td><td>みん評 ★4（2023）</td></tr><tr data-kind="sat"><td class="col-ctx-1">flect</td>
+<td><span class="badge badge-positive">満足点</span></td><td>途中でやめる時の手数料が高くなく、新品・組み立て付き</td><td class="box-quote">「中途解約の際に手数料はかかるもののそんなに高く無く、しかも新品が届くし組立もやってくれた」</td><td>みん評 subsclife の口コミ内の flect への言及（★1・2021）</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>CLAS：「結構よかった。」（X mochiko 2022年6月5日（CLASでエルゴヒューマンのチェアを借りた投稿。moov 記事に掲載））</li><li>CLAS：「しばらく試用した結果、やはり筆者の座り方には合わないと判断。」（ITmedia NEWS 2022年9月（CLASで借りたアーロンチェア リマスタードについて））</li><li>CLAS：「筆者の体格的にはエルゴヒューマンのほうが明らかに座りやすいと感じたことから、最終的にこちらを購入することにした。」（ITmedia NEWS 2022年9月）</li><li>CLAS：「1カ月を待つことなく、約3週間でエルゴヒューマンへの交換を申し込んだ。」（ITmedia NEWS 2022年9月）</li><li>CLAS：「よい家具を使いたいが、初期費用を抑えたい人におすすめ」（moov 記事の口コミのまとめ文）</li><li>subsclife：「購入させるならレンタルと名乗らないで欲しいです」（みん評 ★1（2021））</li></ul><h4>出典</h4><ul><li>CLAS：https://moov.ooo/article/64e152dff43edf66a7c659b4</li><li>CLAS：https://moov.ooo/article/649244b454da60087da133b8</li><li>CLAS：https://www.itmedia.co.jp/news/article/2209/24/1220924041/4</li><li>CLAS：https://www.itmedia.co.jp/news/article/2209/24/1220924041/5</li><li>CLAS：https://internet.watch.impress.co.jp/docs/news/1606841.html</li><li>CLAS：https://www.commercepick.com/archives/64692</li><li>CLAS：https://www.nikkan.co.jp/releases/view/171610</li><li>subsclife：https://subsclife.com/</li><li>subsclife：https://subsclife.com/feature/25110601</li><li>flect：https://www.dinos.co.jp/flect/</li><li>flect：https://www.dinos.co.jp/flect/guide_s/</li><li>flect：https://ecnomikata.com/ecnews/29232/</li><li>subsclife：みん評 https://minhyo.jp/subsclife（平均2.73・14件、1ページ目10件を取得）（ブラウザで補った）</li><li>flect：みん評 https://minhyo.jp/flect（4件・全件取得。subsclife の口コミ内の flect への言及1件を含む）（ブラウザで補った）</li></ul><h4>取れなかったページ</h4><ul><li>CLAS：https://clas.style/（現在の料金プラン・配送手数料・対象エリア・マットレスと寝具の扱い（ページが JavaScript で描画され、本文が取れなかった））</li><li>CLAS：https://minhyo.jp/clas（みん評の口コミ本文と★（403で弾かれた））</li><li>subsclife：https://subsclife.relationfaq.jp/（返却時の汚れ・傷の扱い、マットレスの返却条件（今回は開いていない））</li><li>flect：https://my-best.com/products/495161（マイベストの検証結果と利用者の声（404））</li></ul></details>
+</div><div class="def-card" id="opt-8" data-opt="8">
+<h3>8. 試すことと買うことをつないだプログラム <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 届いてから30日以内なら、どんな理由でも返せる。送料は無料で梱包も要らず、汚れや傷があっても返せる。LINE でマットレスの診断と相談ができる。</p>
+<p><span class="badge badge-negative">弱い所</span> 返す時は返品手数料24,800円がかかる。始まった時（2025年8月）の、8,980円で30日試す形から変わっている。利用者の声は見つからなかった。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（1件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">nicesleep（CLAS の「30days」第一弾）<div class="fig-note">株式会社クラス</div></td>
+<td>マットレスを購入し、届いてから30日間は自宅で確かめて返品できる専門店。取り扱いはカリモク・フランスベッド・ZINUS のマットレス。新品のみを届け、中古品・展示品・他の客が返品した商品は届けない。</td><td>2026-12-01 時点（公式FAQ）: 届いてから30日以内なら、どのような理由でも返品でき、汚れや傷があっても対象。返品手数料は一律24,800円（税込）で、商品代金は全額返金。お届け・返品の送料は無料、返品時の梱包は不要。注文から24時間を過ぎたキャンセルも返品扱いで24,800円。LINE のマットレス診断と、専属コンシェルジュへのメール・電話相談（平日10:00〜18:00）がある。配送は全国（離島を除く）。開始時（2025年8月7日発表・8月29日開始）: 30日間のお試しが8,980円（税込）で、気に入ったら残価（販売価格−8,980円）を払ってそのまま使い続け、合わなければ引き渡しから30日以内の申請で返品（返品送料無料・梱包不要）。対象は ZINUS の最上級ラインの4サイズ。返品された商品はリペア・クリーニングのうえ CLAS のレンタル・サブスク品として再利用する。</td><td>「「試せる」「返せる」マットレス専門店です。」<br>「nicesleepは【お届けから30日間返品可能】な、あなたに最も合うマットレスが購入できるサービスです。」<br>「「自分の身体に合うか」「よく眠れるか」などを、30日間ご自宅でじっくり確認いただけます。」<br>「『いいもの』から『合うもの』を選ぶ」</td><td>カリモク Mofmo マットレス 80,300円〜、フランスベッド TW-010 58,300円〜、TW-100 69,300円〜、TW-200 羊毛入り 91,300円〜、ZINUS Green Tea Luxe S 59,800円〜、Ultima Luxe S 79,800円〜、Cloud Luxe S 89,800円〜。返品手数料 24,800円（税込）（2026-12-01 公式）。開始時のお試し料金 30日8,980円（税込・2025年8月7日の発表）</td><td>公式EC（nicesleep.jp）</td></tr></tbody></table></div></div></div>
+<p class="prose">使った人の満足点と不満点は、今回の調べでは見つかりませんでした（下の「まだ集まっていない声」に載せています）。</p>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>出典</h4><ul><li>nicesleep：https://nicesleep.jp/</li><li>nicesleep：https://nicesleep.jp/faq</li><li>nicesleep：https://netshop.impress.co.jp/index%2Ephp/r/prtimes/items/000000263.000033987</li><li>nicesleep：https://thebridge.jp/2025/08/beyond-trial-experience-furniture-subscription-clas-30-day-return-policy</li></ul><h4>取れなかったページ</h4><ul><li>nicesleep：-（nicesleep を使った人・返品した人の声（Web 検索で見つからず。公式サイトにも利用者の声の掲載なし））</li></ul></details>
+</div><div class="def-card" id="opt-9" data-opt="9">
+<h3>9. 寝具店や百貨店の計測サービス <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> ロフテーの計測キットなら、店に行かずに自宅で測れる。FIT LABO は買った後10年間、高さの調節が無料。</p>
+<p><span class="badge badge-negative">弱い所</span> 計測キットの物差しは紙で、測っても合っているか分からない・高さは3種類から選ぶだけ、という不満がある。店で測っても家では違うという声は、ここでも出ている。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（3件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">ロフテー 枕カウンセリング（ピローフィッター）と枕ギフト（自宅計測キット）<div class="fig-note">株式会社ロフテー（エアウィーヴグループ）</div></td>
+<td>全国の百貨店などの売り場とロフテー本店（完全予約制）で、ピローフィッターが首のカーブを測り、実際にベッドで寝比べながら店内在庫の枕から選ぶ（カウンセリングは平均約30分・第三者記事）。枕ギフトは、首のカーブを測るスケールなどの計測キットが届き、自宅で測って高さ（低・中・高）と感触を選んで注文する。注文から到着まで約2週間（検索結果に出た高島屋の掲載）。</td><td>店舗では寝比べてから選ぶ。公式オンラインショップで買った枕・抱き枕は、商品到着後30日間は使った後でも返品できる（公式オンライン限定。店舗や公式以外のサイトで買った物は対象外。返品は1人1回・1点まで。返送料は客の負担。返金は商品代金のみ）。枕ギフトの箱は8日以内・未開封のみ返品でき、開封すると返品できない。ギフトで注文した枕は30日間の保証の対象（楽天のロフテー店の会社概要ページ）。</td><td>「全国の百貨店でピローフィッターが ぴったりな枕選びをサポートします」<br>「枕カウンセリング ロフテー本店 完全予約制」<br>「お客様の睡眠環境やお悩みごとを丁寧にカウンセリングいたします。」<br>「実際にベッドで枕を体感いただきながら、数ある枕の中からお客様にあった枕をご提案いたします。」</td><td>枕ギフト シングル 16,500円（税込・高島屋オンラインストアの掲載を検索結果で確認 2026-12-01。公式ページは403で確かめられず）／ペア 依頼文の値は33,000円だが、公式ページが403で確かめられず／9セルピロー 44,000円（るるぶ&amp;moreの記事の値。記事の日付と税込かは不明）／ふるさと納税（兵庫県西脇市）の自宅計測キットは寄附55,000円（ふるなび 2026-12-01）</td><td>百貨店などの売り場（全国60か所以上・公式）／ロフテー本店／公式オンラインショップ／楽天／高島屋オンラインストア／ふるさと納税（ふるなび）</td></tr><tr><td class="col-ctx-1">FIT LABO（フィットラボ）オーダーメイドまくら<div class="fig-note">西川株式会社</div></td>
+<td>快眠マイスターが体のラインを2方向から測り、仰向き寝と横向き寝のどちらにも合う高さに調節して作るオーダーメイドまくら。</td><td>買った後10年間、高さ調節が無料（公式の価格・仕様ページ）。店舗で作った枕に寝ながら再調整できる（みん評の説明）。返品の条件は公式ページで確かめられなかった。</td><td>「あなたの寝姿勢を10年間サポートいたします。」<br>「測定データから計算された、一人ひとりに心地よいまくらの高さに。」<br>「快眠マイスターが調整する5mmの差をご体感ください。」</td><td>税込 44,000円（本体 40,000円・2026-12-01 公式の価格・仕様ページ）</td><td>FIT LABO 取扱店舗（百貨店・寝具店）</td></tr><tr><td class="col-ctx-1">店舗で計測して作るオーダー枕（店名を特定できない声）<div class="fig-note">-</div></td>
+<td>寝具店・百貨店で高さを測って作るオーダー枕全般についての声。</td><td>-</td><td>-</td><td>-</td><td>-</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（12件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v9">声の種類</label><select id="flt-v9" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（12件）</option><option value="sat" data-label="満足点">満足点（3件）</option><option value="dis" data-label="不満点">不満点（9件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">ロフテー 枕カウンセリング</td>
+<td><span class="badge badge-positive">満足点</span></td><td>1対1で相談しながら選べる</td><td class="box-quote">「1対1でゆっくりと話しながら枕を選んでいくことができます」</td><td>るるぶ&amp;more 体験記事（筆者）</td></tr><tr data-kind="sat"><td class="col-ctx-1">ロフテー 枕カウンセリング</td>
+<td><span class="badge badge-positive">満足点</span></td><td>店で寝てみて心地よさが分かる</td><td class="box-quote">「実際に寝てみると、心地よさを体感できます。」</td><td>るるぶ&amp;more 体験記事（筆者）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー 枕カウンセリング</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店での計測が首の深さを測って種類を選ぶだけだった</td><td class="box-quote">「首の深さを測っていただき、種類を選ぶのみでした」</td><td>みん評（横浜高島屋店での体験。検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー 枕カウンセリング</td>
+<td><span class="badge badge-negative">不満点</span></td><td>自宅で家族に測ってもらっても、合っているか分からない</td><td class="box-quote">「夫に計測してもらいましたが、本当にこれでいいのかわからないな、と」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー 枕カウンセリング</td>
+<td><span class="badge badge-negative">不満点</span></td><td>計測キットの物差しが紙で頼りない</td><td class="box-quote">「測定の物差しが紙でペラペラなので」</td><td>ふるなび レビュー（2024年10月29日）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー 枕カウンセリング</td>
+<td><span class="badge badge-negative">不満点</span></td><td>自宅計測でも高さは3種類から選ぶだけ</td><td class="box-quote">「基本的には高い、普通、低いの3種類になるので、おまけ程度かと思います。」</td><td>ふるなび レビュー（2022年12月27日）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー 枕カウンセリング</td>
+<td><span class="badge badge-negative">不満点</span></td><td>半年で厚みがなくなった</td><td class="box-quote">「半年の使用で厚みがなくなってしまいました。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ロフテー 枕カウンセリング</td>
+<td><span class="badge badge-negative">不満点</span></td><td>寿命が短くアフターケアが悪い</td><td class="box-quote">「寿命が短く、アフターケアも悪い。」</td><td>みん評（検索結果に出た本文の抜粋。★は確かめられず）</td></tr><tr data-kind="sat"><td class="col-ctx-1">店舗で計測して作るオーダー枕</td>
+<td><span class="badge badge-positive">満足点</span></td><td>よく眠れ、へたったら無料で調整してもらえる</td><td class="box-quote">「個人的にはオーダー枕の方が良く眠れます。 ヘタって来たら無料で調整もしてくれます。」</td><td>Yahoo!知恵袋 回答</td></tr><tr data-kind="dis"><td class="col-ctx-1">店舗で計測して作るオーダー枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>測って作っても寝心地が悪く、何度も店へ行くのが面倒</td><td class="box-quote">「高さをきちんと測って作ってもらいましたが、なんとなく寝心地が悪く、何度でも高さを調整してもらえますが、合わないと思う度に何度も行くのはかなり面倒です。」</td><td>Yahoo!知恵袋 回答</td></tr><tr data-kind="dis"><td class="col-ctx-1">店舗で計測して作るオーダー枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>店で測った高さが家のマットレスでは変わる</td><td class="box-quote">「まず、最適な枕の高さ測定すると言ってますが、結局マットレスの硬さで全然変わります。店舗で測った高さがそのまま家で同じ、ということにはなりません。」</td><td>Yahoo!知恵袋 回答</td></tr><tr data-kind="dis"><td class="col-ctx-1">店舗で計測して作るオーダー枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>無料調整は高額なマットレスを買わせる入り口に見える</td><td class="box-quote">「オーダー枕の高さ調整は何回でも来ていいというサービスは一見、それなら高額でも安いと思ってしまいがちですが、そのサービスを入り口にお店のファンにさせて高額なマットレスなども欲しくなるように仕向ける販売手口なのかなと思います。」</td><td>Yahoo!知恵袋 回答</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>ロフテー 枕カウンセリング：「オンラインでのオーダー枕ということで、少し心配だったがまずは封筒が送られてきて、同封されているものさしのようなもので、首の形を計り返送する形だった。」（ふるなび レビュー）</li><li>ロフテー 枕カウンセリング：「首の高さを測れる定規のようなものも同封されておりました。」（ふるなび レビュー（2021年12月01日））</li><li>ロフテー 枕カウンセリング：「普段自分が使っている枕とは違いすぎてびっくり。」（るるぶ&amp;more 体験記事（筆者））</li><li>ロフテー 枕カウンセリング：「自宅の布団やマットレスの上で採寸するのはレアなケースです。」（ロフテー公式コラム（オーダーメイド枕のデメリット））</li><li>ロフテー 枕カウンセリング：「普段寝ている自宅の布団やマットレスと、採寸する場所のマットレスとでは、かたさや弾力性が異なります。」（ロフテー公式コラム（オーダーメイド枕のデメリット））</li><li>店舗で計測して作るオーダー枕：「口コミサイトを見ていると、3万円～4万円する枕を買ったらその後に今度は何十万円もするマットを買わされたとか、さらにはもっと高い羽毛布団を買わされたとか、いい話を聞きません。」（Yahoo!知恵袋 質問）</li><li>店舗で計測して作るオーダー枕：「仕事柄、患者さまから枕の話題は頻繁に耳にしますが、オーダー枕で良かったという話を聞いたことがありません。むしろ、オーダーものはハズレという方が多いくらいです。」（Yahoo!知恵袋 回答（鍼灸マッサージ師））</li><li>店舗で計測して作るオーダー枕：「いろいろ試してみて、自分に合ったものを実際に使って見つけるしかありません。」（Yahoo!知恵袋 回答（鍼灸マッサージ師））</li><li>店舗で計測して作るオーダー枕：「寝姿勢は枕とマットレス2つ揃って効果を発揮します。」（Yahoo!知恵袋 回答（寝具メーカー勤務））</li></ul><h4>出典</h4><ul><li>ロフテー 枕カウンセリング：https://lofty.co.jp/</li><li>ロフテー 枕カウンセリング：https://lofty.co.jp/pages/shop_detail/head-shop</li><li>ロフテー 枕カウンセリング：https://lofty.co.jp/blogs/column/column_sleep_order_demerit</li><li>ロフテー 枕カウンセリング：https://www.rakuten.co.jp/lofty/info.html</li><li>ロフテー 枕カウンセリング：https://rurubu.jp/andmore/article/20518</li><li>ロフテー 枕カウンセリング：https://furunavi.jp/review_list.aspx?pid=193566</li><li>ロフテー 枕カウンセリング：https://www.takashimaya.co.jp/shopping/gift/kekkonuchiiwai/1000004351/0500004923</li><li>ロフテー 枕カウンセリング：https://minhyo.jp/lofty</li><li>FIT LABO：https://www.fit-labo.com/lineup/ordermade/pillow/price/</li><li>FIT LABO：https://www.fit-labo.com/lineup/ordermade/pillow/</li><li>FIT LABO：https://minhyo.jp/fit-labo</li><li>店舗で計測して作るオーダー枕：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13237648548</li></ul><h4>取れなかったページ</h4><ul><li>ロフテー 枕カウンセリング：https://lofty.co.jp/products/gift（枕ギフト（計測キット）のシングル・ペアの公式価格、中身、流れ、訴求の言葉（429のあと403で弾かれた））</li><li>ロフテー 枕カウンセリング：https://minhyo.jp/lofty（みん評の口コミ本文と★の数（403。引用は検索結果に出た本文の抜粋のみ））</li><li>ロフテー 枕カウンセリング：https://www.takashimaya.co.jp/shopping/gift/kekkonuchiiwai/1000004351/0500004923（枕ギフトの商品説明と価格（取得の時間切れ・ページ本体には商品が出なかった））</li><li>ロフテー 枕カウンセリング：https://furunavi.jp/review_list.aspx?pid=193566（19件のレビューの全文と1件ごとの★（★がページの文に出なかった））</li><li>FIT LABO：https://minhyo.jp/fit-labo（みん評の口コミ7件（総合2.72）の本文と★（403。検索結果にも本文の抜粋が出なかったため、声は載せていない））</li><li>FIT LABO：https://minhyo.jp/toukyounisikawa-makura（東京西川 オーダーメイドピローの口コミ25件の本文と★（403））</li></ul></details>
+</div><div class="def-card" id="opt-10" data-opt="10">
+<h3>10. 整体・整形外科・睡眠外来での相談 <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 整形外科の枕外来は、医師の診察と計測をもとに枕を合わせる。そこで作る枕には、使った後でも返せる返品保証がある。</p>
+<p><span class="badge badge-negative">弱い所</span> 枕外来の枕が硬すぎて、違和感が消えないという声がある。一般の整形外科では、枕は自分で試すしかなかったという声がある。整体や睡眠外来で寝具を相談した人の声は見つからなかった。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕<div class="fig-note">16号整形外科（神奈川県相模原市）／株式会社山田朱織枕研究所</div></td>
+<td>整形外科医の山田朱織院長が2002年に始めた特殊外来「枕外来」で、寝姿勢に合わせた枕の調整や助言を行う。山田朱織枕研究所の直営計測所と全国の提携病院で、対面の計測（所要時間は約1時間）をしてオーダーメイド整形外科枕を作る。直営計測所は即日渡し、提携病院は配送まで約1週間。</td><td>計測所で枕の高さを mm 単位で合わせる（公式）。楽天店では整形外科枕ドクターズピロー・ワイド・防水・消臭・エアーの各商品に、使った後でも返せる120日間もしくは20日間の返品保証がある（事前の連絡が必要）。オーダーメイド整形外科枕そのものの返品条件と、枕外来の診察料は確かめられなかった。</td><td>「医学的研究と臨床経験の中で生まれた当社の計測方法は、あなたにジャストフィットする枕の高さをmm単位で調整します。」<br>「2002年より整形外科の診察として特殊外来「枕外来」の開設」<br>「こちらの商品はどのような理由であっても、ご使用いただいてからでも、120日間もしくは20日間返品保証をご希望をいただくことが可能です。」</td><td>整形外科枕ドクターズピロー 13,200円（税込・第三者の比較記事の値。楽天の出品では19,800円〜／49,500円の表示もあると検索結果に出たが、2026-12-01 に公式では確かめられず）／オーダーメイド整形外科枕・枕外来の診察料 -</td><td>16号整形外科（外来）／直営計測所（相模原・東京高円寺支店など）／全国の提携病院／公式オンライン／楽天</td></tr><tr><td class="col-ctx-1">整形外科での相談（一般の医院）<div class="fig-note">各地の整形外科</div></td>
+<td>首や肩の痛みで受診し、診察・検査（レントゲン・MRI など）のうえで、枕を変えることやストレッチを勧められる。枕を処方・販売する所と、助言だけの所がある。</td><td>-（医師の診察と検査。枕そのものを試す仕組みは医院による）</td><td>-</td><td>-（診察と検査は保険が使える場合がある。第三者の解説記事は、枕外来の初診の診察料を3,000〜15,000円程度、枕の本体を20,000〜50,000円程度の自費としているが、公式の値ではない）</td><td>医療機関（外来）</td></tr><tr><td class="col-ctx-1">整体・整骨院・鍼灸での相談<div class="fig-note">各地の整体院・整骨院・鍼灸院</div></td>
+<td>体の凝りや姿勢を施術し、その中で枕の話を聞いたり、合う枕を勧めたりする。枕の相談そのものをメニューにして値段を出している院の公式情報は見つからなかった。</td><td>-</td><td>-</td><td>-</td><td>整体院・整骨院・鍼灸院（店舗）</td></tr><tr><td class="col-ctx-1">睡眠外来での相談<div class="fig-note">睡眠外来・睡眠専門クリニック</div></td>
+<td>問診や検査（睡眠ポリグラフ検査など）で、いびき・無呼吸・不眠などの原因を調べる。枕・寝具の相談をメニューにしている所の公式情報は見つからなかった。</td><td>-</td><td>-</td><td>-（知恵袋の約19年前の投稿に、睡眠ポリグラフ検査の一泊二日の入院検査が1万5千〜2万5千円前後とあるが、現在の値ではない）</td><td>医療機関（外来）</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（4件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v10">声の種類</label><select id="flt-v10" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（4件）</option><option value="sat" data-label="満足点">満足点（1件）</option><option value="dis" data-label="不満点">不満点（3件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="dis"><td class="col-ctx-1">16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>整形外科枕が硬すぎて違和感が消えない</td><td class="box-quote">「一晩、二晩と試しても違和感が消えない。」</td><td>PRESIDENT Online 記事（筆者・2026年4月1日）</td></tr><tr data-kind="dis"><td class="col-ctx-1">16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕</td>
+<td><span class="badge badge-negative">不満点</span></td><td>整形外科枕が硬すぎる</td><td class="box-quote">「まるで石の上に寝ているようなのだ。」</td><td>PRESIDENT Online 記事（筆者・2026年4月1日）</td></tr><tr data-kind="sat"><td class="col-ctx-1">整形外科での相談</td>
+<td><span class="badge badge-positive">満足点</span></td><td>整形外科で枕を変えるよう勧められ、良くなった（知人の例）</td><td class="box-quote">「知り合いも同じ症状で整形外科にいって、枕を変えることを勧められ、あとストレッチも教えてもらってよくなったみたいです。」</td><td>Yahoo!知恵袋 回答</td></tr><tr data-kind="dis"><td class="col-ctx-1">整形外科での相談</td>
+<td><span class="badge badge-negative">不満点</span></td><td>特段の処置がなく、凝りを取るしかない</td><td class="box-quote">「特段の処置はなく、凝り解消しかありませんね、同様です。」</td><td>Yahoo!知恵袋 回答（頸椎椎間板ヘルニアで受診した人）</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：「私は軟らかい枕が好きなのですが……」（PRESIDENT Online 記事（筆者の発言））</li><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：「枕もベッドも、好き嫌いは関係ないんです。」（PRESIDENT Online 記事（山田朱織医師の発言））</li><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：「枕を変えて睡眠時の姿勢が良くなると、“痛みにくい体”になるのです」（PRESIDENT Online 記事（山田朱織医師の発言））</li><li>整形外科での相談：「医師いわく「きっとヘルニアは以前からあり、枕を変えたことで症状が出るようになったのだろう」と。」（Yahoo!知恵袋 回答）</li><li>整形外科での相談：「現在も枕の高さ・形状を試行錯誤中です。元もと「枕難民」でしたが。」（Yahoo!知恵袋 回答）</li><li>整形外科での相談：「枕は座布団を使ってると言ってました。」（Yahoo!知恵袋 回答（整形外科で枕を変えるよう勧められた知人について））</li><li>整体・整骨院・鍼灸での相談：「枕の専門家ではありませんが、枕で悩んでる方が治療して変えられたら気にせずよく寝れたというケースがかなり多いです。」（Yahoo!知恵袋 回答（鍼灸師））</li><li>整体・整骨院・鍼灸での相談：「ですので、合う枕を探すよりも首肩まわりのケアをする方がいいんじゃないかな…と思います。」（Yahoo!知恵袋 回答（鍼灸師））</li><li>整体・整骨院・鍼灸での相談：「あなたがお金をかけるべきは、上手な鍼灸師であって、枕やマットではありません。」（Yahoo!知恵袋 回答）</li><li>整体・整骨院・鍼灸での相談：「スポーツ整体などは、決してお勧めしません。かえって悪化する場合も有りますから。」（Yahoo!知恵袋 回答）</li></ul><h4>出典</h4><ul><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：https://www.makura.co.jp/</li><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：https://www.rakuten.co.jp/makuraken/info.html</li><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：https://president.jp/articles/-/111093</li><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：https://pedia.3rd-in.co.jp/wiki/%E5%B1%B1%E7%94%B0%E6%9C%B1%E7%B9%94</li><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：https://doctorsfile.jp/h/21623/</li><li>整形外科での相談：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13274459488</li><li>整形外科での相談：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11326630376</li><li>整形外科での相談：https://crexgroup.com/ja/sleep/bedding/pillow-clinic-guide/</li><li>整体・整骨院・鍼灸での相談：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11266528526</li><li>整体・整骨院・鍼灸での相談：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12291334032</li><li>整体・整骨院・鍼灸での相談：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11326630376</li><li>睡眠外来での相談：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11257101031</li><li>睡眠外来での相談：https://crexgroup.com/ja/sleep/bedding/pillow-clinic-guide/</li></ul><h4>取れなかったページ</h4><ul><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：https://president.jp/articles/-/111093?page=2（枕外来での診察と枕の合わせ方、筆者のその後の感想（2ページ目以降は無料会員限定で本文が出なかった））</li><li>16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕：https://minhyo.jp/yamada-makura（山田朱織枕研究所の口コミ本文と★（みん評は403））</li><li>整体・整骨院・鍼灸での相談：-（整体院・整骨院で枕が合っていないと言われた人、枕を勧められて買った人の声（検索で、出どころを特定できる本文が見つからなかった））</li><li>睡眠外来での相談：-（睡眠外来で枕・寝具を相談した人の声（検索で見つからなかった））</li></ul></details>
+</div><div class="def-card" id="opt-11" data-opt="11">
+<h3>11. 寝具を導入しているホテルに泊まって試す <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 一晩しっかり寝て確かめられ、泊まって気に入った寝具を買った人がいる。</p>
+<p><span class="badge badge-negative">弱い所</span> ホテルではよく眠れたのに、家では同じマットレスでも寝付きが悪かったという声がある。快眠プランは2名1室で10万円台からと高く、期間が限られている。その場で寝具を買える案内は少ない。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">エアウィーヴを導入したホテル・快眠プラン（ザ ロイヤルパークホテル 東京羽田／グランドニッコー東京 台場「極上の快眠ステイ」など）<div class="fig-note">株式会社エアウィーヴと各ホテル</div></td>
+<td>ザ ロイヤルパークホテル 東京羽田は、2026年1月15日〜6月30日に一部客室へマットレスパッド「エアウィーヴ スマート 02」を期間限定で置いた（宿泊料金の差額なし）。グランドニッコー東京 台場はスイート19室で、エアウィーヴのマットレスパッドとミズノの「深呼吸まくら -O2-」などを体験できる快眠プラン（宿泊 2026年6月17日〜9月30日）。</td><td>ホテルに泊まって一晩寝る。確かめた記事には、泊まった寝具をその場で買える案内は無い。</td><td>「極上の快眠ステイ ～Sleep Tight in Suite～」</td><td>グランドニッコー東京 台場 1室2名 103,600円〜（1泊朝食付、消費税・サービス料込、宿泊税別・2026年7月10日の記事の値）／ザ ロイヤルパークホテル 東京羽田は差額なし（2026年1〜6月の期間限定）</td><td>ホテルの宿泊予約（公式サイトなど）</td></tr><tr><td class="col-ctx-1">ザ・キャピトルホテル東急「Sleep Wellness 快眠ステイ」（西川協力）<div class="fig-note">ザ・キャピトルホテル東急（協力: 西川）</div></td>
+<td>管理医療機器認証マット「ヘルシオン」、ピロー「エアー4DX」、羽毛ふとんを置いた部屋に泊まるプラン。就寝前のカモミールティー、翌朝のプラン専用ルームサービス朝食、リカバリーウェア「エアーリカバリー」（着た後は持ち帰り可）が付く。</td><td>ホテルに泊まって一晩寝る。記事には、マット・ピロー・ふとんの販売の案内は無い。</td><td>「寝具の老舗で医療機器製造も手がける『西川』が協力」</td><td>2名1室 163,200円から（予約 2027年3月21日まで・宿泊 2027年3月31日まで・トラベルボイス 2026年6月1日の記事の値）</td><td>ホテルの宿泊予約</td></tr><tr><td class="col-ctx-1">Rakuten STAY（ヒツジのいらない枕 -至極-・シモンズのベッドなどを導入）<div class="fig-note">楽天グループの宿泊施設 Rakuten STAY</div></td>
+<td>『ヒツジのいらない枕® -至極-』を数多くの施設で導入し、シモンズのベッドを置く施設もある。ほかにエアウィーヴ、ブレインスリープ ピローなどの睡眠アイテムを置く（宿泊時期や部屋のタイプで置かれない場合がある）。</td><td>泊まって寝る。ページから楽天市場の商品ページへのリンクがあり、気に入れば楽天で買える（ホテルでの販売ではない）。</td><td>「「眠り」にも、新しい心地よさを。」<br>「『ヒツジのいらない枕® -至極-』を数多くの施設で導入しています」<br>「シモンズのベットを導入」</td><td>-（宿泊料金は施設ごと）</td><td>Rakuten STAY の施設（楽天トラベルなど）／寝具は楽天市場</td></tr><tr><td class="col-ctx-1">ホテルで寝て同じマットレスを買った人（ホテル名を特定できない声）<div class="fig-note">-</div></td>
+<td>ホテルのベッドで寝て気に入り、同じマットレスを買った人の体験。</td><td>-</td><td>-</td><td>-</td><td>-</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（3件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v11">声の種類</label><select id="flt-v11" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（3件）</option><option value="sat" data-label="満足点">満足点（2件）</option><option value="dis" data-label="不満点">不満点（1件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">エアウィーヴを導入したホテル・快眠プラン</td>
+<td><span class="badge badge-positive">満足点</span></td><td>泊まったホテルのエアウィーヴが良くて買った</td><td class="box-quote">「先日泊まったホテルのエアウィーヴが良かったのでAmazonのセールでホテル仕様のを買っちゃった😍でも配送が8月の半ば以降みたい。じっと待つ😆」</td><td>X（みんかつの記事に掲載・2019年7月15日）</td></tr><tr data-kind="sat"><td class="col-ctx-1">エアウィーヴを導入したホテル・快眠プラン</td>
+<td><span class="badge badge-positive">満足点</span></td><td>ホテルで体験して買い、腰痛が減った</td><td class="box-quote">「あるホテルでエアウィーヴを体験して気に入り、購入したものです。以前と比べて起床時に腰痛を感じなくなり、普段でも腰痛が出る頻度や程度が低減しました。」</td><td>Amazon レビュー（みんかつの記事に掲載。★は記事に無し）</td></tr><tr data-kind="dis"><td class="col-ctx-1">ホテルで寝て同じマットレスを買った人</td>
+<td><span class="badge badge-negative">不満点</span></td><td>ホテルではよく眠れたのに、家では同じマットレスでも寝付きが悪い</td><td class="box-quote">「ホテルではぐっすり眠れるのに、家だと同じマットレスでも寝付きが悪い。」</td><td>マネーポストWEB 記事（40代女性会社員の体験談）</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>エアウィーヴを導入したホテル・快眠プラン：「腰痛持ちにお勧めです。」（Amazon レビュー（みんかつの記事に掲載））</li><li>エアウィーヴを導入したホテル・快眠プラン：「今後ホテルなどに泊まった時寝られなくなったり疲れが取れなくなるのが心配になるほどです。」（楽天 レビュー（Daigas コラムに掲載。エアウィーヴを家で使っている人））</li><li>ホテルで寝て同じマットレスを買った人：「ホテルのベッドのマットレスに感動したことを覚えています。」（マネーポストWEB 記事（同じ人））</li><li>ホテルで寝て同じマットレスを買った人：「約15万円で買いました」（マネーポストWEB 記事（同じ人））</li></ul><h4>出典</h4><ul><li>エアウィーヴを導入したホテル・快眠プラン：https://www.royalparkhotels.co.jp/en/the/tokyohaneda/news/34737hnihh/index.html</li><li>エアウィーヴを導入したホテル・快眠プラン：https://www.walkerplus.com/article/1405792/</li><li>エアウィーヴを導入したホテル・快眠プラン：https://min-katsu.com/mattress/airweave/1783/</li><li>エアウィーヴを導入したホテル・快眠プラン：https://home.osakagas.co.jp/column/bedding/mattress/air-weave-reputation/</li><li>ザ・キャピトルホテル東急「Sleep Wellness 快眠ステイ」：https://www.travelvoice.jp/20260601-159865</li><li>Rakuten STAY：https://stay.rakuten.co.jp/features/bedding/</li><li>ホテルで寝て同じマットレスを買った人：https://www.moneypost.jp/843257/2/</li></ul><h4>取れなかったページ</h4><ul><li>エアウィーヴを導入したホテル・快眠プラン：https://airweave.jp/（エアウィーヴ公式の導入ホテル一覧と、ホテルで試して買える案内（検索で一覧ページが見つからなかった））</li><li>エアウィーヴを導入したホテル・快眠プラン：https://minhyo.jp/airweave（ホテルで寝て買った人・家では違った人のみん評の口コミ本文（403））</li><li>ザ・キャピトルホテル東急「Sleep Wellness 快眠ステイ」：-（このプランに泊まった人の声（検索で見つからなかった））</li><li>Rakuten STAY：-（Rakuten STAY に泊まって枕・ベッドを気に入って買った人の声（検索で見つからなかった））</li></ul></details>
+</div><div class="def-card" id="opt-12" data-opt="12">
+<h3>12. 中古やフリマで安く買って試す <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+<p><span class="badge badge-positive">強い所</span> 定価より安く手に入れて試し、合わなければまた売れる。ヒツジのいらない枕・MTG Style PREMIUM・コアラマットレスなどの出品が多い。</p>
+<p><span class="badge badge-negative">弱い所</span> 返品できず、買う前に確かめる手段もない。寝具は「中古の物に抵抗を感じる人が多く」、扱う店が少ない。大きな物は引き取りや地域限定の出品が多く、送料を入れると新品と変わらなくなるという声がある。</p></div>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（5件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>体に合うかを確かめる仕組み</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-01 確認）</th><th>売っている場所</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">メルカリ<div class="fig-note">株式会社メルカリ</div></td>
+<td>個人が出品する中古・新品未開封品を買えるフリマアプリ。枕・マットレス・オフィスチェア・姿勢ケアのチェアの出品がある。</td><td>-（買う前に座ったり寝たりして確かめる仕組みはない。合わなければ自分で出品し直して売る）</td><td>「清潔に保管され、状態の良いものであれば、十分に需要があります。」</td><td>出品中の例（2026-12-01 取得・一覧の1ページ目に約119〜120件）: ヒツジのいらない枕 至極 7,800円〜9,800円、極柔ブラックレーベル 15,780円／MTG Style PREMIUM 10,000円〜18,700円／エルゴヒューマン プロ 23,000円〜25,000円、PRO2 ハイタイプ 84,000円／コアラマットレス セミダブル【引取限定】12,000円、シングル【一都三県限定】22,550円、ダブル 26,700円〜38,000円</td><td>フリマアプリ（メルカリ）</td></tr><tr><td class="col-ctx-1">ラクマ<div class="fig-note">楽天グループ株式会社</div></td>
+<td>個人が出品する中古品を買えるフリマアプリ。MTG Style PREMIUM など姿勢ケアのチェアの中古の出品がある。</td><td>-（買う前に確かめる仕組みはない）</td><td>-</td><td>MTG Style PREMIUM の出品例 4,550円〜15,500円（2026-12-01 取得）</td><td>フリマアプリ（ラクマ）</td></tr><tr><td class="col-ctx-1">ヤフオク（Yahoo!オークション）<div class="fig-note">LINEヤフー株式会社</div></td>
+<td>個人・業者が出品する中古品・新品未使用品をオークションで買えるサービス。展示品の出品もある。</td><td>-（買う前に確かめる仕組みはない。展示品の出品で返品不可となっている例がある）</td><td>-</td><td>過去120日分の落札相場（2026-12-01 取得。新品・未使用品・中古品を含み、検索語に当たった別の商品も混ざる）: ヒツジのいらない枕 約1,269件 平均12,086円／MTG Style PREMIUM 約312件 平均16,382円／エルゴヒューマン 約305件 平均44,851円／アーロンチェア 約368件 平均56,019円／コアラマットレス 約222件 平均29,490円</td><td>オークション（ヤフオク）</td></tr><tr><td class="col-ctx-1">ジモティー<div class="fig-note">株式会社ジモティー</div></td>
+<td>近くの人どうしで中古品を売り買い・譲り合う掲示板。マットレスの出品があり、引き取りで受け渡す。</td><td>-（買う前に確かめる仕組みはない）</td><td>-</td><td>コアラマットレス ダブルの出品例 20,000円（定価90,000円ほど・約3年使用・2026年11月20日投稿）</td><td>地域の掲示板（ジモティー）</td></tr><tr><td class="col-ctx-1">リサイクルショップ・中古オフィス家具店<div class="fig-note">セカンドストリート・オフィスバスターズ・無印良品の中古品 など</div></td>
+<td>中古の家具を店頭・通販で買える。中古オフィスチェアは店で座って選べる。マットレス・ベッドは扱う店が少ない。無印良品は客から引き取ったマットレスを中古品として売っている。</td><td>店頭なら座って確かめられる（店に在庫がある物に限る）。返品・お試しの条件は -（今回は取れていない）</td><td>-</td><td>-</td><td>店舗／通販</td></tr></tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（2件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v12">声の種類</label><select id="flt-v12" data-filter-key="kind" onchange="applyFilters(this)">
+<option value="" data-label="すべて">すべて（2件）</option><option value="sat" data-label="満足点">満足点（1件）</option><option value="dis" data-label="不満点">不満点（1件）</option></select></span></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">リサイクルショップ・中古オフィス家具店</td>
+<td><span class="badge badge-positive">満足点</span></td><td>欲しかったオフィスチェアを中古で手に入れられた</td><td class="box-quote">「無事にオカムラ Sylphy エクストラハイバック 可動肘を中古で買いました♪」</td><td>個人の記録（Scrapbox「椅子探し」）</td></tr><tr data-kind="dis"><td class="col-ctx-1">リサイクルショップ・中古オフィス家具店</td>
+<td><span class="badge badge-negative">不満点</span></td><td>欲しい仕様の在庫が近くになく、送料を入れると新品と変わらなくなる</td><td class="box-quote">「ヘッドレストつきの在庫は関東になくて送料高い、総額が7万とかになるなら普通に新品買ったほうが良い」</td><td>個人の記録（Scrapbox「椅子探し」・オフィスバスターズの中古品について）</td></tr></tbody></table></div></div></div>
+<details class="guide-box"><summary>言葉・出典・取れなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>メルカリ：「【一都三県限定】コアラ コアラマットレス シングル」（メルカリ 出品名）</li><li>メルカリ：「【関東圏限定】コアラマットレスプラス PLUS ダブルサイズ」（メルカリ 出品名（展示・試用品））</li><li>メルカリ：「【ほぼ新品】コアラマットレス ダブルサイズ 終売モデル」（メルカリ 出品名）</li><li>メルカリ：「送料無料 展示品 ヒツジのいらない枕 至極 ピロー 枕」（メルカリ 出品名）</li><li>ラクマ：「私は試しにしわっただけなので、ほぼ新品としてます。」（ラクマ 出品の説明文（MTG style スタイル プレミアム 15,500円））</li><li>ラクマ：「あまり使用することなく保管しておりました。使用は2〜3ヶ月ほどですが、座面や裏面に多少のすり傷や使用感があります。」（ラクマ 出品の説明文（Style PREMIUM MTG 12,000円））</li><li>ラクマ：「数ヶ月何度かのみ使用していました。」（ラクマ 出品の説明文（MTG ボディメイクシート スタイル プレミアム 14,000円））</li><li>ラクマ：「使わなくなったので出品します。裏面に傷と汚れはあります。」（ラクマ 出品の説明文（MTG Style PREMIUM 4,550円））</li><li>ラクマ：「購入したものの、家の椅子に上手くフィットしなかったため」（ラクマ 出品の説明文（MTG ボディーメイクシート スタイル Style 黒 スタンダード 4,500円））</li><li>ヤフオク：「送料1650円～【現状品・訳あり】 MTG Style PREMIUM スタイルプレミアム 骨盤サポートチェア ボディメイクシート 姿勢矯正」（ヤフオク 落札済みの出品名）</li><li>ヤフオク：「シミ等使用感あり MTG Style PREMIUM スタイルプレミアム 骨盤サポートチェア ブラウン」（ヤフオク 落札済みの出品名）</li><li>ヤフオク：「★使用期間約1年★ 定価15万 《純正 マットレス+フレーム》コアラマットレス koala プラス PLUS シングル + 純正ベッドフレーム」（ヤフオク 落札済みの出品名）</li><li>ジモティー：「使用感があります。」（ジモティー 出品の説明文（コアラマットレス ダブル））</li><li>ジモティー：「小さな生地切れが、8箇所ほどあります。」（ジモティー 出品の説明文（コアラマットレス ダブル））</li><li>リサイクルショップ・中古オフィス家具店：「中古でも気にしない」（個人の記録（Scrapbox「椅子探し」））</li><li>リサイクルショップ・中古オフィス家具店：「また、ベッドは、そもそもマットレスなど寝具に関して、直接肌に触れるので、中古の物に抵抗を感じる人が多く場所を取るのに、あまり売れないからです。」（Yahoo!知恵袋 ベストアンサー 2025年3月6日）</li><li>リサイクルショップ・中古オフィス家具店：「まずベッド自体の買取、販売をしているリサイクルショップが極端に少ないですね。」（Yahoo!知恵袋 ベストアンサー 2015年4月8日）</li><li>リサイクルショップ・中古オフィス家具店：「有名メーカー品で相当状態の良いものであっても、良くて数千円ってところでしょう。」（Yahoo!知恵袋 回答 2015年4月8日（中古ベッドの買取額について））</li><li>リサイクルショップ・中古オフィス家具店：「思ったより剛性が気になる、あまりにも軋むとちょっと不安」（個人の記録（Scrapbox「椅子探し」・試座の感想））</li></ul><h4>出典</h4><ul><li>メルカリ：https://jp.mercari.com/search?keyword=%E3%83%92%E3%83%84%E3%82%B8%E3%81%AE%E3%81%84%E3%82%89%E3%81%AA%E3%81%84%E6%9E%95&amp;status=on_sale</li><li>メルカリ：https://jp.mercari.com/search?keyword=Style%20PREMIUM%20MTG&amp;status=on_sale</li><li>メルカリ：https://jp.mercari.com/search?keyword=%E3%82%A8%E3%83%AB%E3%82%B4%E3%83%92%E3%83%A5%E3%83%BC%E3%83%9E%E3%83%B3&amp;status=on_sale</li><li>メルカリ：https://jp.mercari.com/search?keyword=%E3%82%B3%E3%82%A2%E3%83%A9%E3%83%9E%E3%83%83%E3%83%88%E3%83%AC%E3%82%B9&amp;status=on_sale</li><li>メルカリ：https://jp.mercari.com/s/385836</li><li>メルカリ：https://jp-news.mercari.com/contents/22428</li><li>ラクマ：https://fril.jp/brand/1811/used/8</li><li>ヤフオク：https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%83%92%E3%83%84%E3%82%B8%E3%81%AE%E3%81%84%E3%82%89%E3%81%AA%E3%81%84%E6%9E%95</li><li>ヤフオク：https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=MTG%20Style%20PREMIUM</li><li>ヤフオク：https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%82%A8%E3%83%AB%E3%82%B4%E3%83%92%E3%83%A5%E3%83%BC%E3%83%9E%E3%83%B3</li><li>ヤフオク：https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%82%A2%E3%83%BC%E3%83%AD%E3%83%B3%E3%83%81%E3%82%A7%E3%82%A2</li><li>ヤフオク：https://auctions.yahoo.co.jp/closedsearch/closedsearch?p=%E3%82%B3%E3%82%A2%E3%83%A9%E3%83%9E%E3%83%83%E3%83%88%E3%83%AC%E3%82%B9</li><li>ヤフオク：https://auctions.yahoo.co.jp/jp/auction/l1237006002</li><li>ジモティー：https://jmty.jp/aichi/sale-fur/article-1qvm8d</li><li>リサイクルショップ・中古オフィス家具店：https://scrapbox.io/rokoucha/%E6%A4%85%E5%AD%90%E6%8E%A2%E3%81%97</li><li>リサイクルショップ・中古オフィス家具店：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14311877699</li><li>リサイクルショップ・中古オフィス家具店：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13144134228</li></ul><h4>取れなかったページ</h4><ul><li>メルカリ：https://jp.mercari.com/search?keyword=%E3%83%92%E3%83%84%E3%82%B8%E3%81%AE%E3%81%84%E3%82%89%E3%81%AA%E3%81%84%E6%9E%95&amp;status=on_sale（出品の総件数（一覧に総件数が表示されず、1ページ目の件数だけ取れた）と、各出品の説明文・商品の状態）</li><li>メルカリ：-（メルカリで中古の枕・マットレス・チェアを買って試した人の体験談（Web 検索で見つからなかった））</li><li>ヤフオク：-（ヤフオクで中古の枕・マットレス・チェアを買って試した人の体験談（Web 検索で見つからなかった））</li><li>リサイクルショップ・中古オフィス家具店：https://www.muji.com/jp/ja/store/cmdty/detail/2200018516465?noScroll=true（無印良品の中古マットレスの価格・状態の説明・返品条件（取得がタイムアウトした））</li><li>リサイクルショップ・中古オフィス家具店：-（セカンドストリートのマットレス・寝具の買取と販売の扱い（公式の一覧を見つけられなかった））</li></ul></details>
+</div>
+  </section>
+
+  <section class="sec" id="sec-voices">
+    <h2>見込み客の声の分析</h2>
+    <p class="section-desc">12の選択肢をまたいで同じ不満や満足が出ているかを知るために、集めた声を中身ごとにまとめました。確かめるのは、どの声がいくつの選択肢に出ているかです。判定の物差しは「背景にある考え方」の満足点と不満点の分け方です。不満のまとまりが7つ、満足のまとまりが4つ見つかりました。</p>
+    <p><span class="badge badge-caution">Claude が読み取った（あとで変えられます）</span></p>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+    <table class="option-table" style="min-width:1300px"><thead><tr><th>種類</th><th class="col-ctx-1">声のまとまり</th><th>出た選択肢</th><th>中身</th><th>代表的な声</th></tr></thead><tbody><tr data-kind="dis"><td><span class="badge badge-negative">不満点</span></td><td class="col-ctx-1">店で合わせても、家では合わない</td><td>4・6・9・11</td><td>店のベッドやマットレスで高さを合わせても、家の布団やマットレスでは合わない。ホテルでも同じことが起きている。12件の中で最も多くの選択肢に出た不満</td><td class="box-quote">「お店ではいいマットレスで試してるので家に帰ると全くフィットしないです。」<div class="fig-note">みん評 じぶんまくら</div></td></tr><tr data-kind="dis"><td><span class="badge badge-negative">不満点</span></td><td class="col-ctx-1">数分や一晩では分からない</td><td>2・6・10</td><td>合うかどうかは、数日から数週間寝ないと分からない。店頭の数分の試し寝では判断できない</td><td class="box-quote">「店頭で良いと思っても実際に数日寝てみないと本当に合っているのかどうかわかりません。」<div class="fig-note">Yahoo!知恵袋</div></td></tr><tr data-kind="dis"><td><span class="badge badge-negative">不満点</span></td><td class="col-ctx-1">家で試すには、先にお金を払い、返す手間とお金がかかる</td><td>1・2・3・7・8</td><td>お試しは先払いで、返送料・返品手数料・途中でやめた時の残額が自分持ちのことがある。重い物を送り返す手間もかかる</td><td class="box-quote">「返品できるけど、送料は購入者負担やから重さも結構ある」<div class="fig-note">Amazon ヒツジのいらない枕（第1章のサンプル商品リサーチ）</div></td></tr><tr data-kind="dis"><td><span class="badge badge-negative">不満点</span></td><td class="col-ctx-1">合わないと分かっても、すぐには返せない</td><td>1・3</td><td>受け取ってから14〜15日、モットンは90日たたないと返品を申し込めない。その間は合わないまま使う</td><td class="box-quote">「2か月使って合わないと分かった」<div class="fig-note">モットンの口コミ（担当の要約。原文は選択肢3の表）</div></td></tr><tr data-kind="dis"><td><span class="badge badge-negative">不満点</span></td><td class="col-ctx-1">変えられるのは高さだけで、刻みも粗い</td><td>4・5・9</td><td>高さは調整できても刻みが粗く、硬さや素材の感じは直せない</td><td class="box-quote">「シートは3枚のみで高さもバラバラ。細かな調整はできない」<div class="fig-note">楽天 ヒツジのいらない枕 調律（第1章のサンプル商品リサーチ）</div></td></tr><tr data-kind="dis"><td><span class="badge badge-negative">不満点</span></td><td class="col-ctx-1">硬さが合わない</td><td>1・2・3・10</td><td>「柔らかすぎて沈む」「硬すぎて背中が痛い」の両方向に出ていて、同じ商品でも人によって逆の声がある</td><td class="box-quote">「まるで畳の上の寝ているかのように硬い。」<div class="fig-note">X エアウィーヴ</div></td></tr><tr data-kind="dis"><td><span class="badge badge-negative">不満点</span></td><td class="col-ctx-1">人や店によって言うことが違う</td><td>4・6</td><td>同じブランドでも、店や担当によって勧める高さが違い、かえって迷う</td><td class="box-quote">「同じロフティーでもお勧めの高さが違うので混乱してしまい、早々に店を出ました。」<div class="fig-note">マイネ王 掲示板 ロフテー</div></td></tr><tr data-kind="sat"><td><span class="badge badge-positive">満足点</span></td><td class="col-ctx-1">返せるから、思い切って買えた</td><td>1・3・4</td><td>返金・返品できることが、高い物を買う決め手になっている</td><td class="box-quote">「購入したきっかけは、100日間の返金保証があるからです」<div class="fig-note">みん評 エマ・マットレス ★5</div></td></tr><tr data-kind="sat"><td><span class="badge badge-positive">満足点</span></td><td class="col-ctx-1">自分の家で、しばらく使ってから決められた</td><td>5・7</td><td>家の寝具や部屋で、数日から数週間使ってから決められた</td><td class="box-quote">「様子を見て高さを変えられるのが私には安心ポイントです。」<div class="fig-note">楽天 ヒツジのいらない枕 調律 ★4</div></td></tr><tr data-kind="sat"><td><span class="badge badge-positive">満足点</span></td><td class="col-ctx-1">椅子は、店で座り比べると外れない</td><td>6・7</td><td>椅子は店で座り比べたり借りて比べたりして選ぶと、届いた物が思ったとおりだった</td><td class="box-quote">「ショールームで試したとおりの座り心地だった」<div class="fig-note">試座の体験談（担当の要約。原文は選択肢6の表）</div></td></tr><tr data-kind="sat"><td><span class="badge badge-positive">満足点</span></td><td class="col-ctx-1">測ってもらった高さが合った</td><td>4</td><td>店で測ってもらった高さが、そのまま合ったという声もある</td><td class="box-quote">「店舗で測ってもらい、最初低いかなと思いましたがちょうどいいです。」<div class="fig-note">楽天 ロフテー ★4</div></td></tr></tbody></table></div></div></div>
+    <h3>よく出てくる言葉</h3>
+    <p>見込み客が、この欲求について話す時に使っている言葉です。第6章でベネフィットを書く時に、見込み客の言葉として使います。</p>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+    <table class="option-table" style="min-width:800px"><thead><tr><th class="col-ctx-1">言葉</th><th>どんな場面で使われているか</th></tr></thead><tbody><tr><td class="col-ctx-1">家では合わない／家の布団とは違う</td><td>店や売り場で試した後に、家で寝た時の違いを言う言葉。オーダーメイド枕・店頭の試し寝・計測・ホテルで出た</td></tr><tr><td class="col-ctx-1">数分では分からない／一瞬寝転んだだけじゃ分からん</td><td>店頭の試し寝の短さを言う言葉</td></tr><tr><td class="col-ctx-1">高すぎて首が痛い／高さが合わない</td><td>枕の不満の多くがこの言い方。高さの調整に関わる声と一緒に出る</td></tr><tr><td class="col-ctx-1">沈む／硬すぎる／畳の上のよう</td><td>マットレスの不満で使われる言葉。硬すぎと柔らかすぎの両方向がある</td></tr><tr><td class="col-ctx-1">返金できる／返品保証があるから</td><td>高い物を買う決め手として使われる言葉</td></tr><tr><td class="col-ctx-1">慣れる／なじむ</td><td>合わない感じが数日で消えたという声と、慣れずに返した声の両方で使われる</td></tr></tbody></table></div></div></div>
+  </section>
+
+  <section class="sec" id="sec-fix">
+    <h2>第2章の記載と違っていた所</h2>
+    <p class="section-desc">第2章の一覧が今の条件と合っているかを知るために、各社の公式の表示と見比べました。確かめるのは、お試しの日数・契約の期間・仕組みの形です。5か所が違っていました。第2章の成果物は直していません。この章の表には、今の公式の表示を載せています。</p>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+    <table class="option-table" style="min-width:1000px"><thead><tr><th class="col-ctx-1">項目</th><th>第2章の記載</th><th>今の表示（2026-12-01）</th></tr></thead><tbody><tr><td class="col-ctx-1">エマ・スリープのお試し期間</td><td>100日</td><td>120日（日本の公式サイト・2026-12-01）</td></tr><tr><td class="col-ctx-1">subsclife の契約期間</td><td>3ヶ月から</td><td>24か月契約。途中でやめると残りの月数分を払う（公式の利用ガイド）</td></tr><tr><td class="col-ctx-1">CLAS「30days」（nicesleep）の形</td><td>試した分の支払いが購入代金に充てられる</td><td>買って30日以内なら返品でき、その時に返品手数料24,800円がかかる（公式FAQ。始まった時の形から変わった）</td></tr><tr><td class="col-ctx-1">BLUEBOX の「厚型」</td><td>BLUEBOX 厚型（100日）</td><td>公式に「厚型」という商品は無い。100日お試しの対象の Z1・Cube を調べた</td></tr><tr><td class="col-ctx-1">マックスシェアーの30日お試し</td><td>マックスシェアー（30日）</td><td>公式の文面では確かめられない。楽天店の返品規定は「未開封・14日以内」と読め、食い違う</td></tr></tbody></table></div></div></div>
+  </section>
+
+  <section class="sec" id="sec-gaps">
+    <h2>まだ集まっていない声</h2>
+    <p class="section-desc">次の章へ進む前に、この調べに足りない声がどこにあるかを知るために、取れなかったものを並べました。7か所あります。</p>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+    <table class="option-table" style="min-width:1000px"><thead><tr><th class="col-ctx-1">足りない声</th><th>取れなかった理由</th><th>選択肢</th></tr></thead><tbody><tr><td class="col-ctx-1">Amazon の★1〜2のレビュー（コアラ・ヒツジのいらない枕・モットン・BLUEBOX など）</td><td>Amazon のボット対策で、自動では開けなかった</td><td>1・2・3</td></tr><tr><td class="col-ctx-1">楽天の★1〜2だけを並べたレビュー（LIMNE・マックスシェアー・エアウィーヴ・ヒツジのいらない枕 調律）</td><td>★での絞り込みが効かず、高評価の声ばかりが表示された</td><td>1・2・5</td></tr><tr><td class="col-ctx-1">CLAS の今の料金・配送手数料と、寝具を借りた人の声</td><td>公式サイトの本文が表示されず、寝具を借りた人の声も見つからなかった</td><td>7</td></tr><tr><td class="col-ctx-1">nicesleep（30days）を使った人・返品した人の声</td><td>Web でも公式サイトでも見つからなかった</td><td>8</td></tr><tr><td class="col-ctx-1">整体・整骨院・睡眠外来で、寝具を相談した人の声</td><td>検索で見つからなかった</td><td>10</td></tr><tr><td class="col-ctx-1">ホテルの快眠プランに泊まった人の声</td><td>検索で見つからなかった</td><td>11</td></tr><tr><td class="col-ctx-1">中古の寝具・椅子を買って試した人の体験談</td><td>検索で見つからなかった。出品の文面だけが取れた</td><td>12</td></tr></tbody></table></div></div></div>
+    <div class="guide-box">
+      <h4>補う方法</h4>
+      <p>特に Amazon の★1〜2のレビューは、不満点をいちばん多く含む材料です。Chrome 拡張の「収集ツール」で集めるか、ページの文をコピーして貼り付けていただければ、この章に足します。</p>
+    </div>
+  </section>
+
+  <section class="sec application-section" id="usage">
+    <span class="section-label">APPLICATION</span>
+    <h2>活用先</h2>
+    <p>ここで集めた競合の仕組みと声を、3つの工程が受け取ります。</p>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+    <table class="option-table" style="min-width:900px"><thead><tr><th class="col-ctx-1">受け取る工程</th><th>受け取ってやること</th><th>この成果物のどこを使うか</th></tr></thead><tbody>
+    <tr><td class="col-ctx-1">商品開発編 第4章 見込み客をリサーチする</td><td>見込み客の欲求と条件についての仮説を、ネットの声と公開されている調査で確かめる</td><td>見込み客の声の分析と、選択肢ごとの不満点</td></tr>
+    <tr><td class="col-ctx-1">商品開発編 第6章 ベネフィットと機能の洗い出し</td><td>見込み客の言葉でベネフィットを書く</td><td>よく出てくる言葉と、使った人の声（原文）</td></tr>
+    <tr><td class="col-ctx-1">商品開発編 第7章 提供価値の定義</td><td>競合に勝てる価値を考える</td><td>選択肢ごとの強い所・弱い所と、体に合うかを確かめる仕組み</td></tr>
+    </tbody></table></div></div></div>
+  </section>
+
+  <section class="sec" id="sec-input">
+    <span class="section-label">INPUT DATA</span>
+    <h2>インプットデータ</h2>
+    <div class="input-grid">
+      <div class="input-card"><div class="input-title">第2章の成果物</div><div class="input-desc">調べる相手を決める元にしました。<ul class="input-list"><li><span class="input-dot"></span>商品開発編_第2章_競合の範囲_EC新商品.html（調べる範囲に入れた12の選択肢）</li></ul></div><span class="input-badge real">実測</span></div>
+      <div class="input-card"><div class="input-title">第1章の成果物と、サンプル商品の資料</div><div class="input-desc">メイン顕在欲求と、ヒツジのいらない枕の声を材料にしました。<ul class="input-list"><li><span class="input-dot"></span>商品開発編_第1章_メイン顕在欲求_EC新商品.html</li><li><span class="input-dot"></span>商品開発編_第1章_サンプル商品リサーチ - 枕・姿勢ケアシート - Amazon楽天 - 20261130.md</li></ul></div><span class="input-badge real">実測</span></div>
+      <div class="input-card"><div class="input-title">公式サイト・売り場・口コミの調査</div><div class="input-desc">2026年12月1日に、各社の公式サイト、楽天・Yahoo!ショッピングなどの売り場、口コミサイト、SNS、Yahoo!知恵袋、ブログを調べました。自動で開けなかった口コミサイトの一部と BLUEBOX の公式サイトは、ブラウザで開いて補いました。</div><span class="input-badge real">実測</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="report-footer">
+  <div class="container">
+    <p>商品開発編 第3章｜競合調査 — EC新商品</p>
+    <p>出力日: 2026-12-01</p>
+  </div>
+</footer>
+
+<details class="glossary-float">
+  <summary class="glossary-float__summary"><span class="glossary-float__label">定義集</span></summary>
+  <div class="glossary-float__body">
+    <h4>この成果物で使っている言葉</h4>
+    <div class="guide-box"><h4>お試し期間（トライアル）</h4><p>買ったあと、決められた日数のあいだ使ってみて、合わなければ返して代金を返してもらえる仕組みです。</p></div>
+    <div class="guide-box"><h4>返品を申し込めない期間</h4><p>受け取ってから一定の日数が過ぎるまでは、返品を申し込めないという決まりです。NELL は受け取りから14日、エマは15日、モットンは90日です。</p></div>
+    <div class="guide-box"><h4>返品手数料</h4><p>返品する時に、返金される代金とは別に払うお金です。nicesleep は一律24,800円です。</p></div>
+    <div class="guide-box"><h4>途中でやめる時の支払い（中途解約）</h4><p>レンタルの契約期間の途中でやめる時に払うお金です。subsclife は、残りの月数分を払います。</p></div>
+    <div class="guide-box"><h4>計測</h4><p>首の高さや体の形を測って、合う枕の高さを決めることです。店で測るものと、自宅で測るキットがあります。</p></div>
+  </div>
+</details>
+
+<script type="application/json" id="claude-data">{"章": "商品開発編 第3章", "成果物": "競合調査", "理論の版": "2026-12-01_1208", "調べた選択肢": [{"番号": 1, "名前": "長期のお試し期間が付いたマットレス", "区分": "同じカテゴリの商品", "商品": ["コアラマットレス（オリジナルコアラマットレス／PLUS [2nd Gen]／SUPREME [2nd Gen]）", "NELL マットレス", "LIMNE（リムネ）マットレス（スフエアーモデル／リッチコイルモデル／エントリーモデル）", "エマ・スリープ マットレス（エマ・ハイブリッド V2n／プレミアム V2n／ラグジュアリー V2 など）", "BLUEBOX マットレス（Z1マットレス スタンダード／Z1コイシマットレス やや硬め／Cubeマットレス プレミアム）"]}, {"番号": 2, "名前": "短いお試し期間が付いた寝具", "区分": "同じカテゴリの商品", "商品": ["エアウィーヴ（スマート01・ベッドマットレス・ピローなど公式オンラインストアの商品）", "マックスシェアー 高反発マットレス（10cm・高密度30D・200N ほか）", "BLUEBOX 薄型マットレス T2／N2 まくら（メモリーフォーム）", "ヒツジのいらない枕（至極・調律ほか）"]}, {"番号": 3, "名前": "使用期間を条件にした返金保証", "区分": "同じカテゴリの商品", "商品": ["モットン（高反発マットレス）"]}, {"番号": 4, "名前": "測って作るオーダーメイド枕", "区分": "同じカテゴリの商品", "商品": ["じぶんまくら（レギュラー／プレミアム／頂）", "nishikawaのオーダーまくら", "ロフテー枕工房（ピローフィッターによるセミオーダーの快眠枕）", "まくらぼ（オーダーメイド枕）"]}, {"番号": 5, "名前": "買った後に高さを変えられる枕", "区分": "同じカテゴリの商品", "商品": ["ヒツジのいらない枕 -調律-", "ブレインスリープ ピロー（別売のアジャストシートで高さを足せる）", "ニトリ 浮かぶような新感覚 自分に合う高さに調整できるまくら(P2414)"]}, {"番号": 6, "名前": "店頭で試し寝・試座できる商品", "区分": "同じカテゴリの商品", "商品": ["寝具専門店・百貨店の枕売場での試し寝と計測（ロフテー枕工房・西川の売場など）", "家具店・ショールームでのマットレスの試し寝", "オフィスチェアのショールーム・家具店での試座（例: オカムラ Chair isn't）"]}, {"番号": 7, "名前": "家具のレンタルとサブスク", "区分": "違うカテゴリの商品やサービス", "商品": ["CLAS（クラス）", "subsclife（サブスクライフ）", "flect（フレクト）"]}, {"番号": 8, "名前": "試すことと買うことをつないだプログラム", "区分": "違うカテゴリの商品やサービス", "商品": ["nicesleep（CLAS の「30days」第一弾）"]}, {"番号": 9, "名前": "寝具店や百貨店の計測サービス", "区分": "違うカテゴリの商品やサービス", "商品": ["ロフテー 枕カウンセリング（ピローフィッター）と枕ギフト（自宅計測キット）", "FIT LABO（フィットラボ）オーダーメイドまくら", "店舗で計測して作るオーダー枕（店名を特定できない声）"]}, {"番号": 10, "名前": "整体・整形外科・睡眠外来での相談", "区分": "違うカテゴリの商品やサービス", "商品": ["16号整形外科「枕外来」と山田朱織枕研究所 オーダーメイド整形外科枕", "整形外科での相談（一般の医院）", "整体・整骨院・鍼灸での相談", "睡眠外来での相談"]}, {"番号": 11, "名前": "寝具を導入しているホテルに泊まって試す", "区分": "違うカテゴリの商品やサービス", "商品": ["エアウィーヴを導入したホテル・快眠プラン（ザ ロイヤルパークホテル 東京羽田／グランドニッコー東京 台場「極上の快眠ステイ」など）", "ザ・キャピトルホテル東急「Sleep Wellness 快眠ステイ」（西川協力）", "Rakuten STAY（ヒツジのいらない枕 -至極-・シモンズのベッドなどを導入）", "ホテルで寝て同じマットレスを買った人（ホテル名を特定できない声）"]}, {"番号": 12, "名前": "中古やフリマで安く買って試す", "区分": "違うカテゴリの商品やサービス", "商品": ["メルカリ", "ラクマ", "ヤフオク（Yahoo!オークション）", "ジモティー", "リサイクルショップ・中古オフィス家具店"]}], "材料のファイル": [".imt-meta/tmp/outputs/ch3_research_A.json", ".imt-meta/tmp/outputs/ch3_research_B.json", ".imt-meta/tmp/outputs/ch3_research_C.json", ".imt-meta/tmp/outputs/ch3_research_D.json", ".imt-meta/tmp/outputs/ch3_research_E.json", ".imt-meta/tmp/outputs/ch3_browser_supplement.json"], "Claudeが決めたこと": ["選択肢ごとの強い所・弱い所の読み取り（利用者が確かめること。進め方の選択の2 で任されたため Claude が決めた）", "じぶんまくら・まくらぼは、選択肢4（オーダーメイド枕）と選択肢9（計測サービス）の両方に当たるため、選択肢4 にまとめた"], "見込み客に直接聞いていない": true}</script>
+<script>
+function toggleToc() {
+  var panel = document.getElementById('tocPanel');
+  var toggle = document.querySelector('.toc-toggle');
+  var isOpen = panel.classList.toggle('open');
+  toggle.style.display = isOpen ? 'none' : '';
+}
+
+function tocJump(e) {
+  e.preventDefault();
+  var href = e.currentTarget.getAttribute('href');
+  var target = document.querySelector(href);
+  if (target) {
+    /* リンク先がいま開いていないタブの中にある時は、そのタブを開いてから移動する（B-22） */
+    var pane = target.closest('.tab-pane');
+    if (pane && !pane.classList.contains('active')) {
+      var btn = document.querySelector('.tab-btn[data-tab="' + pane.id + '"]');
+      if (btn) { btn.click(); }
+    }
+    setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0);
+  }
+  document.getElementById('tocPanel').classList.remove('open');
+  document.querySelector('.toc-toggle').style.display = '';
+}
+
+(function() {
+  var groups = document.querySelectorAll('[id^="group-"]');
+  var cards = document.querySelectorAll('[id^="card-"]');
+  var allTargets = [];
+  groups.forEach(function(g) { allTargets.push(g); });
+  cards.forEach(function(c) { allTargets.push(c); });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var id = entry.target.id;
+      var tocEl = document.querySelector('.toc-item[href="#' + id + '"], summary[data-group="' + id + '"]');
+      if (tocEl) {
+        if (entry.isIntersecting) {
+          tocEl.classList.add('toc-active');
+        } else {
+          tocEl.classList.remove('toc-active');
+        }
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  allTargets.forEach(function(el) { observer.observe(el); });
+})();
+
+function copyTable(btn) {
+  var table = (btn.closest('.table-container') || btn.closest('.modal__panel')).querySelector('table');
+  var collapsed = Array.prototype.slice.call(table.querySelectorAll('.collapsed'));
+  collapsed.forEach(function(el) { el.classList.remove('collapsed'); });
+  var rows = [];
+  table.querySelectorAll('tr').forEach(function(tr) {
+    if (tr.classList.contains('filtered-out')) return;
+    var isHead = tr.closest('thead') !== null;
+    var cells = [];
+    tr.querySelectorAll('th, td').forEach(function(cell) {
+      var text = cell.innerText.replace(/\r\n?/g, '\n').trim();
+      if (isHead) text = text.replace(/\s*\n\s*/g, ' ');
+      cells.push({ tag: cell.tagName.toLowerCase(), text: text, span: cell.colSpan || 1 });
+    });
+    rows.push(cells);
+  });
+  collapsed.forEach(function(el) { el.classList.add('collapsed'); });
+
+  function tsvCell(t) {
+    return /[\t\n"]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  var tsv = rows.map(function(cells) {
+    var out = [];
+    cells.forEach(function(c) {
+      out.push(tsvCell(c.text));
+      for (var i = 1; i < c.span; i++) out.push('');
+    });
+    return out.join('\t');
+  }).join('\n');
+
+  function esc(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var html = '<table>' + rows.map(function(cells) {
+    return '<tr>' + cells.map(function(c) {
+      var span = c.span > 1 ? ' colspan="' + c.span + '"' : '';
+      return '<' + c.tag + span + '>' + esc(c.text).replace(/\n/g, '<br>') + '</' + c.tag + '>';
+    }).join('') + '</tr>';
+  }).join('') + '</table>';
+
+  function done() {
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  }
+  function plainOnly() { navigator.clipboard.writeText(tsv).then(done); }
+  if (window.ClipboardItem && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([tsv], { type: 'text/plain' }),
+      'text/html': new Blob([html], { type: 'text/html' })
+    })]).then(done, plainOnly);
+  } else {
+    plainOnly();
+  }
+}
+
+/* 横に送る表には is-scroll-x を付ける（コピーの印を重ねずに表の上の行へ置くため） */
+function markScrollX() {
+  document.querySelectorAll('.table-container').forEach(function (c) {
+    var s = c.querySelector('.table-scroll') || c.querySelector('.table-wrap');
+    c.classList.toggle('is-scroll-x', !!s && s.scrollWidth > s.clientWidth + 1);
+  });
+}
+document.addEventListener('DOMContentLoaded', markScrollX);
+window.addEventListener('resize', markScrollX);
+
+function applyFilters(el) {
+  var box = el.closest('.table-container') || el.closest('.modal__panel');
+  var rows = Array.prototype.slice.call(box.querySelector('table').querySelectorAll('tbody tr'));
+  var selects = Array.prototype.slice.call(box.querySelectorAll('.toolbar-left select[data-filter-key]'));
+  function hit(tr, skip) {
+    return selects.every(function(s) {
+      return s === skip || !s.value || tr.dataset[s.dataset.filterKey] === s.value;
+    });
+  }
+  rows.forEach(function(tr) { tr.classList.toggle('filtered-out', !hit(tr, null)); });
+  selects.forEach(function(s) {
+    Array.prototype.forEach.call(s.options, function(o) {
+      var n = rows.filter(function(tr) {
+        return hit(tr, s) && (!o.value || tr.dataset[s.dataset.filterKey] === o.value);
+      }).length;
+      var name = o.dataset.label || o.textContent.replace(/（\d+件）$/, '');
+      o.dataset.label = name;
+      o.textContent = name + '（' + n + '件）';
+    });
+  });
+}
+
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.glossary-float[open]').forEach(function (panel) {
+    if (!panel.contains(e.target)) panel.removeAttribute('open');
+  });
+});
+
+/* 画面に固定するボタンが本文の文字に重なる幅では、画面の端の縦の帯にする（0-4 見た目6） */
+function fitFloatButtons() {
+  var root = document.documentElement;
+  if (document.querySelector('details.glossary-float[open]')) return;
+  root.classList.remove('is-float-band-r', 'is-float-band-l');
+  var floats = Array.prototype.slice.call(document.querySelectorAll('.glossary-float, .modal-float'));
+  floats.forEach(function (f) { f.style.bottom = ''; });
+  var c = document.querySelector('.container');
+  if (!c) return;
+  var cr = c.getBoundingClientRect(), cs = getComputedStyle(c);
+  var textL = cr.left + parseFloat(cs.paddingLeft), textR = cr.right - parseFloat(cs.paddingRight);
+  var needR = floats.some(function (f) { return f.getBoundingClientRect().left < textR + 8; });
+  var t = document.querySelector('.toc-toggle');
+  var needL = !!t && getComputedStyle(t).position === 'fixed' && t.getBoundingClientRect().right > textL - 8;
+  root.classList.toggle('is-float-band-r', needR);
+  root.classList.toggle('is-float-band-l', needL);
+  if (needR) {
+    var y = window.innerWidth <= 640 ? 16 : 24;
+    floats.forEach(function (f) { f.style.bottom = y + 'px'; y += f.offsetHeight + 8; });
+  }
+}
+document.addEventListener('DOMContentLoaded', fitFloatButtons);
+window.addEventListener('load', fitFloatButtons);
+window.addEventListener('resize', fitFloatButtons);
+document.addEventListener('toggle', function (e) {
+  if (e.target.matches && e.target.matches('details.glossary-float')) fitFloatButtons();
+}, true);
+</script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+ "chapter_key": "商品開発_08",
+ "artifact": "成果物/商品開発編_第8章2_商品要件定義書_EC新商品.html",
+ "round": "全体の監査の1回目",
+ "theory_version": "2026-12-01_1831",
+ "candidates": 131,
+ "narrowing": {"both": 42, "first_only": 3, "second_only": 3, "kept": 48, "dropped": 83},
+ "judged": 48,
+ "verdicts_5_2": {"合格": 29, "対象外": 19, "欠落": 0, "要修正": 0, "判定不能": 0, "材料不足": 0},
+ "excess_5_3": 2,
+ "excess_basis_search": [
+  {"item": "活用先の「公開後の見直し」の行", "result": "根拠あり（レポートガイド A-I-4・B-21「最後の行は必ず公開後の見直しにする。1列目の名前だけが決まり、2・3列目は成果物に合わせて書く」）。過剰を取り下げ"},
+  {"item": "埋め込みデータの「メモ」欄", "result": "根拠なし。成果物を作った側に返す（作り方から消す）"}
+ ],
+ "citation_check_5_5": {"kept": 50, "dropped": 0},
+ "settled_gaps": 0,
+ "guide_check_step6": {"fail": 0, "warn": 2, "warn_treated_as_deviation": 0},
+ "step_6b": {"findings": 11, "all_quoted": true, "returned_to_maker": "audit_kousei_mitame_8-2.json（メモ欄の過剰1件を足して12件）", "browser": "見ていない（利用者の判断で合格）"},
+ "step_6_7": "行わない（利用者の判断）。日本語の点検はまだ",
+ "undecidable": [],
+ "insufficient_material": [],
+ "guide_vs_chapter_conflicts": [],
+ "fixes_by_audit": {"a_fixes": 0, "b_deletions": 0}
+}

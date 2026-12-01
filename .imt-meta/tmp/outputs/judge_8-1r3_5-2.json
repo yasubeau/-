@@ -1,0 +1,95 @@
+[
+ {
+  "item_id": "商品開発_08-W004",
+  "knowledge_quote": "商品要件は、読む人ごとに2つの成果物にする。製造サイドに渡す成果物（第8章1 製造サイドに渡す要件定義書）と、利用者が読む成果物（第8章2 商品要件定義書）である。製造サイドが読むのは第8章1 だけなので、第8章1 は、前の章の成果物を読んでいない人が、それ1つだけで要件を理解できるように作る。",
+  "name_required": false,
+  "verdict": "合格",
+  "artifact_quote": [
+   "提供価値は、この商品が使う人に提供する価値です。この商品の提供価値は2つで、この文書では A・B と呼びます。"
+  ],
+  "searched_for": "",
+  "content_absent_reason": "",
+  "undecidable_reason": "",
+  "conflict_claimed": false,
+  "conflict_quotes": [],
+  "missing_material": ""
+ },
+ {
+  "item_id": "商品開発_08-W045",
+  "knowledge_quote": "- 第7章の裏付けの方向性から導かれる要件：裏付けに必要な素材（認証取得、テストデータ、専門家の監修等）で、製造・調達段階で準備が必要なもの",
+  "name_required": false,
+  "verdict": "合格",
+  "artifact_quote": [
+   "寝た姿勢での首の角度などを測る試験（自社、または検査機関に頼む）ができること。首や肩の体のしくみに詳しい専門家（医師や理学療法士など）に、試験の方法と結果を確かめてもらえること"
+  ],
+  "searched_for": "",
+  "content_absent_reason": "",
+  "undecidable_reason": "",
+  "conflict_claimed": false,
+  "conflict_quotes": [],
+  "missing_material": ""
+ },
+ {
+  "item_id": "商品開発_08-W047",
+  "knowledge_quote": "- 第7章の条件の操作のうちリスクリバーサル：製造・調達段階で用意が要るリスクリバーサルの素材（返品・返金保証、お試しサイズ・期間、購入前に体験できる場など）。伝え方は構築編で扱う",
+  "name_required": false,
+  "verdict": "合格",
+  "artifact_quote": [
+   "合わなければ、使った後でも、届いた直後から返品・返金を受けられる売り方にできること。製造・調達の段階では、返された品の扱い（検品・再販売できるか・処分）を決めておくこと"
+  ],
+  "searched_for": "",
+  "content_absent_reason": "",
+  "undecidable_reason": "",
+  "conflict_claimed": false,
+  "conflict_quotes": [],
+  "missing_material": ""
+ },
+ {
+  "item_id": "商品開発_08-W079",
+  "knowledge_quote": "- 第8章1 製造サイドに渡す要件定義書の画面に、前の章で振った番号と理論の言葉を出さない（「製造サイドに渡す要件定義書（第8章1）の定義」のとおり）",
+  "name_required": false,
+  "verdict": "合格",
+  "artifact_quote": [
+   "<dt>番号</dt><dd>要件と要望に、通して振った番号です。要件どうしを指す時に使います。通して振ったため、要件の表と要望の表の番号は、それぞれ飛びます</dd>"
+  ],
+  "searched_for": "",
+  "content_absent_reason": "",
+  "undecidable_reason": "",
+  "conflict_claimed": false,
+  "conflict_quotes": [],
+  "missing_material": ""
+ },
+ {
+  "item_id": "商品開発_08-W084",
+  "knowledge_quote": "- どの行にも同じ文がくり返し入る欄は、記号か短い言い方にして、意味は1か所に書く",
+  "name_required": false,
+  "verdict": "合格",
+  "artifact_quote": [
+   "<dt>なぜ要るか</dt><dd>使う人の声（「」で引いたもの）か、法律の定めです。「—」は、引ける声や定めが無く、提供価値や使う人の条件から導いたものです</dd>"
+  ],
+  "searched_for": "",
+  "content_absent_reason": "",
+  "undecidable_reason": "",
+  "conflict_claimed": false,
+  "conflict_quotes": [],
+  "missing_material": ""
+ },
+ {
+  "item_id": "商品開発_08-W087",
+  "knowledge_quote": "1. 商品の概要：どんな商品か（1〜2文）と、提供価値（この商品が見込み客に提供する価値。「提供価値」の語はそのまま使い、何のことかを1文で添え、中身はふだんの言葉で書く。提供価値が2つ以上ある時は、この文書の中だけで使う呼び名〔提供価値A・提供価値B など〕を付け、呼び名と中身をここに書く）。図にするのは次の2つ。商品の形が変わる商品では、形どうしの関係と、それぞれの形に当てはまる要件（要件の番号を添える）を図にする。提供価値が2つ以上あって、含む・含まれるの関係がある時は、その関係を図にする",
+  "name_required": true,
+  "name_required_quote": "1. 商品の概要：どんな商品か（1〜2文）と、提供価値（この商品が見込み客に提供する価値。「提供価値」の語はそのまま使い、何のことかを1文で添え、中身はふだんの言葉で書く。提供価値が2つ以上ある時は、この文書の中だけで使う呼び名〔提供価値A・提供価値B など〕を付け、呼び名と中身をここに書く）。図にするのは次の2つ。商品の形が変わる商品では、形どうしの関係と、それぞれの形に当てはまる要件（要件の番号を添える）を図にする。提供価値が2つ以上あって、含む・含まれるの関係がある時は、その関係を図にする",
+  "verdict": "合格",
+  "artifact_quote": [
+   "提供価値は、この商品が使う人に提供する価値です。この商品の提供価値は2つで、この文書では A・B と呼びます。",
+   "<strong>提供価値A</strong>",
+   "<strong>提供価値B</strong>"
+  ],
+  "searched_for": "",
+  "content_absent_reason": "",
+  "undecidable_reason": "",
+  "conflict_claimed": false,
+  "conflict_quotes": [],
+  "missing_material": ""
+ }
+]

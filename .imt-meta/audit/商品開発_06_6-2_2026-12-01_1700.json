@@ -1,0 +1,38 @@
+{
+ "chapter_key": "商品開発_06",
+ "artifact": "成果物/商品開発編_第6章2_必要な機能一覧_EC新商品.html",
+ "round": "全体の監査の1回目",
+ "candidates_step4b": 80,
+ "step5_1_kept": 25,
+ "step5_2_5_3_judgements": {
+  "合格": 5,
+  "対象外": 20,
+  "過剰": 3
+ },
+ "step5_5_dropped_first_pass": 0,
+ "overage": [
+  {
+   "id": "OVER-001..003",
+   "search_knowledge": "2通りで問い合わせ、機能ごとの紐づくベネフィット件数の根拠は見つからず",
+   "action": "同じセッション生成のため削除（ベネフィットの数の列・読み方の項目・サマリーの1文）"
+  }
+ ],
+ "settled_gaps": 0,
+ "undecidable": [],
+ "material_shortage": [],
+ "step6": {
+  "failures": 0,
+  "warnings": "SENTENCE_TOO_LONG 2件（82字・92字）。短くすると意味が落ちる、または6-bの指摘と同じ文のため乖離に含めず"
+ },
+ "step6b": {
+  "returned_to_maker": 9,
+  "file": ".imt-meta/tmp/outputs/audit_kousei_mitame_6-2.json",
+  "browser": "見ていない（利用者の判断で合格）"
+ },
+ "step6_7": "行わない（利用者の判断。第8章まで進んでからまとめて）",
+ "fixes": {
+  "b_deletions": 3,
+  "a_fixes": 0
+ },
+ "runlog_check": "0"
+}

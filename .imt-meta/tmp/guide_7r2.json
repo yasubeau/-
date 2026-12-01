@@ -1,0 +1,24 @@
+{
+  "artifact": "/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/成果物/商品開発編_第7章_提供価値案一覧_EC新商品.html",
+  "guide": "/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/packs/knowledge_レポートガイド.md",
+  "passed": false,
+  "failures": [
+    {
+      "type": "DUPLICATE_TEXT",
+      "message": "同じ文が3回以上くり返されている箇所が 18 件あります（A-0 同一情報の重複禁止）。例: 「B-002 店で合わせたのに家では合わない、という心配がなくなる…」",
+      "severity": "fail"
+    }
+  ],
+  "warnings": [
+    {
+      "type": "SENTENCE_TOO_LONG",
+      "message": "80字を超える文が 29 件あります（最長 194 字）。A-0 記述の言葉づかい「同じ意味のまま短く書けるなら短くする」に照らして、短くしても意味が変わらないものが混じっていないかを読んで確かめてください（短くすると意味が落ちる記述は長さを問いません）。引用・目次・生の言葉の羅列は数えていません。例: 「お店で作るとしたら払える金額「10,000円まで」45.3%（最多）（まくらる（オーダーメイド枕の情報メディア）全国の1…」",
+      "severity": "warn"
+    },
+    {
+      "type": "REFERENCE_ONLY",
+      "message": "参照のみの記述の疑いが 10 件あります（A-I-2 禁止パターン「参照のみの記述」）。例: 「論理裏付け：手順の根拠のメカニズム説明、同じ人が手順をくり返した時に同じ高さになるかを確かめる自社テスト（検査・試験デー」",
+      "severity": "warn"
+    }
+  ]
+}

@@ -1,14 +1,12 @@
-# Step 5-1 絞り込み（1本目）
+【担当の種類】imt-tanto（model: sonnet・effort: medium）。全体の監査の2回目の Step 5-1 の1本目。2本目は audit_request_5-1_2.md（同じ出題・別の担当）。互いの結果は見せない。成果物を作った経緯は渡さない。
 
-担当種類: general-purpose / model: sonnet / effort: medium
+作業フォルダ：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo
+候補一覧ファイル（Read で読む。プロンプトに貼らない）：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/audit_items.json（候補66件。items に item_id・text・source_line・source_quote）
+担当成果物：商品開発編_第5章_条件の把握_EC新商品.html
+ナレッジの章名：商品開発編 第5章 条件の把握
+結果の書き出し先：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/outputs/audit_5-1_r2ch5_result_1.json
 
-渡すもの：
-- 候補一覧ファイル（絶対パス）: `/Users/kuboderayasuhiko/Dropbox/kubotera/マーケ理論/.imt-meta/tmp/audit_items.json`（Read で開く。プロンプトに候補を貼り付けない）
-- 担当成果物のファイル名: `商品開発編_第2章_競合の範囲_EC新商品.html`
-- ナレッジの章名: 商品開発編 第2章（競合の範囲を定義する）
-- 結果の書き出し先パス: `/Users/kuboderayasuhiko/Dropbox/kubotera/マーケ理論/.imt-meta/tmp/outputs/audit_narrow_5-1_1.json`
-
-## 渡す指示文
+指示（このまま）：
 
 渡された候補の一覧から、「この成果物が満たすべき要求を述べている」ものの item_id を返してください。
 
@@ -28,19 +26,14 @@
 言葉を1つ以上入れてください（「工程の手順の説明」のような分類の名前だけの理由は不可。同じ文面の理由を
 いくつもの候補に使い回すと、プログラムが止めます）。1件40字以内。判定（合格・欠落等）はしないでください。
 
-結果は次の形の JSON で、指定されたパス（`/Users/kuboderayasuhiko/Dropbox/kubotera/マーケ理論/.imt-meta/tmp/outputs/audit_narrow_5-1_1.json`）に書き出してください。
+結果は次の形の JSON で、指定されたパスに書き出してください。
 
-```json
 {
   "received_count": <候補一覧ファイルから読み込んだ件数>,
   "kept_item_ids": [...],
-  "reasons": {"<item_id>": "<1行の理由>", ...}
+  "reasons": {"<item_id>": "<1行の理由>", ...}   ← 全候補の item_id を入れる
 }
-```
 
 received_count は、あなたが実際に読み込んだ候補の件数をそのまま書いてください（推測で書かない）。
 返事には、書き出したパスと、received_count・残した件数・落とした件数だけを書いてください
 （JSON の中身を返事に貼らない）。
-
-禁止：候補を要約して返す／`item_id` を作り変える／理由を書かずに返す／候補一覧ファイルの一部だけを読んで返す／
-スクリプト・正規表現・キーワードで振り分ける／同じ文面の理由を候補に使い回す。

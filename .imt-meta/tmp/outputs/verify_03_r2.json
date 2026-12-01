@@ -1,0 +1,759 @@
+{
+  "kept": [
+    {
+      "item_id": "商品開発_03_1-001",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "成果物の定義の表の列見出しで、成果物に載せる要求ではない。表の中身（主役・単位・確かめること）は次の行の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-002",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "成果物の定義の表の列見出しで、成果物に載せる要求ではない。表の中身（主役・単位・確かめること）は次の行の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-003",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "成果物の定義の表の列見出しで、成果物に載せる要求ではない。表の中身（主役・単位・確かめること）は次の行の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-004",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "成果物の定義の表の列見出しで、成果物に載せる要求ではない。表の中身（主役・単位・確かめること）は次の行の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-006",
+      "verdict": "合格",
+      "knowledge_quote": "| 選択肢ごとの、競合の提供内容と、使った人の満足点・不満点 |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "選択肢ごとの競合調査",
+        "商品・サービスごとの提供内容・訴求・価格・売っている場所（5件）",
+        "使った人の満足点と不満点（49件）"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-007",
+      "verdict": "合格",
+      "knowledge_quote": "| 選択肢1つずつ。その下に、商品1つずつ |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "1. 長期のお試し期間が付いたマットレス",
+        "商品・サービスごとの提供内容・訴求・価格・売っている場所（5件）"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-008",
+      "verdict": "合格",
+      "knowledge_quote": "| 競合の弱い所・強い所の読み取りが合っているか |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "選択肢ごとの強み・弱みは、Claude が集めた声から読み取ったものです。違うと思う所があれば、あとで変えられます。",
+        "Claude が読み取った（あとで変えられます）"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-009",
+      "verdict": "合格",
+      "knowledge_quote": "- 競合調査データ（競合ごとの提供内容・訴求内容・価格・チャネル）",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "提供内容",
+        "前に出している言葉（訴求）",
+        "価格（2026-12-01 確認）",
+        "売っている場所"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-010",
+      "verdict": "合格",
+      "knowledge_quote": "- 見込み客の声の分析データ（満足点・不満点・頻出する言葉の整理）",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "見込み客の声の分析",
+        "不満のまとまりが7つ、満足のまとまりが4つ見つかりました。",
+        "よく出てくる言葉",
+        "見込み客が、この欲求について話す時に使っている言葉です。"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-011",
+      "verdict": "対象外",
+      "knowledge_quote": "（成果物を作る前に、`get_chapter_content(area: \"商品開発\")` を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "成果物を作る前の取得手順の指示で、成果物に載せる要求ではない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03_1-013",
+      "verdict": "合格",
+      "knowledge_quote": "（見込み客に直接聞く調べを行わない方を選んだ時は、ネットの声と公開されている調査で確かめ、確かめていないことを残す）",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "この調査で確かめていないこと",
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W009",
+      "verdict": "合格",
+      "knowledge_quote": "| 第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合） |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "12の選択肢",
+        "第2章で範囲に入れたもの全部"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W014",
+      "verdict": "対象外",
+      "knowledge_quote": "| 外部から取得 | 競合の種類ごとの一次データ（商品ページ・LP・ECサイト・レビューサイト／公式サイト・口コミサイト・SNS／アプリストア／Q&Aサイト・ブログ・動画） | 種類別の調査項目について調べる |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この章のインプット表の説明で、成果物に載せる要求ではない（調べた結果は商品・サービスごとの表に出ている）",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W015",
+      "verdict": "対象外",
+      "knowledge_quote": "| 外部から取得 | 競合の種類ごとの一次データ（商品ページ・LP・ECサイト・レビューサイト／公式サイト・口コミサイト・SNS／アプリストア／Q&Aサイト・ブログ・動画） | 種類別の調査項目について調べる |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この章のインプット表の説明で、成果物に載せる要求ではない（調べた結果は商品・サービスごとの表に出ている）",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W019",
+      "verdict": "対象外",
+      "knowledge_quote": "### 調査方法",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "見出し・表の列見出しで、成果物に載せる要求ではない。中身は別の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W020",
+      "verdict": "対象外",
+      "knowledge_quote": "| 競合の種類 | 収集する情報 | 情報源 |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "見出し・表の列見出しで、成果物に載せる要求ではない。中身は別の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W021",
+      "verdict": "対象外",
+      "knowledge_quote": "| 競合の種類 | 収集する情報 | 情報源 |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "見出し・表の列見出しで、成果物に載せる要求ではない。中身は別の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W022",
+      "verdict": "対象外",
+      "knowledge_quote": "| 競合の種類 | 収集する情報 | 情報源 |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "見出し・表の列見出しで、成果物に載せる要求ではない。中身は別の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W038",
+      "verdict": "対象外",
+      "knowledge_quote": "### レビュー・口コミの分析観点",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "見出し・表の列見出しで、成果物に載せる要求ではない。中身は別の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W043",
+      "verdict": "対象外",
+      "knowledge_quote": "### 品質深化要件",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "見出し・表の列見出しで、成果物に載せる要求ではない。中身は別の項目で判定する",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W023",
+      "verdict": "合格",
+      "knowledge_quote": "| 物理商品 | スペック・機能・価格・訴求内容・レビュー（満足点・不満点） | 商品ページ、LP、ECサイト、レビューサイト |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "仕様・機能・価格・前に出している言葉・使った人の満足点と不満点",
+        "公式サイト・楽天・Yahoo!ショッピング・口コミサイト（みん評など）"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W024",
+      "verdict": "合格",
+      "knowledge_quote": "| 物理商品 | スペック・機能・価格・訴求内容・レビュー（満足点・不満点） | 商品ページ、LP、ECサイト、レビューサイト |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "仕様・機能・価格・前に出している言葉・使った人の満足点と不満点",
+        "公式サイト・楽天・Yahoo!ショッピング・口コミサイト（みん評など）"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W025",
+      "verdict": "合格",
+      "knowledge_quote": "| 物理商品 | スペック・機能・価格・訴求内容・レビュー（満足点・不満点） | 商品ページ、LP、ECサイト、レビューサイト |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "仕様・機能・価格・前に出している言葉・使った人の満足点と不満点",
+        "公式サイト・楽天・Yahoo!ショッピング・口コミサイト（みん評など）"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W026",
+      "verdict": "合格",
+      "knowledge_quote": "| サービス（整体、コンサルなど） | 提供内容・価格帯・頻度・口コミ（効果・不満） | 公式サイト、口コミサイト、SNS |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "提供内容・価格・使える期間や頻度・使った人の満足点と不満点",
+        "公式サイト・口コミサイト・SNS（X）・Yahoo!知恵袋・ブログ"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W027",
+      "verdict": "合格",
+      "knowledge_quote": "| サービス（整体、コンサルなど） | 提供内容・価格帯・頻度・口コミ（効果・不満） | 公式サイト、口コミサイト、SNS |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "提供内容・価格・使える期間や頻度・使った人の満足点と不満点",
+        "公式サイト・口コミサイト・SNS（X）・Yahoo!知恵袋・ブログ"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W028",
+      "verdict": "合格",
+      "knowledge_quote": "| サービス（整体、コンサルなど） | 提供内容・価格帯・頻度・口コミ（効果・不満） | 公式サイト、口コミサイト、SNS |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "提供内容・価格・使える期間や頻度・使った人の満足点と不満点",
+        "公式サイト・口コミサイト・SNS（X）・Yahoo!知恵袋・ブログ"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W029",
+      "verdict": "対象外",
+      "knowledge_quote": "| デジタル商品（アプリ、情報商材など） | 機能・価格・ユーザー評価・訴求内容 | アプリストア、公式サイト、レビュー |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W030",
+      "verdict": "対象外",
+      "knowledge_quote": "| デジタル商品（アプリ、情報商材など） | 機能・価格・ユーザー評価・訴求内容 | アプリストア、公式サイト、レビュー |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W031",
+      "verdict": "対象外",
+      "knowledge_quote": "| デジタル商品（アプリ、情報商材など） | 機能・価格・ユーザー評価・訴求内容 | アプリストア、公式サイト、レビュー |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W032",
+      "verdict": "対象外",
+      "knowledge_quote": "| 代替手段（行動変容、自力での解決など） | 実践方法・効果の評判・継続率・挫折理由 | SNS、Q&Aサイト、ブログ、動画（YouTube等） |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W033",
+      "verdict": "対象外",
+      "knowledge_quote": "| 代替手段（行動変容、自力での解決など） | 実践方法・効果の評判・継続率・挫折理由 | SNS、Q&Aサイト、ブログ、動画（YouTube等） |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W034",
+      "verdict": "対象外",
+      "knowledge_quote": "| 代替手段（行動変容、自力での解決など） | 実践方法・効果の評判・継続率・挫折理由 | SNS、Q&Aサイト、ブログ、動画（YouTube等） |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W035",
+      "verdict": "対象外",
+      "knowledge_quote": "| 「何もしない」 | なぜ何もしないのか（理由・障壁・諦めの声） | SNS、Q&Aサイト、アンケート、動画（YouTube等） |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W036",
+      "verdict": "対象外",
+      "knowledge_quote": "| 「何もしない」 | なぜ何もしないのか（理由・障壁・諦めの声） | SNS、Q&Aサイト、アンケート、動画（YouTube等） |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W037",
+      "verdict": "対象外",
+      "knowledge_quote": "| 「何もしない」 | なぜ何もしないのか（理由・障壁・諦めの声） | SNS、Q&Aサイト、アンケート、動画（YouTube等） |",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": "",
+      "searched_for": "",
+      "content_absent_reason": "この種類の競合は、この成果物の調べる範囲に入っていない。第2章の成果物に「商品ではない解決方法7件と「何もしない」2件は、範囲の外に置いた。」とあり、第3章は第2章の範囲内の全競合を調べる（第3章ナレッジ「第2章 | 競合の範囲定義 | 調査対象の確定（範囲内の全競合）」）。デジタル商品はどの選択肢にも含まれていない",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W039",
+      "verdict": "合格",
+      "knowledge_quote": "- 満足点：何に満足しているか（＝現在満たされている欲求と条件）",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "満足点",
+        "その商品やサービスで、いま満たされていること",
+        "使った人の満足点と不満点（49件）"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W040",
+      "verdict": "合格",
+      "knowledge_quote": "- 不満点：何に不満があるか（＝満たされていない条件、競合の弱点）",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "不満点",
+        "その商品やサービスで、満たされていないこと。競合の弱みになる"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W041",
+      "verdict": "合格",
+      "knowledge_quote": "- 見込み客の言葉：見込み客が使っている表現をそのまま記録する（第6章のベネフィット洗い出しに使う）",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "見込み客が、この欲求について話す時に使っている言葉です。第6章でベネフィットを書く時に、見込み客の言葉として使います。",
+        "使った人の声（原文）",
+        "見込み客の言葉・出典・読めなかったページを開く"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W042",
+      "verdict": "合格",
+      "knowledge_quote": "(c) 迷った時のデフォルト＝満足・不満のいずれか判別できない言及は満足点・不満点に計上せず、見込み客の言葉としてのみ記録する。",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "声が、調べている商品への声かを先に確かめました。たとえば「前に使っていたマットレスは腰が痛かったが、これで治った」は、前のマットレスへの不満なので、調べている商品の不満点には入れていません",
+        "満足とも不満とも決められない声は、満足点・不満点に入れず、見込み客の言葉としてだけ残しました（各選択肢の「言葉・出典・確認できなかったページを開く」の中にあります）"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W044",
+      "verdict": "合格",
+      "knowledge_quote": "- 競合ごとに提供内容・訴求・価格・チャネルを調査する。",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "提供内容",
+        "前に出している言葉（訴求）",
+        "価格（2026-12-01 確認）",
+        "売っている場所"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W045",
+      "verdict": "合格",
+      "knowledge_quote": "- 見込み客の声（満足点・不満点）を競合別に分析する。",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "使った人の満足点と不満点（49件）",
+        "商品・サービス",
+        "12の選択肢の見渡し"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "商品開発_03-W046",
+      "verdict": "合格",
+      "knowledge_quote": "- 競合の種類ごとの情報源の使い分けを明確にし、ボット対策のあるプラットフォームは手動対応を案内する",
+      "name_required": false,
+      "name_required_quote": "",
+      "artifact_quote": [
+        "競合の種類ごとに、声を集めた場所",
+        "特に Amazon の★1〜2のレビューは、不満点をいちばん多く含む材料です。Chrome 拡張の「収集ツール」で集めるか、ページの文をコピーして貼り付けていただければ、この章に足します。"
+      ],
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": ""
+    },
+    {
+      "item_id": "excess_01",
+      "verdict": "過剰",
+      "knowledge_quote": "",
+      "artifact_quote": "この調査を頼まれた時の情報では100日のお試しだったが、2026-12-01 時点の日本公式サイトは『120日間 無料トライヤル』と表示している。",
+      "location": "選択肢1 エマ・スリープ 提供内容の欄",
+      "note": "調査を頼まれた時の情報との食い違いという作業の経緯の記述で、競合の提供内容にも使った人の声にも当たらない。"
+    },
+    {
+      "item_id": "excess_02",
+      "verdict": "過剰",
+      "knowledge_quote": "",
+      "artifact_quote": "選択肢の名前の『厚型』と付く商品は公式には無い。薄型の『折りたたみマットレス T2』（6cm・30日トライアル）は除き、厚みのある Z1・Cube を調べた。",
+      "location": "選択肢1 BLUEBOX マットレス 提供内容の欄",
+      "note": "調べる商品をどう絞ったかという調べ方の経緯の記述で、43件のどの要求にも当たらない（共通の定義も作業の経緯は載せないとしている）。"
+    },
+    {
+      "item_id": "excess_03",
+      "verdict": "過剰",
+      "knowledge_quote": "",
+      "artifact_quote": "エマ・スリープ マットレス：みん評 https://minhyo.jp/emma-mattress（平均2.78・8件、全件取得）（ブラウザで開いて集めた）",
+      "location": "選択肢1 出典の補足",
+      "note": "口コミを取得した件数と取得手段（ブラウザで開いて集めた）の説明で、探し方・数え方の記述。ボット対策の手動対応の案内にも、出どころの表示にも当たらない。"
+    },
+    {
+      "item_id": "excess_04",
+      "verdict": "過剰",
+      "knowledge_quote": "",
+      "artifact_quote": "マックスシェアー 高反発マットレス：楽天 https://review.rakuten.co.jp/item/1/201798_10057661/1.1/（平均4.28・8,321件。★1が166件・★2が183件。★での絞り込みはブラウザで開いてもできず、★で絞らずに表示された30件を取得）（ブラウザで補った）",
+      "location": "選択肢2 出典の補足",
+      "note": "★別の件数と、絞り込みができなかった事情・取得した件数という探し方の説明。要求にある出どころの表示を超えている。"
+    },
+    {
+      "item_id": "excess_05",
+      "verdict": "過剰",
+      "knowledge_quote": "",
+      "artifact_quote": "じぶんまくら：みん評 https://minhyo.jp/jibunmakura（平均3.36・654件、満足度の低い順の1ページ目10件を取得。元従業員の投稿2件と、枕以外の商品〔敷ふとん・マットレス・靴底〕への不満は計上していない）（ブラウザで開いて集めた）",
+      "location": "選択肢4 出典の補足",
+      "note": "取得した件数と、計上しなかった投稿の除外の説明という数え方・探し方の記述。満足点・不満点の判定規則の結果としては残るが、成果物に載せる指定はない。"
+    },
+    {
+      "item_id": "excess_06",
+      "verdict": "過剰",
+      "knowledge_quote": "",
+      "artifact_quote": "Amazon のように、自動では開けないページがありました。開けなかったページは、選択肢ごとの「取れなかったページ」と、下の「まだ集まっていない声」に載せています。「取れなかったページ」に付けた番号は、開けなかった理由です（403＝アクセスを断られた、404＝ページが見つからない、429＝アクセスが多すぎて断られた、503＝サーバーが混み合っていた）。",
+      "location": "競合の種類ごとに、声を集めた場所",
+      "note": "番号（403・404・429・503）の説明だが、各選択肢の「読めなかったページ」には番号が出ていない。載っていない番号の凡例で、探し方の説明にあたる。"
+    },
+    {
+      "item_id": "excess_07",
+      "verdict": "過剰",
+      "knowledge_quote": "",
+      "artifact_quote": "2026年12月1日に、各社の公式サイト、楽天・Yahoo!ショッピングなどの売り場、口コミサイト、SNS、Yahoo!知恵袋、ブログを調べました。自動で開けなかった口コミサイトの一部と BLUEBOX の公式サイトは、ブラウザで開いて補いました。",
+      "location": "インプットデータ（公式サイト・売り場・口コミの調査）",
+      "note": "調べた場所の経緯と、ブラウザで補ったという取得手段の説明。要求は情報源の使い分けと手動対応の案内までで、この取得経緯の記述は求めていない。"
+    }
+  ],
+  "dropped": [
+    {
+      "item_id": "商品開発_03_1-005",
+      "verdict": "合格",
+      "knowledge_quote": "| 競合調査（`商品開発編_第3章_競合調査_{商品名}.html`） |",
+      "name_required": true,
+      "name_required_quote": "成果物名は、各章の「成果物」に書いた名前にする",
+      "artifact_quote": "競合調査 — EC新商品",
+      "searched_for": "",
+      "content_absent_reason": "",
+      "undecidable_reason": "",
+      "conflict_claimed": false,
+      "conflict_quotes": [],
+      "missing_material": "",
+      "drop_reasons": [
+        "name_required_quote がナレッジ本文に存在しない"
+      ]
+    },
+    {
+      "item_id": "excess_08",
+      "verdict": "過剰",
+      "knowledge_quote": "",
+      "artifact_quote": "公開後の見直し | 調べた時点から変わった価格・お試しの表示がないかを確かめ、足りなかった声を補う | 価格と表示を確かめた日（2026-12-01）が付いた表と、「まだ集まっていない声」",
+      "location": "活用先の表の「公開後の見直し」の行",
+      "note": "ナレッジが受け取る先として挙げているのは後の章であり、公開後に価格や表示を見直すという工程は、ナレッジのどこにも求められていない。",
+      "drop_reasons": [
+        "過剰 の artifact_quote が成果物に存在しない"
+      ]
+    }
+  ],
+  "summary": {
+    "judged": 51,
+    "kept": 49,
+    "dropped": 2,
+    "kept_by_verdict": {
+      "対象外": 22,
+      "合格": 20,
+      "過剰": 7
+    },
+    "dropped_by_reason": {
+      "name_required_quote がナレッジ本文に存在しない": 1,
+      "過剰 の artifact_quote が成果物に存在しない": 1
+    }
+  }
+}

@@ -1,0 +1,5 @@
+{"chapter":"商品開発_08","artifact":"成果物/商品開発編_第8章1_製造サイドに渡す要件定義書_EC新商品.html","round":"変わった所だけを確かめる回(8-1r3)","theory_version":"2026-12-01_1831",
+"step9c_1":{"rejudged":6,"verdicts":{"合格":6},"verify_kept":6,"verify_dropped":0,"earlier_verify":{"kept":36,"dropped":6}},
+"step6_machine":{"fail":0,"warn":1,"warn_note":"REFERENCE_ONLY(R14の括弧)は説明であり参照のみではないため乖離に含めず(判断済み)"},
+"step6_7":"行わず(利用者の判断)","browser":"見ていない(利用者の判断で合格)","step6b":"今回は行わず",
+"divergence":0,"unresolved":[],"step9_5":"第8章2の確認が終わるまで行わない","runlog_check":"rc=0"}

@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>見込み客リサーチ — EC新商品｜商品開発編 第4章</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* B-2 配色パレット */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f5f4f0;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --text: #1a1a1a;
+  --text-secondary: #6b6860;
+  --text-muted: #9b978f;
+  --accent: #2563eb;
+  --accent-light: #eff4ff;
+  --accent-border: #c7d7fd;
+  --positive: #0c7a5c;
+  --positive-bg: #eef8f4;
+  --positive-border: #c4e8db;
+  --caution: #92400e;
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --negative: #dc4a22;
+  --negative-bg: #fef2ee;
+  --negative-border: #fcd5c8;
+  --accent-purple: #6d28d9;
+  --accent-purple-bg: #ede9fe;
+  --accent-purple-border: #c4b5fd;
+  --emphasis-band: #4f46e5;
+  --step-1: #eef1f6;
+  --step-2: #d5dfef;
+  --step-3: #b3c6e6;
+  --step-4: #8aa8d8;
+  --step-5: #5f83c4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+/* B-3 タイポグラフィ */
+:root {
+  --font-sans: 'Noto Sans JP', -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+h1, h2, h3, h4, th, .summary-card .label, .summary-card .sub { word-break: auto-phrase; }
+th, td, .summary-card { text-wrap: pretty; }
+
+/* B-1 ページ全体の骨格 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sec {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.sec:last-child { border-bottom: none; }
+.sec h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.sec h3 {
+  font-size: 20px;
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin: 48px 0 12px;
+}
+.sec h2 + h3 { margin-top: 24px; }
+.sec h3:first-child { margin-top: 0; }
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.report-footer {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding: 22px 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.report-footer p { margin: 0; }
+
+/* B-1 ヒーローヘッダー */
+.hero {
+  background: linear-gradient(135deg, #f8f7f4 0%, #eef0f5 50%, #f0f4ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '02';
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  font-family: var(--font-serif);
+  font-size: 220px;
+  font-weight: 600;
+  color: rgba(37,99,235,.05);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-meta span::before { content: '— '; }
+
+/* A-I-3 見出し */
+.sec h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 40px 0 8px;
+}
+.sec h2 + h4, .sec h3 + h4 { margin-top: 24px; }
+.sec h4:first-child { margin-top: 0; }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; }
+.about-card > div { margin-bottom: 18px; }
+.about-card > div:last-child { margin-bottom: 0; }
+
+/* B-4 コンテンツ要素 */
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.guide-box, .source-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.guide-box h4, .source-box h4 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.guide-box p, .source-box p { margin-bottom: 8px; }
+.guide-box p:last-child, .source-box p:last-child { margin-bottom: 0; }
+
+.prose {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.market-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+.market-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.option-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
+.option-card h4 { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+.option-card .def-body { font-size: 13px; line-height: 1.75; }
+
+/* B-5 テーブル */
+.table-container { margin-bottom: 24px; }
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafaf6; }
+tbody td {
+  min-width: 140px;
+}
+tbody td.col-fixed-vocab {
+  white-space: nowrap;
+  text-align: center;
+}
+tbody td.col-longtext {
+  min-width: 260px;
+}
+.table-wrap-sub {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.table-wrap-sub table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sub-table-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 8px; }
+
+/* B-16 コンテナ内縦スクロール固定ヘッダー */
+.table-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+@media print {
+  .table-scroll { max-height: none; overflow: visible; }
+}
+
+/* B-14 スティッキー文脈列（左固定） */
+.table-scroll thead th.col-ctx-1,
+.table-scroll tbody td.col-ctx-1 {
+  position: sticky;
+  left: 0;
+  width: 70px;
+  min-width: 70px;
+  white-space: nowrap;
+}
+.table-scroll thead th.col-ctx-2,
+.table-scroll tbody td.col-ctx-2 {
+  position: sticky;
+  left: 70px;
+  min-width: 200px;
+}
+.table-scroll tbody td.col-ctx-1,
+.table-scroll tbody td.col-ctx-2 {
+  background: var(--surface);
+  z-index: 5;
+}
+.table-scroll thead th.col-ctx-1,
+.table-scroll thead th.col-ctx-2 {
+  background: var(--surface-alt);
+  z-index: 11;
+}
+/* 固定した範囲の右端を示す罫線は、最後の文脈列に付ける（この表は2列固定） */
+.option-table thead th.col-ctx-2,
+.option-table tbody td.col-ctx-2 { border-right: 1px solid var(--border); }
+/* 表ごとの列幅 */
+.option-table td.col-kind { min-width: 170px; }
+.option-table td.col-example { min-width: 300px; }
+.option-table td.col-how { min-width: 260px; }
+
+/* A-III-1 テーブルの読み方ガイド */
+.read-guide {
+  display: grid;
+  grid-template-columns: fit-content(200px) 1fr;
+  gap: 8px 18px;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+.read-guide dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.read-guide dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* B-6 ボックス */
+.confirmed-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 24px 0;
+}
+.confirmed-box h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+.confirmed-box ul { margin: 0; padding-left: 18px; }
+.confirmed-box li { margin-bottom: 4px; }
+.confirmed-box li:last-child { margin-bottom: 0; }
+
+.box-quote {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 12px 0;
+}
+.box-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* B-7 バッジ */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 100px; white-space: nowrap; border: 1px solid; }
+.badge-positive { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+.badge-caution { background: var(--caution-bg); color: var(--caution); border-color: var(--caution-border); }
+.badge-negative { background: var(--negative-bg); color: var(--negative); border-color: var(--negative-border); }
+.badge-neutral { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.badge-kind { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+.badge-lg { min-width: 76px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-width: 2px; text-align: center; }
+
+/* B-9 サマリーグリッドカード */
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+.summary-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.summary-card .value { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--accent); }
+.summary-card .unit { font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+.summary-card .sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.summary-card.status-positive .value { color: var(--positive); }
+.summary-card.status-caution .value { color: var(--caution); }
+.summary-card.status-muted .value { color: var(--text-muted); }
+
+/* B-10 テーブルコピーボタン */
+.table-container { position: relative; }
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.table-container:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  z-index: 12;
+}
+.table-container:not(:has(.toolbar-left > *)) thead th:last-child { padding-right: 52px; }
+.table-container.is-scroll-x:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: static;
+  padding: 8px 0;
+  justify-content: flex-end;
+}
+.table-container.is-scroll-x thead th:last-child { padding-right: 16px; }
+.table-toolbar .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+  padding: 0;
+}
+.copy-btn:hover {
+  background: #fff;
+  color: var(--text);
+}
+.copy-btn.copied {
+  background: var(--positive);
+  color: #fff;
+  border-color: var(--positive);
+}
+
+/* B-13 テーブルのフィルター機能 */
+.table-toolbar .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.filter-group label { font-weight: 600; }
+.filter-group select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+tbody tr.filtered-out { display: none; }
+
+/* B-1 インプットデータ */
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.input-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.input-card .input-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.input-card .input-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.input-card .input-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 100px; border: 1px solid; }
+.input-badge.real { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.input-badge.mock { background: var(--surface); color: var(--text-secondary); border-color: var(--text-muted); border-style: dashed; }
+.input-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.input-list li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.input-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* B-17 フロート目次 */
+.is-float-band-l .container { padding-left: 36px; }
+.is-float-band-l .toc-toggle {
+  left: 0;
+  writing-mode: vertical-rl;
+  padding: 12px 6px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+.toc-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: all .15s;
+}
+.toc-toggle:hover {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.toc-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  width: 320px;
+  max-height: 80vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  overflow-y: auto;
+  display: none;
+}
+.toc-panel.open { display: block; }
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.toc-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.toc-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.toc-close:hover { background: var(--surface-alt); color: var(--text); }
+.toc-body { padding: 8px 0; }
+.toc-body details { border-bottom: 1px solid var(--border-light); }
+.toc-body details:last-child { border-bottom: none; }
+.toc-body summary {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toc-body summary::-webkit-details-marker { display: none; }
+.toc-body summary::before {
+  content: '\25B6';
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform .15s;
+}
+.toc-body details[open] > summary::before { transform: rotate(90deg); }
+.toc-body summary:hover { background: var(--surface-alt); }
+.toc-body summary.toc-active { color: var(--accent); background: var(--accent-light); }
+.toc-item {
+  display: block;
+  padding: 6px 18px 6px 36px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc-item:hover { background: var(--surface-alt); color: var(--text); }
+.toc-item.toc-active { color: var(--accent); font-weight: 600; }
+.toc-item-id {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 6px;
+}
+@media print { .toc-toggle, .toc-panel { display: none !important; } }
+
+/* B-20 定義集 サイドパネル */
+.glossary-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+.glossary-float[open] {
+  z-index: 1100;
+}
+.glossary-float__summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  user-select: none;
+  white-space: nowrap;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.glossary-float__summary::-webkit-details-marker { display: none; }
+.glossary-float__summary::marker { display: none; }
+.glossary-float__summary:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transform: translateY(-1px);
+}
+.glossary-float__label { line-height: 1; }
+.glossary-float[open] .glossary-float__body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, calc(100vw - 32px));
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid var(--border);
+  padding: 32px 28px 28px;
+  box-shadow: -16px 0 32px rgba(0,0,0,0.18);
+  z-index: 1001;
+  animation: glossary-slide-in 0.22s ease-out;
+}
+@keyframes glossary-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.glossary-float[open] .glossary-float__summary {
+  position: fixed;
+  bottom: 24px;
+  right: calc(min(480px, 100vw - 32px) + 16px);
+  z-index: 1002;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .glossary-float[open] .glossary-float__summary {
+    top: 0;
+    bottom: auto;
+    right: 0;
+    width: min(480px, calc(100vw - 32px));
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 15px 28px;
+  }
+  .glossary-float[open] .glossary-float__body { padding-top: 76px; }
+}
+.glossary-float[open] .glossary-float__label::after {
+  content: '  ✕';
+  margin-left: 4px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.glossary-float__body .guide-box { margin-bottom: 18px; }
+.glossary-float__body h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.glossary-float__body table { font-size: 13px; width: 100%; border-collapse: collapse; }
+.glossary-float__body table th,
+.glossary-float__body table td { padding: 8px 10px; vertical-align: top; line-height: 1.6; }
+@media (max-width: 640px) {
+  .glossary-float { bottom: 16px; right: 16px; }
+}
+.is-float-band-r .container { padding-right: 36px; }
+.is-float-band-r .glossary-float:not([open]) { right: 0; writing-mode: vertical-rl; }
+.is-float-band-r .glossary-float:not([open]) .glossary-float__summary,
+.is-float-band-r .modal-float {
+  right: 0;
+  writing-mode: vertical-rl;
+  padding: 14px 6px;
+  border-radius: 8px 0 0 8px;
+}
+
+/* 図（この成果物で作った部品） */
+.fig {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.fig-title { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.fig-note { font-size: 12px; color: var(--text-secondary); margin-top: 12px; line-height: 1.7; }
+.nest-outer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-alt);
+}
+.nest-outer-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.nest-group-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.nest-group-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+.nest-inner-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.nest-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.nest-inner-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.nest-inner-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.range-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.range-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.range-cell.range-chosen { background: var(--accent-light); border-color: var(--accent-border); }
+.range-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.range-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 768px) {
+  .nest-group-row, .nest-inner-row, .range-row { grid-template-columns: 1fr; }
+}
+
+/* B-1 レスポンシブ */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .sec { padding: 32px 0; }
+  .sec h2 { font-size: 22px; }
+  .sec h3 { font-size: 18px; }
+  .sec h4 { font-size: 16px; }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { font-size: 24px; }
+  .hero-inner { padding: 0 16px; }
+  .input-grid { grid-template-columns: 1fr; }
+}
+
+/* B-1 印刷用スタイル */
+@media print {
+  body { background: #fff; }
+  .hero { padding: 32px 0 24px; }
+  .hero::before { display: none; }
+  .glossary-float { display: none !important; }
+  .table-toolbar { display: none; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  thead { display: table-header-group; }
+  thead th { position: static; }
+  tbody td.col-ctx-1, tbody td.col-ctx-2, tbody td.col-ctx-3,
+  thead th.col-ctx-1, thead th.col-ctx-2, thead th.col-ctx-3 { position: static; }
+  tr { break-inside: avoid; }
+  .sec, .guide-box, .source-box, .option-card, .market-card,
+  .interpretation-comment, .confirmed-box { break-inside: avoid; }
+  .sec { padding: 24px 0; }
+}
+
+a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<button class="toc-toggle" onclick="toggleToc()">目次</button>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-header"><span class="toc-header-title">目次</span><button class="toc-close" onclick="toggleToc()">&times;</button></div>
+  <div class="toc-body">
+    <details open>
+      <summary data-group="group-top">見込み客リサーチ — EC新商品</summary>
+      <a class="toc-item" href="#sec-summary" onclick="tocJump(event)">サマリー</a>
+      <a class="toc-item" href="#sec-about" onclick="tocJump(event)">この成果物について</a>
+      <a class="toc-item" href="#sec-background" onclick="tocJump(event)">背景にある考え方</a>
+      <a class="toc-item" href="#sec-levels" onclick="tocJump(event)">認知度ごとのリサーチ</a>
+      <a class="toc-item" href="#sec-cross" onclick="tocJump(event)">認知度をまたぐ仮説</a>
+      <a class="toc-item" href="#sec-survey" onclick="tocJump(event)">アンケートの設計</a>
+      <a class="toc-item" href="#sec-interview" onclick="tocJump(event)">インタビューの設計</a>
+      <a class="toc-item" href="#sec-unconfirmed" onclick="tocJump(event)">実際の見込み客では確かめていないこと</a>
+      <a class="toc-item" href="#usage" onclick="tocJump(event)">活用先</a>
+      <a class="toc-item" href="#sec-input" onclick="tocJump(event)">インプットデータ</a>
+    </details>
+  </div>
+</div>
+
+<div class="hero"><div class="hero-inner">
+  <div class="pill">商品開発編 第4章</div>
+  <h1>見込み客リサーチ — EC新商品</h1>
+  <div class="hero-meta"><span>出力日: 2026-12-01</span><span>モデル: claude-opus-5-5</span><span>実行環境: SI v2026-12-01_1255</span></div>
+</div></div>
+
+<div class="container" id="group-top">
+
+  <section class="sec" id="sec-summary">
+    <span class="section-label">SUMMARY</span>
+    <h2>サマリー</h2>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="label">確かめた仮説</div><div class="value">9<span class="unit">件</span></div><div class="sub">認知度ごと5件・認知度をまたぐもの4件</div></div>
+      <div class="summary-card status-positive"><div class="label">支える材料があった</div><div class="value">1<span class="unit">件</span></div><div class="sub">一部あった 7件</div></div>
+      <div class="summary-card status-muted"><div class="label">材料が見つからなかった</div><div class="value">1<span class="unit">件</span></div><div class="sub">反する材料は 0件</div></div>
+      <div class="summary-card"><div class="label">アンケートの設問</div><div class="value">45<span class="unit">問</span></div><div class="sub">インタビューの質問の案 33問</div></div>
+    </div>
+    <p class="prose">第1〜3章で分かったことから、見込み客について仮説を立てました。その仮説を、ネットの声と公開されている調査で確かめました。あとで見込み客に直接聞けるように、アンケートの設計とインタビューの質問の案も作りました。</p>
+    <div class="confirmed-box">
+      <h4>ここで分かったこと</h4>
+      <ul>
+        <li>枕の不満の1位は「高さが合わない」（400人中207人）。マットレスで買った後に気をつければよかった点は「硬さの見極め」23.2%が最も多い（「特になし」を除く）</li>
+        <li>自分に合う枕を見つけるのは難しいと思う人は95.9%。自分を「枕難民」だと思う人は90.2%</li>
+        <li>寝具を選ぶ時の情報源は、ネット検索61.4%・実店舗51.0%・口コミサイト38.6%。YouTube・X・Instagram は1〜4%</li>
+        <li>買う直前に、先払い・返す時の送料と手数料・返品を申し込めない期間が引っかかるという材料は、公開されている調査ではほとんど見つからなかった</li>
+        <li>椅子と寝具を比べた調査は見つからなかった</li>
+      </ul>
+      <p>仮説と判定は、Claude が立てて読み取ったものです。違うと思う所があれば、あとで変えられます。</p>
+    </div>
+    <div class="guide-box">
+      <h4>この結果は、実際の見込み客では確かめていません</h4>
+      <p>商品開発編の初めに、見込み客に直接聞く調べ（アンケートとインタビュー）は行わないと決めていただきました。ここに載せた声は、すでに商品を使った人と、ネットで質問している人の声です。調査の数字は、各社が公開している調査の値です。確かめていないことは「実際の見込み客では確かめていないこと」にまとめました。あとでアンケートとインタビューを行ったら、その結果でこの成果物を直します。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-about">
+    <span class="section-label">ABOUT</span>
+    <h2>この成果物について</h2>
+    <div class="about-card"><div>
+      <h4>この成果物は何の文書か</h4>
+      <p>見込み客が、商品からの距離（認知度）ごとに、何に困り、何を気にしているかの仮説を立て、ネットの声と公開されている調査で確かめた文書です。あとで見込み客に直接聞くためのアンケートの設計と、インタビューの質問の案も載せています。</p>
+      <p>この章は、第1章のメイン顕在欲求、第2章の競合の範囲、第3章の競合調査を受け取ります。ここで確かめた声と数字は、第5章で、見込み客が選ぶ時に見ている点（条件）を取り出す材料になります。</p><p>仮説は、認知度ごとの5つのほかに、認知度に関係なく見込み客に共通しそうなこと（店と家の違い・合わない理由・情報源・椅子と寝具の違い）の4つも立て、「認知度をまたぐ仮説」にまとめました。確かめられなかったことは、「実際の見込み客では確かめていないこと」にまとめています。この節の分け方は Claude が決めたもので、あとで変えられます。</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="sec-background">
+    <h2>背景にある考え方</h2>
+    <h3>認知度：見込み客と商品の距離</h3>
+    <p>同じ欲求を持つ人でも、商品からの距離によって、気にしていることが違います。この距離を認知度といい、5段に分けます。数字が大きいほど、商品から遠い人です。</p>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:700px"><thead><tr><th class="col-ctx-1">認知度</th><th>見込み客の状態</th></tr></thead><tbody><tr><td class="col-ctx-1">認知度5</td><td>問題を認識していない</td></tr><tr><td class="col-ctx-1">認知度4</td><td>問題は認識しているが、課題と思っていない（問題が未解決のまま放置されている）</td></tr><tr><td class="col-ctx-1">認知度3</td><td>課題と認識しているが、解決手段を知らない</td></tr><tr><td class="col-ctx-1">認知度2</td><td>手段は知っているが、どの商品か決まっていない</td></tr><tr><td class="col-ctx-1">認知度1</td><td>需要が生まれている（買う直前）</td></tr></tbody></table></div></div></div>
+    <h3>仮説の確かめ方</h3>
+    <p>仮説ごとに、公開されている調査の数字と、ネットの声を集め、次の4つで判定しました。</p>
+    <dl class="read-guide">
+      <dt>支える材料がある</dt><dd>仮説のとおりだと言える数字や声がある</dd>
+      <dt>一部ある</dt><dd>仮説の一部は確かめられたが、残りは材料が見つからなかった</dd>
+      <dt>反する材料がある</dt><dd>仮説と逆の数字や声がある</dd>
+      <dt>見つからない</dt><dd>確かめる材料が見つからなかった</dd>
+      <dt>声の主の認知度</dt><dd>声を書いた人が、どの認知度の人かが文から読み取れた時だけ書いています。読み取れない時は「読み取れない」です</dd>
+    </dl>
+    <h3>アンケートの4つの層</h3>
+    <p>アンケートは、4つの層で組み立てます。第1層で、悩みではなく生活の場面で人を集めます。第2層の1問で、答えた人を認知度で5つに分けます。第3層では、認知度ごとに違う設問を聞きます。第4層は全員に聞く共通の設問です。この設計で、認知度1〜5の全員から答えを取れます。</p>
+  </section>
+
+  <section class="sec" id="sec-levels">
+    <h2>認知度ごとのリサーチ</h2>
+    <p class="section-desc">見込み客が認知度ごとに何に困り、何を気にしているかを知るために、認知度ごとに仮説を立て、ネットの声と公開されている調査で確かめました。判定の物差しは「背景にある考え方」の4つの判定です。5つの仮説は、どれも「一部ある」でした。声の主の認知度が読み取れたのは、認知度2の声だけでした。</p>
+    <h3>5つの認知度の見渡し</h3>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">認知度</th><th>仮説</th><th>判定</th><th>調査</th><th>ネットの声</th><th>アンケートの設問</th><th>インタビューの質問</th></tr></thead><tbody><tr><td class="col-ctx-1"><a href="#lv-5">認知度5</a></td><td>朝の首・肩のこり、寝起きの腰の痛み、座っている時の腰やお尻の痛みを、寝具や椅子が体に合っていないせいだと思っていない人がいる</td><td><span class="badge badge-caution">一部ある</span></td><td>2件</td><td>1件</td><td>6問</td><td>4問</td></tr><tr><td class="col-ctx-1"><a href="#lv-4">認知度4</a></td><td>枕・マットレス・椅子が合っていないかもと感じながら、「買っても合うか分からない」「前に買って失敗した」ために、買い替えずに使い続けている人がいる</td><td><span class="badge badge-caution">一部ある</span></td><td>4件</td><td>3件</td><td>7問</td><td>5問</td></tr><tr><td class="col-ctx-1"><a href="#lv-3">認知度3</a></td><td>体に合う寝具・椅子を選びたいが、買う前にどう確かめればよいか分からない。店で数分寝てみる・座ってみる以外の方法を知らない</td><td><span class="badge badge-caution">一部ある</span></td><td>3件</td><td>3件</td><td>9問</td><td>6問</td></tr><tr><td class="col-ctx-1"><a href="#lv-2">認知度2</a></td><td>お試し期間・オーダーメイド・計測・レンタルなどの手段は知っているが、どれを選ぶかで迷う。選ぶ時に見ている点は、返品の条件、高さや硬さを変えられるか、価格</td><td><span class="badge badge-caution">一部ある</span></td><td>4件</td><td>2件</td><td>6問</td><td>5問</td></tr><tr><td class="col-ctx-1"><a href="#lv-1">認知度1</a></td><td>買う直前に、先にお金を払うこと、返す時の送料・手数料、重い物を送り返す手間、返品を申し込めない期間が引っかかる</td><td><span class="badge badge-caution">一部ある</span></td><td>2件</td><td>1件</td><td>6問</td><td>4問</td></tr></tbody></table></div></div></div>
+    <div class="option-card" id="lv-5">
+<h3>認知度5：問題を認識していない</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p><p>朝の首・肩のこり、寝起きの腰の痛み、座っている時の腰やお尻の痛みを、寝具や椅子が体に合っていないせいだと思っていない人がいる</p></div>
+<p class="prose">ネットの声からは、声の主が認知度5だと読み取れるものは見つかりませんでした。</p>
+<h4>ネットの声と公開されている調査で確かめた結果</h4>
+<p><span class="badge badge-caution">一部ある</span> 朝に腰や肩の痛み・だるさを感じる人が46.6%いることと、枕とマットレスの相性を意識していない人が47%いることは確かめられた。ただし、その痛みを寝具や椅子のせいだと思っていない人がどれだけいるかを聞いた調査と声は見つからなかった。</p><div class="sub-table-label">公開されている調査（2件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">調査の主体と名前</th><th>時期</th><th>対象と人数</th><th>数字や結果</th><th>URL</th></tr></thead><tbody><tr><td class="col-ctx-1">フランスベッド株式会社（発表元：フランスベッドホールディングス株式会社）「快眠のための習慣・環境と睡眠の質に関する調査」</td><td>2026年7月（発表 2026年8月26日）</td><td>全国の20代〜60代の男女 1,000名（インターネット調査）</td><td>起床時の疲労感（腰・肩のこりや痛み、身体のだるさなど）：「やや感じる」31.8%、「非常に感じる」14.8%、合計46.6%。睡眠の質向上のために見直したいもの：「枕」36.7%、「マットレス・敷布団などの敷寝具」34.8%。敷寝具の使用年数は「10年以上」32.7%が最多。敷寝具に「非常に不満」の人の66.1%が10年以上使用。体の不調の原因を寝具と思うかの設問は本文になし</td><td>https://kyodonewsprwire.jp/release/202608254647</td></tr><tr><td class="col-ctx-1">WeChoice（株式会社FoR）</td><td>2025年4月23日〜4月25日</td><td>20代〜60代の男女 100名</td><td>敷布団・マットレスとの相性の意識：「意識していない」47%、「少しだけ意識した」41%、「意識した」9%、「よくわからない」3%。枕で改善したい悩み：首・肩こり54%、寝付きにくさ24%、朝の疲れ12%</td><td>https://www.excite.co.jp/news/article/Prtimes_2025-05-10-64894-118/</td></tr></tbody></table></div></div></div><div class="sub-table-label">ネットの声（1件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">声（原文）</th><th>出どころ</th><th>声の主の認知度</th></tr></thead><tbody><tr><td class="col-ctx-1">「オーダーメイド枕を使用してるのですが首・背中が痛みます マットレスも自宅で使用しているものをお店に持って行きそのマットレスで枕の調整をしています。（中略）このような状態が一年以上続いています。 ここまで来ると寝具ではなく体の方に原因があるのではと疑っています。」</td><td>Yahoo!知恵袋（2026/2/25） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11325701851 ※寝具を一度疑ったうえで体を疑い始めた人の声。H5（寝具のせいだと思っていない）とは向きが違う</td><td>読み取れない</td></tr></tbody></table></div></div></div><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>https://kyodonewsprwire.jp/release/202608254647（設問の文言と選択肢ごとの数字（図1〜図8は画像のため本文から読めなかった））</li><li>-（首・肩・腰の痛みの原因を寝具や椅子だと思うかを聞いた調査（検索で見つからなかった））</li></ul></details>
+<div class="sub-table-label">あとでアンケートを行う時に、この認知度の人に聞く設問（6問）</div>
+<div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">番号</th><th>設問文</th><th>形式</th><th>選択肢</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">5-1</td><td>「朝起きた時の首や肩のこり、座っている時の腰の疲れなどは、ふだんどのようにしていますか？」</td><td>自由入力</td><td>-</td><td>H5</td></tr><tr><td class="col-ctx-1">5-2</td><td>「寝具や椅子が体に合っているかが気にならないのは、なぜだと思いますか？」</td><td>自由入力</td><td>-</td><td>H5</td></tr><tr><td class="col-ctx-1">5-3</td><td>「家で試してから買える（お試し期間や返品保証が付いた）枕・マットレス・椅子を見かけたことはありますか？」</td><td>選択式（単一）</td><td>商品を購入したことがある／見かけたことはあるが購入したことはない／見かけたことがない／わからない</td><td>H5</td></tr><tr><td class="col-ctx-1">5-4</td><td>「毎日の睡眠や、座って過ごす時間の中で、不便だと感じることや、困っていること・改善したいことがあれば教えてください」</td><td>自由入力</td><td>-</td><td>H5</td></tr><tr><td class="col-ctx-1">5-5</td><td>「理想の睡眠や、座って過ごす時間はどんな状態ですか？」</td><td>自由入力</td><td>-</td><td>H5</td></tr><tr><td class="col-ctx-1">5-6</td><td>「過去に、最初は気にしていなかったのに後から『実は気になっていた』と気づいた経験はありますか？あれば、何がきっかけで気づきましたか？」</td><td>自由入力</td><td>-</td><td>H5</td></tr></tbody></table></div></div></div>
+
+<div class="sub-table-label">あとでインタビューを行う時に、この認知度の人に聞く質問の案（4問）</div>
+<div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">番号</th><th>分類</th><th>質問</th><th>取るもの</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">I5-1</td><td>オープニング</td><td>「毎晩どんなふうに寝ていますか。夜寝るところから、朝起きて昼までのことを、最初から話してもらえますか」</td><td>言葉遣い</td><td>H5</td></tr><tr><td class="col-ctx-1">I5-2</td><td>深掘り</td><td>「以前、寝起きのつらそうな様子や座り方について、誰かに言われたことはありますか。その時のことを教えてください」</td><td>感情</td><td>H5</td></tr><tr><td class="col-ctx-1">I5-3</td><td>深掘り</td><td>「もし朝の首や肩のこりが、寝具や椅子のせいだと分かったとしたら、どんなことが起きそうですか」</td><td>条件の背景</td><td>H5</td></tr><tr><td class="col-ctx-1">I5-4</td><td>深掘り</td><td>「最初は気にしていなかったのに、あとから気になり始めたことがあれば、その時に何が起きていたか教えてください」</td><td>感情</td><td>H5</td></tr></tbody></table></div></div></div>
+</div><div class="option-card" id="lv-4">
+<h3>認知度4：問題は認識しているが、課題と思っていない</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p><p>枕・マットレス・椅子が合っていないかもと感じながら、「買っても合うか分からない」「前に買って失敗した」ために、買い替えずに使い続けている人がいる</p></div>
+<p class="prose">ネットの声からは、声の主が認知度4だと読み取れるものは見つかりませんでした。</p>
+<h4>ネットの声と公開されている調査で確かめた結果</h4>
+<p><span class="badge badge-caution">一部ある</span> いまの枕に不満がある人が約6割、自分を「枕難民」だと思う人が9割、合わなかった時が不安という人が67.1%いることは確かめられた。ただし、合うか分からないから買い替えずに使い続けている、というつながりを直接聞いた調査はなく、声には何度も買い替えている人が多かった。</p><div class="sub-table-label">公開されている調査（4件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">調査の主体と名前</th><th>時期</th><th>対象と人数</th><th>数字や結果</th><th>URL</th></tr></thead><tbody><tr><td class="col-ctx-1">株式会社KURUKURU（寝具ブランド「GOKUMIN」）「枕に関する実態調査」</td><td>本文に記載なし（調査概要は画像）</td><td>全国の枕を使用している生活者（10〜60代）400名</td><td>いまの枕の満足度：「やや不満がある」52.7%、「とても不満がある」11.7%。自分を「枕難民」だと思うか：「とてもそう思う」34%、「ややそう思う」56.2%（合計90.2%）</td><td>https://netshop.impress.co.jp/r/prtimes/items/000000321.000036491</td></tr><tr><td class="col-ctx-1">まくら株式会社「PilloBO（ピロボ）」</td><td>2021年4月12日〜2023年8月21日</td><td>全国のPilloBOユーザー 計129,000名（インターネットリサーチ）</td><td>「お使いの枕に満足していますか？」：満足 4.8%／やや満足 10.4%／普通 25.9%／やや不満 31.5%／不満 27.4%</td><td>https://prtimes.jp/main/html/rd/p/000000330.000010285.html</td></tr><tr><td class="col-ctx-1">まくらる（オーダーメイド枕の情報メディア）</td><td>2024年10月3日〜10月26日</td><td>全国の10代〜70代以上の男女 1,179名（インターネットリサーチ）</td><td>「オーダーメイド枕を購入する場合、どのような不安がありますか？」：「枕が合わなかった場合の不安」67.1%、「店員さんに押し売りされる不安」10.6%、「アフターサービスの不安」9.2%、「返品・交換ができるかの不安」5.8%</td><td>https://resemom.jp/release/prtimes/20241128/129213.html</td></tr><tr><td class="col-ctx-1">フランスベッド株式会社</td><td>2026年7月</td><td>全国の20代〜60代の男女 1,000名</td><td>敷寝具に「非常に不満」と答えた人の66.1%が10年以上使用</td><td>https://kyodonewsprwire.jp/release/202608254647</td></tr></tbody></table></div></div></div><div class="sub-table-label">ネットの声（3件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">声（原文）</th><th>出どころ</th><th>声の主の認知度</th></tr></thead><tbody><tr><td class="col-ctx-1">「枕を買いました。 また、失敗です。 高い枕（１万円位）も買いましたが、やはり今使っている枕が捨てられません。 今の枕はぼろぼろで、もう１０年以上使っていますが最適です。」</td><td>Yahoo!知恵袋（2011/3/4） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1356816783</td><td>読み取れない</td></tr><tr><td class="col-ctx-1">「今は新品のまくらをほおり出して掛布団を丸めて枕にしています、、、、。 もうずっと肩こりと、後頭部の微弱な痛みに悩んでいます。」</td><td>Yahoo!知恵袋（2025/6/2） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12315803502</td><td>読み取れない</td></tr><tr><td class="col-ctx-1">「市場には多様な枕がありすぎて、店舗で気に入って購入したものも、自宅で使うと合わないことが多い。プロに選んでもらっても、合わない場合があるので悩ましい。（女性29歳）」</td><td>マイボイスコム「寝具と睡眠」調査の自由回答（2025年3月） https://www.commercepick.com/?p=63856</td><td>読み取れない</td></tr></tbody></table></div></div></div><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>https://netshop.impress.co.jp/r/prtimes/items/000000321.000036491（調査時期・調査方法（調査概要が画像のため本文から読めなかった））</li><li>-（合うか分からないことを理由に買い替えを見送っている人の割合（検索で見つからなかった））</li></ul></details>
+<div class="sub-table-label">あとでアンケートを行う時に、この認知度の人に聞く設問（7問）</div>
+<div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">番号</th><th>設問文</th><th>形式</th><th>選択肢</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">4-1</td><td>「寝具や椅子が体に合っていないかもと気になるのは、どのような場面ですか？あてはまるものをすべて選んでください」</td><td>選択式（複数）＋その他（自由入力）</td><td>朝起きた時に首や肩がこっている／寝起きに腰が痛い／夜中に目が覚める・寝返りがしにくい／長く座っていると腰やお尻が痛くなる／座っているうちに姿勢が崩れる／旅行先やホテルの方がよく眠れた時／その他（自由入力）</td><td>H4・H5</td></tr><tr><td class="col-ctx-1">4-2</td><td>「替えるほどではないと思う理由にあてはまるものをすべて選んでください」</td><td>選択式（複数）＋その他（自由入力）</td><td>買っても体に合うか分からない／前に買って合わなかったことがある／高いお金をかけるほどではない／今のもので我慢できている／どれを選べばよいか調べるのが面倒／古い寝具や椅子の処分が面倒／こりや痛みが寝具や椅子のせいかどうか分からない／その他（自由入力）</td><td>H4</td></tr><tr><td class="col-ctx-1">4-3</td><td>「寝具や椅子が体に合っていないことに対して、何かしていることはありますか？あてはまるものをすべて選んでください」</td><td>選択式（複数）＋その他（自由入力）</td><td>何もせず我慢している／タオルを重ねる・枕の向きを変えるなどで調整している／ストレッチやマッサージをしている／湿布や痛み止めを使っている／整体・整骨院・マッサージ店に通っている／寝る姿勢や座る姿勢に気をつけている／その他（自由入力）</td><td>H4</td></tr><tr><td class="col-ctx-1">4-4</td><td>「どうなったら、本格的に寝具や椅子を替えようと思いますか？」</td><td>自由入力</td><td>-</td><td>H4</td></tr><tr><td class="col-ctx-1">4-5</td><td>「もし今の寝具や椅子を使い続けた場合、どのようなことが起きると思いますか？ また、それはどの程度深刻だと思いますか？」</td><td>自由入力</td><td>-</td><td>H4</td></tr><tr><td class="col-ctx-1">4-6</td><td>「寝具や椅子が体に合っていないこと（首・肩のこり、腰やお尻の痛みなど）が気になる頻度はどのくらいですか？」</td><td>選択式（単一）</td><td>毎日／週に数回／週に1回程度／月に数回／ほとんどない</td><td>H4</td></tr><tr><td class="col-ctx-1">4-7</td><td>「寝起きのつらそうな様子や座る姿勢について、家族や同居人から指摘されたことはありますか？」</td><td>選択式（単一）</td><td>よく指摘される／たまに指摘される／指摘されたことはない／同居人はいない</td><td>H4</td></tr></tbody></table></div></div></div>
+
+<div class="sub-table-label">あとでインタビューを行う時に、この認知度の人に聞く質問の案（5問）</div>
+<div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">番号</th><th>分類</th><th>質問</th><th>取るもの</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">I4-1</td><td>オープニング</td><td>「首や肩のこり、腰の痛みを感じた瞬間のことを詳しく教えてください。どんな場面でしたか」</td><td>言葉遣い</td><td>H4</td></tr><tr><td class="col-ctx-1">I4-2</td><td>深掘り</td><td>「それが一番ひどかった時のことを、映画のワンシーンを話すように教えてください。その時、頭の中で何を考えていましたか」</td><td>感情</td><td>H4</td></tr><tr><td class="col-ctx-1">I4-3</td><td>深掘り</td><td>「枕や椅子を替えようかと思ったのに、やめた時のことを教えてください。その時、何を見て、何をしましたか」</td><td>感情・条件の背景</td><td>H4</td></tr><tr><td class="col-ctx-1">I4-4</td><td>深掘り</td><td>「前に買って合わなかった寝具や椅子があれば、届いてから使わなくなるまでのことを教えてください」</td><td>感情・条件の背景</td><td>H4・HX1・HX2</td></tr><tr><td class="col-ctx-1">I4-5</td><td>深掘り</td><td>「どうなったら本格的に替えようと思いますか。もし家で何週間か使ってから返せるとしたら、替えますか。それはどうしてですか」</td><td>条件の背景</td><td>H4</td></tr></tbody></table></div></div></div>
+</div><div class="option-card" id="lv-3">
+<h3>認知度3：課題と認識しているが、解決手段を知らない</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p><p>体に合う寝具・椅子を選びたいが、買う前にどう確かめればよいか分からない。店で数分寝てみる・座ってみる以外の方法を知らない</p></div>
+<p class="prose">ネットの声からは、声の主が認知度3だと読み取れるものは見つかりませんでした。</p>
+<h4>ネットの声と公開されている調査で確かめた結果</h4>
+<p><span class="badge badge-caution">一部ある</span> 自分に合う枕を見つけるのが難しいと思う人が95.9%、オンラインで作れるオーダーメイド枕を知っている人が3.6%で、試せる場所を探す声もあった。一方、お店で作るオーダーメイド枕は83.8%が知っていて、店で数分寝てみる以外の方法を知らない、とまでは言えない。</p><div class="sub-table-label">公開されている調査（3件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">調査の主体と名前</th><th>時期</th><th>対象と人数</th><th>数字や結果</th><th>URL</th></tr></thead><tbody><tr><td class="col-ctx-1">株式会社KURUKURU（GOKUMIN）「枕に関する実態調査」</td><td>本文に記載なし</td><td>全国の枕を使用している生活者（10〜60代）400名</td><td>「自分に合う枕を見つけるのは難しいと思いますか。」：「とても難しい」46.2%、「やや難しい」49.7%、「あまり難しくない」4%</td><td>https://netshop.impress.co.jp/r/prtimes/items/000000321.000036491</td></tr><tr><td class="col-ctx-1">まくらる</td><td>2024年10月3日〜10月26日</td><td>全国の10代〜70代以上の男女 1,179名</td><td>「自宅にいながらオンライン枕診断で作れるオーダーメイド枕の存在は、知っていましたか？」：「知っている」3.6%、「知らなかったが興味がある」62.5%、「知らなかった・興味がない」33.9%。「オーダーメイド枕をお店で作れることを知っていましたか？」：「知っている」83.8%、「知らなかった」16.2%</td><td>https://resemom.jp/release/prtimes/20241128/129213.html</td></tr><tr><td class="col-ctx-1">眠ハック（サイト名。調査主体の明記なし）</td><td>2021年8月26日〜9月2日</td><td>20代〜60代の男女 730名（ネットアンケート）</td><td>購入時の寝心地確認の必要性：約40%が確認したいと回答（本文の記載。選択肢ごとの数字は画像）</td><td>https://koshisssczcz.com/mattress-marketing/</td></tr></tbody></table></div></div></div><div class="sub-table-label">ネットの声（3件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">声（原文）</th><th>出どころ</th><th>声の主の認知度</th></tr></thead><tbody><tr><td class="col-ctx-1">「どんな枕も合わず困っています。（肩こりストレートネック）ニトリで枕を見てきました、試し寝をしましたが、試し寝終盤、合計５分くらいしか寝てないとは思いますが首に違和感を感じました。」</td><td>Yahoo!知恵袋（2023/2/9） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11275262811</td><td>読み取れない</td></tr><tr><td class="col-ctx-1">「試しに寝てみたいのですが、寝れる場所ありますか？」</td><td>Yahoo!知恵袋（2025/12/10） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10323132250 ※特定の枕の名前を挙げて聞いている</td><td>2</td></tr><tr><td class="col-ctx-1">「同じような感触の枕を買う秘訣ってありますか？ お試し枕を探しています。」</td><td>Yahoo!知恵袋（2011/3/4） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1356816783</td><td>読み取れない</td></tr></tbody></table></div></div></div><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>https://webtan.impress.co.jp/r/prtimes/items/000000449.000010285（まくらる調査のリリース本文（403で取れなかった。同じリリースを resemom.jp で取った））</li><li>https://koshisssczcz.com/mattress-marketing/（寝心地確認の設問の選択肢ごとの数字（画像のため読めなかった））</li></ul></details>
+<div class="sub-table-label">あとでアンケートを行う時に、この認知度の人に聞く設問（9問）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">番号</th><th>設問文</th><th>形式</th><th>選択肢</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">3-⑨</td><td>「家で試してから買える（お試し期間や返品保証が付いた）枕・マットレス・椅子と聞いて、すぐに思い浮かぶことを教えてください」</td><td>自由入力・必須</td><td>-</td><td>H3</td></tr><tr><td class="col-ctx-1">3-③-1</td><td>「寝具や椅子が体に合っていないこと（首・肩のこり、腰やお尻の痛みなど）が気になる頻度はどのくらいですか？」</td><td>選択式（単一）</td><td>毎日／週に数回／週に1回程度／月に数回／ほとんどない</td><td>H3</td></tr><tr><td class="col-ctx-1">3-③-2</td><td>「寝具や椅子が体に合っていないことは、あなたの生活にどの程度影響していますか？」</td><td>選択式（単一）</td><td>生活に支障が出ている／しばしば不快に感じる／気になるが我慢できる／たまに気になる程度／ほとんど影響しない</td><td>H3</td></tr><tr><td class="col-ctx-1">3-③-3</td><td>「寝具や椅子が体に合っていないことを解決するために、これまでに行動したことがあれば全て選んでください」</td><td>選択式（複数）</td><td>商品を購入した／商品を調べたが購入していない／人に相談した／自分なりの方法を試した／特に何もしていない</td><td>H3</td></tr><tr><td class="col-ctx-1">3-④-1</td><td>「体に合う寝具や椅子を選ぶ方法を選ぶ時、重要視することを3つまで、重要な順に選んでください」</td><td>選択式（複数・最大3・順位づけあり）</td><td>価格／体に合うか（寝心地・座り心地）／高さや硬さを買った後に変えられるか／お試し・返品の条件（期間・送料・手数料）／ブランドの信頼性／口コミの評価／デザイン・見た目／その他（自由入力）</td><td>H3・H2</td></tr><tr><td class="col-ctx-1">3-④-2</td><td>「次の考えについて、あなたにどの程度あてはまりますか」（項目1：お試し期間や返品保証が付いた寝具・椅子を使うのは、返品の手間や送料をいとわない人だと思う／項目2：お試し期間や返品保証が付いた寝具・椅子を使うのは、寝具や椅子に高いお金をかけられる人だと思う／項目3：寝具や椅子が体に合うかどうかは、店で寝てみる・座ってみることで確かめるものだ／項目4：寝具や椅子が体に合うかどうかは、しばらく使って体を慣らすものだ）</td><td>選択式（グリッド・5段階）・必須</td><td>とてもあてはまる／ややあてはまる／どちらともいえない／あまりあてはまらない／まったくあてはまらない</td><td>H3・HX1・H4</td></tr><tr><td class="col-ctx-1">3-⑤-1</td><td>「これまでに、寝具や椅子が体に合っていないことを解決しようとして試したことにあてはまるものをすべて選び、その結果を教えてください」</td><td>選択式（複数）＋その他（自由入力）＋結果（自由入力）</td><td>店で寝てみて・座ってみて買った／ネットのレビューやランキングを見て買った／家族や知人に勧められたものを買った／タオルを重ねる・クッションを敷くなど今のものを工夫した／整体・整形外科などで相談した／特に試したことはない／その他（自由入力）</td><td>H3・HX1・HX2・HX4</td></tr><tr><td class="col-ctx-1">3-⑤-2</td><td>「体に合う寝具や椅子を選ぶ時、不安に思うことやためらう理由にあてはまるものをすべて選んでください」</td><td>選択式（複数）＋その他（自由入力）</td><td>買っても体に合うか分からない／店で数分試しても分からない／前に買って失敗したことがある／高いお金を払って失敗したくない／どう選べばよいか分からない／店や人によって言うことが違う／合わなかった時に返せるか分からない／特にない／その他（自由入力）</td><td>H3・HX1</td></tr><tr><td class="col-ctx-1">3-⑥</td><td>「今、寝具や椅子が体に合っていないことに対して、使っているもの・していることにあてはまるものをすべて選んでください」</td><td>選択式（複数）＋その他（自由入力）</td><td>今の寝具や椅子をそのまま使って我慢している／タオルを重ねる・クッションを敷くなどで調整している／ストレッチやマッサージをしている／整体・整骨院・マッサージ店に通っている／湿布や痛み止めを使っている／寝る姿勢や座る姿勢に気をつけている／なし／その他（自由入力）</td><td>H3</td></tr></tbody></table></div></div></div>
+<details class="source-box"><summary>設問 3-④-2 の4項目の元にした材料を開く</summary><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:900px"><thead><tr><th class="col-ctx-1">項目</th><th>種類</th><th>元にした材料</th></tr></thead><tbody><tr><td class="col-ctx-1">項目</td><td>種類</td><td>元にした材料</td></tr><tr><td class="col-ctx-1">項目1</td><td>自己認識</td><td>(a) 外部の声：「返品できるけど、送料は購入者負担やから重さも結構ある」（Amazon ヒツジのいらない枕）。返送料を自分で払うことと約3.2kgの枕やマットを送り返す手間が、試すのをためらう理由になっている（第3章 選択肢1・2・3・7）</td></tr><tr><td class="col-ctx-1">項目2</td><td>自己認識</td><td>(a) 外部の声：「高いと数万円しますし、数年使うものなので失敗したくないと思うと、迷ってしまいました」「高い枕なので買って合わないと後悔すると思う」（第3章）</td></tr><tr><td class="col-ctx-1">項目3</td><td>世界観・信念</td><td>(b) 代替手段が選ばれている理由：店頭の試し寝・試座が選ばれている。(a) 外部の声：「ショールームで試したとおりの座り心地だった」（第3章 選択肢6・7）</td></tr><tr><td class="col-ctx-1">項目4</td><td>世界観・信念</td><td>(a) 外部の声：「慣れる／なじむ」が、合わない感じが数日で消えたという声と、慣れずに返した声の両方で使われている（第3章 よく出てくる言葉）</td></tr></tbody></table></div></div></div></details>
+<div class="sub-table-label">あとでインタビューを行う時に、この認知度の人に聞く質問の案（6問）</div>
+<div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">番号</th><th>分類</th><th>質問</th><th>取るもの</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">I3-1</td><td>オープニング</td><td>「もし買う前に体に合うかを確かめられる方法があるとしたら、どんなものだったら試してみたいですか」</td><td>言葉遣い</td><td>H3</td></tr><tr><td class="col-ctx-1">I3-2</td><td>深掘り</td><td>「前に寝具や椅子を選んだ時のことを詳しく教えてください。店で何をして、家に届いてからどうでしたか」</td><td>感情</td><td>H3・HX1</td></tr><tr><td class="col-ctx-1">I3-3</td><td>深掘り</td><td>「合う・合わないを、どんな体の感じで判断していますか。枕とマットレスで違いはありますか」</td><td>条件の背景・言葉遣い</td><td>HX2</td></tr><tr><td class="col-ctx-1">I3-4</td><td>深掘り</td><td>「店で数分寝てみて決める枕と、家で何週間か使ってから決められるけれど先にお金を払う枕、どちらかしか選べないなら、どちらにしますか。そこにはどんな背景がありますか」</td><td>条件の背景</td><td>H3・H1</td></tr><tr><td class="col-ctx-1">I3-5</td><td>深掘り</td><td>「今していること（タオルで調整する・整体に通うなど）を選んでいるのには、どんな背景がありますか。どこに満足していて、どこが足りないですか」</td><td>感情・条件の背景</td><td>H3</td></tr><tr><td class="col-ctx-1">I3-6</td><td>深掘り</td><td>「椅子と、枕やマットレスとで、店で試して選んだ時の結果に違いはありましたか。その時のことを教えてください」</td><td>条件の背景</td><td>HX4</td></tr></tbody></table></div></div></div>
+</div><div class="option-card" id="lv-2">
+<h3>認知度2：手段は知っているが、どの商品か決まっていない</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p><p>お試し期間・オーダーメイド・計測・レンタルなどの手段は知っているが、どれを選ぶかで迷う。選ぶ時に見ている点は、返品の条件、高さや硬さを変えられるか、価格</p></div>
+<p class="prose">ネットの声のうち、声の主が認知度2だと読み取れたものは4件です。</p>
+<h4>ネットの声と公開されている調査で確かめた結果</h4>
+<p><span class="badge badge-caution">一部ある</span> 選ぶ時に見ている点として、高さ・硬さ・価格は調査で確かめられ、オーダーメイド枕どうしで迷う声もあった。返品の条件は、オーダーメイド枕の購入の不安として5.8%と少なく、返品の期間・送料・手数料・返品できない期間を見ているという調査と声は見つからなかった。</p><div class="sub-table-label">公開されている調査（4件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">調査の主体と名前</th><th>時期</th><th>対象と人数</th><th>数字や結果</th><th>URL</th></tr></thead><tbody><tr><td class="col-ctx-1">株式会社KURUKURU（GOKUMIN）「枕に関する実態調査」</td><td>本文に記載なし</td><td>全国の枕を使用している生活者（10〜60代）400名</td><td>「理想の枕に求めるポイントは何ですか。（複数回答）」：「首や頭にフィットすること」312人、「高さが合うこと」254人、「価格」129人、「清潔に保てること（洗えるなど）」128人、「寝返りがしやすく、頭圧分散ができること」127人</td><td>https://netshop.impress.co.jp/r/prtimes/items/000000321.000036491</td></tr><tr><td class="col-ctx-1">株式会社NEXER Group・家具販売『かねたや』</td><td>2026年8月19日〜8月25日</td><td>新築・引っ越しを機に家具を購入した経験がある全国の男女 250サンプル（インターネット）</td><td>ベッド・マットレス選びで重視したポイント：「寝心地」60.0%、「サイズ」53.6%、「価格」48.8%、「硬さ」38.8%</td><td>https://www.commercepick.com/archives/104447</td></tr><tr><td class="col-ctx-1">まくらる</td><td>2024年10月3日〜10月26日</td><td>全国の10代〜70代以上の男女 1,179名</td><td>オーダーメイド枕を「お店で作るとしたらいくらまでお金を払えますか？」：「10,000円まで」45.3%（最多）。オーダーメイド枕を使っている 7.8%。購入の不安で「返品・交換ができるかの不安」5.8%</td><td>https://makuraru.jp/news-20241121/</td></tr><tr><td class="col-ctx-1">WeChoice（株式会社FoR）</td><td>2025年4月23日〜4月25日</td><td>20代〜60代の男女 100名</td><td>オーダーメイド枕への興味：「興味がある」58%、「価格次第で使いたい」36%、「すでに使っている」6%</td><td>https://www.excite.co.jp/news/article/Prtimes_2025-05-10-64894-118/</td></tr></tbody></table></div></div></div><div class="sub-table-label">ネットの声（2件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">声（原文）</th><th>出どころ</th><th>声の主の認知度</th></tr></thead><tbody><tr><td class="col-ctx-1">「オーダーメイドの枕を作ろうと思います。「まくらぼ」と「じぶんまくら」でどちらにしようか悩んでいるのですがアドバイスお聞きしたいです。 ちなみに、27500円のものを作ろうと思っています。」</td><td>Yahoo!知恵袋（2021/4/22） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13242106543</td><td>2</td></tr><tr><td class="col-ctx-1">「トゥルースリーパーのでかいヤツにしてみたり 抱き枕にしてみたり、ホテル仕様のフワフワにしてみたり色々使ってみましたが合いませんでした オーダーメイドも視野に入れています」</td><td>Yahoo!知恵袋（2025/6/2） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12315803502</td><td>2</td></tr></tbody></table></div></div></div><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>https://makuraru.jp/news-20241121/（払える金額の、10,000円まで以外の選択肢ごとの数字（画像のため読めなかった））</li><li>-（お試し期間・計測・レンタルなどの手段の中でどれを選ぶか迷う人の調査と、返品の条件を見て選ぶ人の調査（検索で見つからなかった））</li></ul></details>
+<div class="sub-table-label">あとでアンケートを行う時に、この認知度の人に聞く設問（6問）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">番号</th><th>設問文</th><th>形式</th><th>選択肢</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">2-1</td><td>「体に合う寝具や椅子を選ぶための商品やサービスで、知っているものを教えてください」</td><td>自由入力</td><td>-</td><td>H2</td></tr><tr><td class="col-ctx-1">2-2</td><td>「まだ買うことに踏み切れていない理由にあてはまるものをすべて選んでください」</td><td>選択式（複数）＋その他（自由入力）</td><td>返品できる期間が自分に合うか分からない／返す時の送料や手数料がかかる／受け取ってからしばらく返品を申し込めない期間がある／高さや硬さを買った後に変えられるか分からない／価格が高い／比べても、どれが自分の体に合うか分からない／店や人によって勧めるものが違って迷う／前に買って失敗したことがある／その他（自由入力）</td><td>H2・H1・H4</td></tr><tr><td class="col-ctx-1">2-3</td><td>「商品を選ぶにあたって、もっと知りたいと思う情報は何ですか？」</td><td>自由入力</td><td>-</td><td>H2</td></tr><tr><td class="col-ctx-1">2-4</td><td>「商品を比べる時、最も重要視するポイントを3つまで、重要な順に選んでください」</td><td>選択式（複数・最大3・順位づけあり）</td><td>価格／体に合うか（寝心地・座り心地）／高さや硬さを買った後に変えられるか／お試し・返品の条件（期間・送料・手数料）／ブランドの信頼性／口コミの評価／デザイン・見た目／その他（自由入力）</td><td>H2</td></tr><tr><td class="col-ctx-1">2-5</td><td>「これまでに、体に合う寝具や椅子を選ぶために試したことにあてはまるものをすべて選び、その結果（合った・合わなかった、それはなぜか）を教えてください」</td><td>選択式（複数）＋その他（自由入力）＋結果（自由入力）</td><td>店で寝てみて・座ってみて買った／お試し期間付きの寝具を買った／オーダーメイド枕を作った／店で枕の高さを測ってもらった／高さを変えられる枕を買った／タオルを重ねるなど今の寝具で高さを調整した／整体・整形外科などで相談した／ネットのレビューやランキングを見て買った／特に試したことはない／その他（自由入力）</td><td>HX1・HX2・HX4・H4</td></tr><tr><td class="col-ctx-1">2-6</td><td>「どんな条件がそろえば、安心して商品を選べますか？」</td><td>自由入力</td><td>-</td><td>H2・H1</td></tr></tbody></table></div></div></div>
+
+<div class="sub-table-label">あとでインタビューを行う時に、この認知度の人に聞く質問の案（5問）</div>
+<div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">番号</th><th>分類</th><th>質問</th><th>取るもの</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">I2-1</td><td>オープニング</td><td>「今検討している商品やサービスについて、それぞれどんな印象を持っていますか」</td><td>言葉遣い</td><td>H2</td></tr><tr><td class="col-ctx-1">I2-2</td><td>深掘り</td><td>「比べている時、一番迷った瞬間のことを教えてください」</td><td>感情</td><td>H2</td></tr><tr><td class="col-ctx-1">I2-3</td><td>深掘り</td><td>「返品できる期間が長い商品と、買った後に高さや硬さを変えられる商品、どちらかしか選べないなら、どちらにしますか。それはあなたにとって何を意味しますか」</td><td>条件の背景</td><td>H2</td></tr><tr><td class="col-ctx-1">I2-4</td><td>深掘り</td><td>「候補から外した商品があれば、外した時のことを教えてください」</td><td>条件の背景</td><td>H2</td></tr><tr><td class="col-ctx-1">I2-5</td><td>深掘り</td><td>「店や人によって、勧められるものが違ったことはありますか。その時のことを教えてください」</td><td>感情・言葉遣い</td><td>H2</td></tr></tbody></table></div></div></div>
+</div><div class="option-card" id="lv-1">
+<h3>認知度1：需要が生まれている（買う直前）</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p><p>買う直前に、先にお金を払うこと、返す時の送料・手数料、重い物を送り返す手間、返品を申し込めない期間が引っかかる</p></div>
+<p class="prose">ネットの声からは、声の主が認知度1だと読み取れるものは見つかりませんでした。</p>
+<h4>ネットの声と公開されている調査で確かめた結果</h4>
+<p><span class="badge badge-caution">一部ある</span> オーダーメイド枕を買う時の不安に「返品・交換ができるかの不安」5.8%と「アフターサービスの不安」9.2%があることは確かめられた。先にお金を払うこと、返す時の送料・手数料、送り返す手間、返品を申し込めない期間が引っかかるという調査と、買う直前の人の声は見つからなかった。</p><div class="sub-table-label">公開されている調査（2件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">調査の主体と名前</th><th>時期</th><th>対象と人数</th><th>数字や結果</th><th>URL</th></tr></thead><tbody><tr><td class="col-ctx-1">まくらる</td><td>2024年10月3日〜10月26日</td><td>全国の10代〜70代以上の男女 1,179名</td><td>「オーダーメイド枕を購入する場合、どのような不安がありますか？」：「枕が合わなかった場合の不安」67.1%、「店員さんに押し売りされる不安」10.6%、「アフターサービスの不安」9.2%、「返品・交換ができるかの不安」5.8%、「店員さんとのコミュニケーションの不安」3.3%、「不安はない」3.1%</td><td>https://resemom.jp/release/prtimes/20241128/129213.html</td></tr><tr><td class="col-ctx-1">ライフアカデミア（記事内の調査主体表記は「マットレス大学」）</td><td>2021年7月6日〜7月9日</td><td>10代〜70代の男女 750名（調査概要欄の表記は700名で、記事内で一致していない）</td><td>マットレスの通販は「アリ」か：購入経験ありは「アリ」86.5%／「ナシ」13.5%、購入経験なしは「アリ」49.7%／「ナシ」50.3%。通販購入者の満足度：「少し不満」8.1%、「不満」4.5%。不満の理由の設問はなし</td><td>https://www.commercepick.com/archives/5554</td></tr></tbody></table></div></div></div><div class="sub-table-label">ネットの声（1件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">声（原文）</th><th>出どころ</th><th>声の主の認知度</th></tr></thead><tbody><tr><td class="col-ctx-1">「じぶんまくらでオーダーメイドの枕を購入しましたが全然ダメです。4ヶ月くらい使用していますが一度も熟睡できたことがなく、使うといつも首の後ろが痛くて頭痛がします。」</td><td>Yahoo!知恵袋（2022/1/8） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11255069296 ※買った後に返金を受けられないかを聞いている声で、買う直前の声ではない</td><td>読み取れない</td></tr></tbody></table></div></div></div><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>-（寝具・椅子を通販で買う直前に、先払い・返送の送料や手数料・返送の手間・返品を申し込めない期間が引っかかるという調査と声（検索で見つからなかった））</li><li>-（X（旧Twitter）の投稿（WebSearch で X の投稿が結果に出てこず、取れなかった））</li></ul></details>
+<div class="sub-table-label">あとでアンケートを行う時に、この認知度の人に聞く設問（6問）</div>
+<div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">番号</th><th>設問文</th><th>形式</th><th>選択肢</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">1-1</td><td>「買うつもりでいる商品名（またはブランド名）を教えてください」</td><td>自由入力</td><td>-</td><td>-（実際に検討されている競合の確認）</td></tr><tr><td class="col-ctx-1">1-2</td><td>「その商品を選んだ一番の決め手は何ですか？」</td><td>自由入力</td><td>-</td><td>H2</td></tr><tr><td class="col-ctx-1">1-3</td><td>「ほかに比べた商品があれば教えてください。選ばなかった理由も教えてください」</td><td>自由入力</td><td>-</td><td>H2</td></tr><tr><td class="col-ctx-1">1-4</td><td>「商品を見つけてから、まだ買っていない理由にあてはまるものをすべて選んでください」</td><td>選択式（複数）＋その他（自由入力）</td><td>先にお金を払うのが引っかかる／合わなかった時に返す送料や手数料がかかる／重い物を送り返すのが面倒／受け取ってからしばらく返品を申し込めない期間がある／給料日やセールを待っている／ほかの商品とまだ比べている／家族に相談している／今使っている寝具や椅子の処分が決まっていない／その他（自由入力）</td><td>H1</td></tr><tr><td class="col-ctx-1">1-5</td><td>「どうなったら（何があったら）買うことを決めますか？」</td><td>自由入力</td><td>-</td><td>H1</td></tr><tr><td class="col-ctx-1">1-6</td><td>「買うにあたって、まだ残っている不安や迷いにあてはまるものをすべて選んでください」</td><td>選択式（複数）＋その他（自由入力）</td><td>家で使ってみたら体に合わないかもしれない／店で試した時と家とで感じが変わるかもしれない／高さが合わないかもしれない／硬さが合わないかもしれない／慣れるまでの間に体が痛くなるかもしれない／使った跡や汚れで返品できないかもしれない／高いお金を払って失敗するかもしれない／特にない／その他（自由入力）</td><td>H1・HX1・HX2</td></tr></tbody></table></div></div></div>
+
+<div class="sub-table-label">あとでインタビューを行う時に、この認知度の人に聞く質問の案（4問）</div>
+<div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">番号</th><th>分類</th><th>質問</th><th>取るもの</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">I1-1</td><td>オープニング</td><td>「この商品を初めて見た時、最初に何が頭に浮かびましたか」</td><td>言葉遣い</td><td>H1</td></tr><tr><td class="col-ctx-1">I1-2</td><td>深掘り</td><td>「買おうかどうか最後に迷った時、何が起きていましたか」</td><td>感情</td><td>H1</td></tr><tr><td class="col-ctx-1">I1-3</td><td>深掘り</td><td>「もし返金保証がなかったとしても、この商品を買いますか。そこにはどんな背景がありますか」</td><td>条件の背景</td><td>H1</td></tr><tr><td class="col-ctx-1">I1-4</td><td>深掘り</td><td>「先にお金を払うこと、返す時の送料や手数料、受け取ってからしばらく返品を申し込めない期間について、どう受け止めていますか。それが無くなるとしたら、どういう状況ですか」</td><td>条件の背景</td><td>H1</td></tr></tbody></table></div></div></div>
+</div>
+  </section>
+
+  <section class="sec" id="sec-cross">
+    <h2>認知度をまたぐ仮説</h2>
+    <p class="section-desc">認知度に関係なく見込み客に共通しそうなことを確かめるために、4つの仮説を、同じやり方で確かめました。判定の物差しは「背景にある考え方」の4つの判定です。支える材料があったのは1つ、一部あったのが2つ、見つからなかったのが1つでした。</p>
+    <div class="option-card" id="cx-HX1">
+<h3>店で合うと思って買ったのに、家では合わなかった経験を持つ人が多い</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p></div>
+<p><span class="badge badge-caution">一部ある</span> 店で試して買ったのに家では合わなかったという声は、枕・マットレスともに複数あった。ただし、そういう経験を持つ人の割合を聞いた調査はなく、実物を見て選んだ人の79.2%が満足と答えた調査もあるので、「多い」とまでは確かめられない。</p><div class="sub-table-label">公開されている調査（1件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">調査の主体と名前</th><th>時期</th><th>対象と人数</th><th>数字や結果</th><th>URL</th></tr></thead><tbody><tr><td class="col-ctx-1">株式会社NEXER Group・家具販売『かねたや』</td><td>2026年8月19日〜8月25日</td><td>新築・引っ越しを機に家具を購入した経験がある全国の男女 250サンプル</td><td>マットレスの硬さの決め方：「実際に寝て」53.6%、「なんとなく」25.2%、「店員に相談」10.8%、「口コミ」7.6%、「診断を利用」2.8%。実物を見て選んだことへの満足度：「とても満足」26.4%、「やや満足」52.8%（合計79.2%）、「やや不満」0.8%。購入後に気をつければよかった点：「特になし」56.8%、「硬さの見極め」23.2%、「サイズ確認」20.0%</td><td>https://www.commercepick.com/archives/104447</td></tr></tbody></table></div></div></div><div class="sub-table-label">ネットの声（3件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">声（原文）</th><th>出どころ</th><th>声の主の認知度</th></tr></thead><tbody><tr><td class="col-ctx-1">「マットレス選び失敗しました。 ちゃんと店頭で試したのに泣柔らかすぎるのか硬すぎて合わないのか分かりません。横向きでも仰向けでも腰が痛くなります」</td><td>Yahoo!知恵袋（2026/2/12） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13325282563</td><td>読み取れない</td></tr><tr><td class="col-ctx-1">「シモンズベットののマットレスが硬すぎて首や腰や背中が痛くて朝起きるのが辛いです。買う時にいろいろ寝て選んだのですが実際に寝てみると体に合わないようです。」</td><td>Yahoo!知恵袋（2010/10/23） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1449170599</td><td>読み取れない</td></tr><tr><td class="col-ctx-1">「市場には多様な枕がありすぎて、店舗で気に入って購入したものも、自宅で使うと合わないことが多い。（女性29歳）」</td><td>マイボイスコム「寝具と睡眠」調査の自由回答（2025年3月1日〜3月7日、MyVoiceモニター 9,000名の調査） https://www.commercepick.com/?p=63856</td><td>読み取れない</td></tr></tbody></table></div></div></div><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>-（店で試して買った寝具が家で合わなかった経験を持つ人の割合（検索で見つからなかった））</li></ul></details>
+</div><div class="option-card" id="cx-HX2">
+<h3>合わなかった理由は、枕では高さ、マットレスでは硬さが多い</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p></div>
+<p><span class="badge badge-positive">支える材料がある</span> 枕の不満・悩みの1位は「高さが合わない」（400人中207人）で、マットレスの購入後に気をつければよかった点は「特になし」を除くと「硬さの見極め」23.2%が最も多かった。知恵袋でも、マットレスの失敗は硬さの声が多かった。</p><div class="sub-table-label">公開されている調査（2件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">調査の主体と名前</th><th>時期</th><th>対象と人数</th><th>数字や結果</th><th>URL</th></tr></thead><tbody><tr><td class="col-ctx-1">株式会社KURUKURU（GOKUMIN）「枕に関する実態調査」</td><td>本文に記載なし</td><td>全国の枕を使用している生活者（10〜60代）400名</td><td>「現在使用している枕について、不満や悩みはありますか。（複数回答）」：「高さが合わない」207人、「朝起きたとき疲れが取れていない」156人、「首や肩が痛くなる」108人、「枕がへたりやすい」90人、「寝返りがしにくい」49人</td><td>https://netshop.impress.co.jp/r/prtimes/items/000000321.000036491</td></tr><tr><td class="col-ctx-1">株式会社NEXER Group・家具販売『かねたや』</td><td>2026年8月19日〜8月25日</td><td>新築・引っ越しを機に家具を購入した経験がある全国の男女 250サンプル</td><td>購入後に気をつければよかった点：「特になし」56.8%、「硬さの見極め」23.2%、「サイズ確認」20.0%、「搬入経路の採寸」11.6%</td><td>https://www.commercepick.com/archives/104447</td></tr></tbody></table></div></div></div><div class="sub-table-label">ネットの声（2件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">声（原文）</th><th>出どころ</th><th>声の主の認知度</th></tr></thead><tbody><tr><td class="col-ctx-1">「マットレス選び失敗しました。 ちゃんと店頭で試したのに泣柔らかすぎるのか硬すぎて合わないのか分かりません。」</td><td>Yahoo!知恵袋（2026/2/12） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13325282563</td><td>読み取れない</td></tr><tr><td class="col-ctx-1">「シモンズベットののマットレスが硬すぎて首や腰や背中が痛くて朝起きるのが辛いです。」</td><td>Yahoo!知恵袋（2010/10/23） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1449170599</td><td>読み取れない</td></tr></tbody></table></div></div></div><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>https://koshisssczcz.com/mattress-marketing/（使っているマットレスの硬さと満足度の数字（画像のため読めなかった））</li></ul></details>
+</div><div class="option-card" id="cx-HX3">
+<h3>寝具・椅子を選ぶ時の情報源は、通販のレビュー、比較・ランキングサイト、YouTube、SNS、店頭の店員の説明</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p></div>
+<p><span class="badge badge-caution">一部ある</span> 寝具を選ぶ時の情報源として、ネット検索・実店舗・口コミサイト・比較サイトが多いことは確かめられた。一方、YouTube・X・Instagram はオーダーメイド枕で信用する情報源として1〜4%と少なく、テレビやショッピングモールで知る人が多いなど仮説にない情報源があった。椅子を選ぶ時の情報源の調査は見つからなかった。</p><div class="sub-table-label">公開されている調査（5件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">調査の主体と名前</th><th>時期</th><th>対象と人数</th><th>数字や結果</th><th>URL</th></tr></thead><tbody><tr><td class="col-ctx-1">株式会社インテリアオフィスワン</td><td>記載なし（記事公開 2024年11月25日）</td><td>未就学の子どもを育てている方 500名（男性309名、女性191名）</td><td>ベッド購入の情報収集元（最大3つ）：インターネット検索 61.4%、実店舗（家具店・ベッド専門店）51.0%、口コミサイト（価格.comなど）38.6%、友人・知人からの紹介 17.8%、インスタグラム 14.6%、X（Twitter）9.4%、Facebook 2.2%、テレビ 2.0%、雑誌 1.2%。購入時に最も重視する意見：パートナー 55.0%、子ども本人 16.0%、ネットのレビューや口コミ 11.6%、実店舗スタッフ 6.2%</td><td>https://www.commercepick.com/?p=58574</td></tr><tr><td class="col-ctx-1">まくらる</td><td>2024年10月3日〜10月26日</td><td>全国の10代〜70代以上の男女 1,179名</td><td>「オーダーメイド枕を購入する際、どこからの情報を最も信用しますか？」：比較サイト・メディアサイト 22.1%、第三者の口コミ 21.7%、友達・知人 18.9%、親族・家族 16.3%、誰の情報も信用しない 4.3%、SNS（YouTube）3.6%、テレビ 3.3%、SNS（X）2.7%、ブログ 1.3%、SNS（Instagram）1.1%。「オーダーメイド枕をどこで知りましたか？」：テレビ 26.7%、ショッピングモールで見かけた 26.3%、検索エンジン 4.8%、SNS 3.9%、インターネット広告 3.3%、ネット通販 2.9%</td><td>https://makuraru.jp/ordermade-makura-survey/survey011/</td></tr><tr><td class="col-ctx-1">WeChoice（株式会社FoR）</td><td>2025年4月23日〜4月25日</td><td>20代〜60代の男女 100名</td><td>枕の購入前に口コミ・レビューを参考にするか：「必ず見る」38%、「だいたい見る」41%、「あまり見ない」17%、「見ない」4%</td><td>https://www.excite.co.jp/news/article/Prtimes_2025-05-10-64894-118/</td></tr><tr><td class="col-ctx-1">株式会社NEXER Group・家具販売『かねたや』</td><td>2026年8月19日〜8月25日</td><td>新築・引っ越しを機に家具を購入した経験がある全国の男女 250サンプル</td><td>マットレスの硬さの決め方：「実際に寝て」53.6%、「店員に相談」10.8%、「口コミ」7.6%、「診断を利用」2.8%</td><td>https://www.commercepick.com/archives/104447</td></tr><tr><td class="col-ctx-1">眠ハック（サイト名。調査主体の明記なし）</td><td>2021年8月26日〜9月2日</td><td>20代〜60代の男女 730名</td><td>マットレスの購入先：実店舗460名、Amazon・楽天181名、公式販売サイト89名。参考にするSNSはTwitterが最多、次いでInstagram、YouTube（数字は本文になし）</td><td>https://koshisssczcz.com/mattress-marketing/</td></tr></tbody></table></div></div></div><div class="sub-table-label">ネットの声（0件）</div><p class="prose">なし</p><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>-（オフィスチェア・座椅子など座る道具を選ぶ時の情報源の調査（検索で見つからなかった））</li><li>-（枕・マットレス全般（オーダーメイドに限らない）を選ぶ時に、YouTube・比較・ランキングサイト・店員の説明を参考にした割合を聞いた調査（検索で見つからなかった））</li><li>https://koshisssczcz.com/mattress-marketing/（口コミ・公式サイト・SNSの設問の数字（画像のため読めなかった））</li></ul></details>
+</div><div class="option-card" id="cx-HX4">
+<h3>椅子は、寝具より店で試して外れにくい</h3>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が立てた仮説（あとで変えられます）</span></p></div>
+<p><span class="badge badge-neutral">見つからない</span> 椅子と寝具で、店で試して外れた割合を比べた調査は見つからなかった。椅子は実際に座って選ぶ方がよいという回答や、近くに試せる店がなく買っては手放すを繰り返している声はあったが、店で試すと外れにくいかを確かめる材料にはならない。</p><div class="sub-table-label">公開されている調査（0件）</div><p class="prose">なし</p><div class="sub-table-label">ネットの声（2件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">声（原文）</th><th>出どころ</th><th>声の主の認知度</th></tr></thead><tbody><tr><td class="col-ctx-1">「エイリアンチェアプロを購入しましたが腰が痛すぎて辛いです。 これまでニトリにリカルドとコンテッサセコンダも購入しましたが腰が痛くなって手放しています。（中略）今はオカムラのシルフィーを検討しています、 近くにチェアが置いてあるお店がなく毎回買ってメルカリに出品してを繰り返しています」</td><td>Yahoo!知恵袋（2026/1/20） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q11324507036</td><td>2</td></tr><tr><td class="col-ctx-1">「ポイントは、実際に座って納得して買う方が良い。」</td><td>Yahoo!知恵袋の回答（質問 2025/2/20「ゲーミングチェア買う時って どこで買ってますか？」） https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q12311204707 ※回答者の意見で、見込み客本人の声ではない</td><td>読み取れない</td></tr></tbody></table></div></div></div><details class="source-box"><summary>読めなかったページ・見つからなかったものを開く</summary><ul><li>-（椅子を店で座って選んだ人と、ネットで選んだ人の満足度や後悔を比べた調査（検索で見つからなかった））</li></ul></details>
+</div>
+  </section>
+
+  <section class="sec" id="sec-survey">
+    <h2>アンケートの設計</h2>
+    <p class="section-desc">あとで見込み客に直接聞けるように、4つの層のアンケートを設計しました。アンケート自動作成システムに渡すデータ（JSON）は、行う時に作ります。認知度ごとに聞く第3層の設問は、「認知度ごとのリサーチ」に載せています。</p>
+    <h3>設計の前提</h3>
+    <ul><li>【前提条件】メイン顕在欲求（第1章）：寝具や座る道具が自分の体に合うかを、買う前に確かめたい。メイン顕在欲求が1つなので、アンケートは1本で行う</li><li>【前提条件】質問文の中の言葉は、次のように差し替えている</li><li>テーマ：寝具（枕・マットレス・布団）や椅子が、自分の体に合っていないこと（朝の首・肩のこり、寝起きの腰の痛み、座っている時の腰やお尻の痛みなど）</li><li>商品カテゴリ：家で試してから買える（お試し期間や返品保証が付いた）枕・マットレス・椅子</li><li>【推論】選択肢は、第3章の見込み客の声の分析（「店で合わせても、家では合わない」「数分や一晩では分からない」「家で試すには、先にお金を払い、返す手間とお金がかかる」「合わないと分かっても、すぐには返せない」「硬さが合わない」「人や店によって言うことが違う」など）と、第1〜3章から立てた仮説（H1〜H5・HX1〜HX4）と、多くの人に当てはまる一般常識から Claude が作った</li><li>確かめる仮説が「-」の設問は、どの仮説にも当たらないが、見込み客を分けて読むために全員に聞く設問（検討タイプ・年齢など）です</li></ul>
+    <h3>分岐の流れ</h3>
+    <div class="fig"><div class="fig-title">アンケートの4つの層と分かれ方</div><pre style="white-space:pre;overflow-x:auto;font-size:13px;line-height:1.5">【第1層：生活文脈での対象者設定】（クラウドワークスの募集条件。フォームの設問ではない）
+  「毎晩、枕とマットレス（または布団）で寝ている方、
+    または仕事や家で1日に3時間以上椅子に座っている方」
+  → 悩みではなく生活の場面で募集し、認知度5〜1の全員を集める
+│
+▼
+【第2層：認知度の振り分け】L2 の1問（単一選択）で5つに分かれる
+│
+├─ A：体に合いそうな商品を見つけていて、買うつもり ──────────→ 認知度1（6問）
+│                                                                   1-1 → 1-2 → 1-3 → 1-4 → 1-5 → 1-6
+│
+├─ B：選ぶための商品やサービスは知っているが、決められない ───→ 認知度2（6問）
+│                                                                   2-1 → 2-2 → 2-3 → 2-4 → 2-5 → 2-6
+│
+├─ C：替えたいが、買う前に確かめる方法が分からない ────────→ 認知度3（9問）
+│                                                                   ⑨ → ③-1 → ③-2 → ③-3 → ④-1
+│                                                                   → ④-2 → ⑤-1 → ⑤-2 → ⑥
+│
+├─ D：合っていないかもと思うが、替えるほどではない ────────→ 認知度4（7問）
+│                                                                   4-1 → 4-2 → 4-3 → 4-4 → 4-5
+│                                                                   → 4-6 → 4-7
+│
+└─ E：体に合っているかは、特に気にならない ──────────────→ 認知度5（6問）
+                                                                    5-1 → 5-2 → 5-3 → 5-4 → 5-5 → 5-6
+│
+▼  （第3層：認知度別の設問セット。5つの分かれ道のどれからも、次の共通セクションに合流する）
+│
+【第4層：共通セクション】全員が答える（9問）
+│  ①寝方 → ②座る時間 → ⑧情報接触経路 → ⑦-1 検討タイプ → ⑦-1b 検討タイプ
+│  → 想定外ベネフィット → 年齢 → 性別 → 同居者
+│
+▼
+送信 → 認知度別に集計する
+</pre><p class="fig-note">▼と→は答える順番、├─と└─は第2層の答えによる分かれ道を表します。</p></div>
+    <div class="sub-table-label">第1層・第2層（2問）</div>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1400px"><thead><tr><th class="col-ctx-1">番号</th><th>層</th><th>対象の認知度</th><th>設問文</th><th>形式</th><th>選択肢</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">L1</td><td>第1層（生活文脈での対象者設定）</td><td>全認知度（1〜5）</td><td>「毎晩、枕とマットレス（または布団）で寝ている方、または仕事や家で1日に3時間以上椅子に座っている方」（クラウドワークスの募集条件で設定する。フォームの設問ではない）</td><td>募集条件</td><td>-</td><td>H5・H4（悩みではなく生活の場面で募集し、悩みを自覚していない人も集める）</td></tr><tr><td class="col-ctx-1">L2</td><td>第2層（認知度の振り分け）</td><td>全認知度（1〜5）</td><td>「枕・マットレス・布団や椅子が、自分の体に合っているかについて、あなたの状況に最も近いものを1つ選んでください」</td><td>選択式（単一）</td><td>A：体に合いそうな商品を見つけていて、買うつもりでいる（→認知度1）／B：お試し期間付きの商品・オーダーメイド・計測など、体に合うものを選ぶための商品やサービスは知っているが、どれにするか決められない（→認知度2）／C：体に合う寝具や椅子に替えたいが、買う前に合うかどうかを確かめる方法が分からない（→認知度3）／D：寝具や椅子が体に合っていないかもと思うことはあるが、替えるほどではない（→認知度4）／E：寝具や椅子が体に合っているかは、特に気にならない（→認知度5）</td><td>H1〜H5（どの認知度にどれだけ人がいるか）</td></tr></tbody></table></div></div></div>
+    <div class="sub-table-label">第4層 共通の設問（9問）</div>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1400px"><thead><tr><th class="col-ctx-1">番号</th><th>層</th><th>対象の認知度</th><th>設問文</th><th>形式</th><th>選択肢</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">C-①</td><td>第4層（セグメント分け）</td><td>全認知度（1〜5）</td><td>「ふだんの寝方に最も近いものを1つ選んでください」</td><td>選択式（単一）</td><td>ベッドにマットレス／ベッドに布団を敷いている／床やたたみに布団を敷いている／ソファなどで寝ることが多い／その他（自由入力）</td><td>HX1</td></tr><tr><td class="col-ctx-1">C-②</td><td>第4層（テーマ固有属性）</td><td>全認知度（1〜5）</td><td>「仕事と家を合わせて、1日に椅子に座っている時間はどのくらいですか？」</td><td>選択式（単一）</td><td>1時間未満／1〜3時間／3〜6時間／6〜9時間／9時間以上</td><td>HX4</td></tr><tr><td class="col-ctx-1">C-⑧</td><td>第4層（情報接触経路）</td><td>全認知度（1〜5）</td><td>「寝具や椅子について情報を得る時、どこを参考にしますか？（あてはまるものを全て選択）」</td><td>選択式（複数）・必須</td><td>Amazon・楽天などECサイトのレビュー／YouTube動画／Instagram／X（Twitter）／TikTok／Facebook／ブログ・比較サイト／友人・家族の口コミ／テレビ・雑誌／その他（自由記述）</td><td>HX3（店頭の店員の説明は「その他」の記述で数える）</td></tr><tr><td class="col-ctx-1">C-⑦-1</td><td>第4層（検討タイプ）</td><td>全認知度（1〜5）</td><td>「商品を購入する時、参考にする情報を、あてはまるものすべて選んでください」</td><td>選択式（複数）・必須</td><td>素材・高さ・硬さなどの仕様の詳細（論理）／体を支える仕組みの説明（論理）／体圧分散や耐久性の試験結果・数値（論理）／他社商品との比較情報（論理）／口コミ・レビュー（感覚）／知人や有名人・専門家の推薦（感覚）／寝ている姿・座っている姿の写真・動画（感覚）／SNSでの評判・話題性（感覚）（括弧の中は集計用で、フォームには出さない）</td><td>-</td></tr><tr><td class="col-ctx-1">C-⑦-1b</td><td>第4層（検討タイプ）</td><td>全認知度（1〜5）</td><td>「商品を購入する時、どちらのタイプの情報をより重視しますか？」</td><td>選択式（単一）・必須</td><td>1. 論理的な情報（仕様・データ・比較）を強く重視／2. どちらかというと論理的な情報を重視／3. 論理と感覚を同程度に重視／4. どちらかというと感覚的な情報（口コミ・推薦・見た目）を重視／5. 感覚的な情報を強く重視</td><td>-</td></tr><tr><td class="col-ctx-1">C-想定外</td><td>第4層（想定外ベネフィット）</td><td>全認知度（1〜5）</td><td>「家で何週間か使ってから、合わなければ返せる枕・マットレス・椅子があるとしたら、一般的には『店の数分では分からない寝心地・座り心地を、自分の家で確かめられる』『合わなかった時に大きな損をしない』に役立つと言われています。それ以外に、あなたの生活で役立ちそうな場面はありますか？」【要確認：示すベネフィットは、商品の中身とベネフィット一覧が決まったら差し替える】</td><td>自由入力・任意</td><td>-</td><td>-</td></tr><tr><td class="col-ctx-1">C-年齢</td><td>第4層（汎用属性）</td><td>全認知度（1〜5）</td><td>「年齢を教えてください」</td><td>選択式（単一）</td><td>10代／20代／30代／40代／50代／60代／70代以上</td><td>-</td></tr><tr><td class="col-ctx-1">C-性別</td><td>第4層（汎用属性）</td><td>全認知度（1〜5）</td><td>「性別を教えてください」</td><td>選択式（単一）</td><td>男性／女性／回答しない</td><td>-</td></tr><tr><td class="col-ctx-1">C-同居</td><td>第4層（汎用属性）</td><td>全認知度（1〜5）</td><td>「一緒に住んでいる方を、あてはまるものすべて選んでください」</td><td>選択式（複数）</td><td>一人暮らし／配偶者・パートナー／子ども／親／その他（自由入力）</td><td>H4（4-7 の「同居人はいない」との照合）</td></tr></tbody></table></div></div></div>
+  </section>
+
+  <section class="sec" id="sec-interview">
+    <h2>インタビューの設計</h2>
+    <p class="section-desc">アンケートのあとで、条件に合う人に1人ずつ話を聞けるように、募集の決め方と質問の案を作りました。認知度ごとの質問は「認知度ごとのリサーチ」に載せています。</p>
+    <div class="sub-table-label">募集する人の決め方</div>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:900px"><thead><tr><th class="col-ctx-1">決めること</th><th>アンケートのどの回答で決めるか</th></tr></thead><tbody><tr><td class="col-ctx-1">生活文脈</td><td>第1層（L1）と同じ募集条件を使う</td></tr><tr><td class="col-ctx-1">募集する認知度</td><td>第2層（L2）の回答 A〜E で、その人の認知度を決める</td></tr><tr><td class="col-ctx-1">優先順位</td><td>認知度1・2 は、分布に関係なく必須。認知度3〜5 は、L2 の回答の人数で決める（最も多い認知度＝主＝必須／最も多い認知度の50%以上＝副＝推奨／50%未満＝少＝低優先）</td></tr><tr><td class="col-ctx-1">属性条件</td><td>第4層の C-①（寝方）・C-②（座る時間）・汎用属性で、認知度ごとの傾向が見えた属性があれば、その属性に絞る</td></tr><tr><td class="col-ctx-1">深掘りする話題</td><td>認知度1：1-4・1-5・1-6／認知度2：2-2・2-3・2-5・2-6／認知度3：自由入力でくり返し出た言葉・④-1 で上位に来たもの・⑥／認知度4：4-2・4-6・4-7／認知度5：5-4・5-5・5-6 の回答から決める</td></tr><tr><td class="col-ctx-1">人数</td><td>認知度ごとに2〜3名</td></tr></tbody></table></div></div></div>
+    <p class="prose">進め方：導入（3分）→ オープニング質問（5分）→ 深掘り質問（15分）→ 条件探索質問（5分）→ クロージング（2分）。質問は台本として読み上げるのではなく、相手が使った言葉をそのまま返しながら（「モワッとした感じ？」のように）、「それはあなたにとって何を意味しますか？」「そこにはどんな背景がありますか？」で深掘りしていく。「どう感じましたか？」とは聞かず、場面を話してもらう。</p>
+    <div class="sub-table-label">全認知度で聞く質問（9問）</div>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">番号</th><th>対象の認知度</th><th>条件の種類</th><th>質問</th><th>取るもの</th><th>確かめる仮説</th></tr></thead><tbody><tr><td class="col-ctx-1">IC-1</td><td>全認知度（1〜5）</td><td>予測（期待）</td><td>「寝具や椅子が体に合うようになったら、どんな毎日になると思いますか」</td><td>条件の背景・言葉遣い</td><td>H3・H4</td></tr><tr><td class="col-ctx-1">IC-2</td><td>全認知度（1〜5）</td><td>予測（成功）</td><td>「家で試してから買える枕・マットレス・椅子で、うまくいくイメージはありますか」</td><td>条件の背景</td><td>H3・H2</td></tr><tr><td class="col-ctx-1">IC-3</td><td>全認知度（1〜5）</td><td>予測（リスク）</td><td>「もし買って体に合わなかったら、どう感じますか」</td><td>感情・条件の背景</td><td>H1・H4</td></tr><tr><td class="col-ctx-1">IC-4</td><td>全認知度（1〜5）</td><td>予測（恐れ）</td><td>「このまま今の寝具や椅子を使い続けたら、どうなると思いますか」</td><td>感情・条件の背景</td><td>H4・H5</td></tr><tr><td class="col-ctx-1">IC-5</td><td>全認知度（1〜5）</td><td>自己認識</td><td>「お試し期間や返品保証が付いた寝具・椅子を使うことについて、自分の中でどんなイメージがありますか」</td><td>条件の背景・言葉遣い</td><td>H4・H3</td></tr><tr><td class="col-ctx-1">IC-6</td><td>全認知度（1〜5）</td><td>世界観・信念</td><td>「寝具や椅子が体に合うかどうかは、一般的にどう確かめるものだと考えられていると思いますか」</td><td>条件の背景</td><td>H3・HX1</td></tr><tr><td class="col-ctx-1">IC-7</td><td>全認知度（1〜5）</td><td>蓄積された感情</td><td>「過去に、お試し期間付きの寝具や、店で試して買った寝具・椅子を使ったことはありますか。その時の印象は？」</td><td>感情</td><td>H4・HX1</td></tr><tr><td class="col-ctx-1">IC-8</td><td>全認知度（1〜5）</td><td>経験</td><td>「寝具や椅子を選んで、うまくいった経験や失敗した経験を教えてください」</td><td>感情・条件の背景</td><td>HX1・HX2・HX4</td></tr><tr><td class="col-ctx-1">IC-9</td><td>全認知度（1〜5）</td><td>情報源</td><td>「それはどこで知りましたか（通販のレビュー、比較サイト、YouTube、SNS、店の店員など）。何を見て、そう思うようになりましたか」（条件を深掘りする話の流れの中で挟む）</td><td>条件の背景</td><td>HX3</td></tr></tbody></table></div></div></div>
+  </section>
+
+  <section class="sec" id="sec-unconfirmed">
+    <h2>実際の見込み客では確かめていないこと</h2>
+    <p class="section-desc">第5章以降で、どこを仮のまま使うかを分かるようにするために、確かめられていないことを並べました。8つあります。</p>
+    <ul><li>認知度ごとの人数の分かれ方（アンケートを行っていないため、どの認知度の人が多いかは分からない）</li><li>首・肩・腰の痛みを、寝具や椅子のせいだと思っていない人がどれだけいるか（認知度5の仮説）</li><li>「合うか分からないから、買い替えずに使い続けている」というつながり（認知度4の仮説）</li><li>買う直前に、先払い・返す時の送料と手数料・送り返す手間・返品を申し込めない期間が、どれだけ引っかかるか（認知度1の仮説。公開されている調査では、ほとんど材料が見つからなかった）</li><li>店で合っても家では合わなかった人の割合</li><li>椅子と寝具で、店で試して外れにくさに違いがあるか</li><li>椅子を選ぶ時の情報源</li><li>見込み客が使う言葉（ネットの声は、すでに買った人と、ネットで質問している人の言葉）</li></ul>
+  </section>
+
+  <section class="sec application-section" id="usage">
+    <span class="section-label">APPLICATION</span>
+    <h2>活用先</h2>
+    <p>ここで確かめた声と数字、アンケートの設計を、3つの工程が受け取ります。</p>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:900px"><thead><tr><th class="col-ctx-1">受け取る工程</th><th>受け取ってやること</th><th>この成果物のどこを使うか</th></tr></thead><tbody>
+    <tr><td class="col-ctx-1">商品開発編 第5章 条件の把握</td><td>見込み客が選ぶ時に見ている点（条件）を取り出す</td><td>認知度ごとのリサーチと、認知度をまたぐ仮説の声と数字</td></tr>
+    <tr><td class="col-ctx-1">見込み客に直接聞く調べを行う時</td><td>アンケートとインタビューを行い、この成果物を直す</td><td>アンケートの設計、インタビューの設計、実際の見込み客では確かめていないこと</td></tr>
+    <tr><td class="col-ctx-1">公開後の見直し</td><td>売り出したあとに、仮のまま使った所が合っていたかを確かめる</td><td>実際の見込み客では確かめていないこと</td></tr>
+    </tbody></table></div></div></div>
+  </section>
+
+  <section class="sec" id="sec-input">
+    <span class="section-label">INPUT DATA</span>
+    <h2>インプットデータ</h2>
+    <div class="input-grid">
+      <div class="input-card"><div class="input-title">第1〜3章の成果物</div><div class="input-desc">仮説を立てる材料にしました。<ul class="input-list"><li><span class="input-dot"></span>商品開発編_第1章_メイン顕在欲求_EC新商品.html</li><li><span class="input-dot"></span>商品開発編_第2章_競合の範囲_EC新商品.html</li><li><span class="input-dot"></span>商品開発編_第3章_競合調査_EC新商品.html</li></ul></div><span class="input-badge real">実測</span></div>
+      <div class="input-card"><div class="input-title">公開されている調査とネットの声</div><div class="input-desc">2026年12月1日に、各社が公開している調査と、Yahoo!知恵袋・ブログなどの声を集めました。</div><span class="input-badge real">実測</span></div>
+    </div>
+  </section>
+</div>
+
+<footer class="report-footer"><div class="container"><p>商品開発編 第4章｜見込み客リサーチ — EC新商品</p><p>出力日: 2026-12-01</p></div></footer>
+
+<details class="glossary-float">
+  <summary class="glossary-float__summary"><span class="glossary-float__label">定義集</span></summary>
+  <div class="glossary-float__body">
+    <h4>この成果物で使っている言葉</h4>
+    <div class="guide-box"><h4>認知度</h4><p>見込み客と商品の距離です。5が最も遠く（問題に気づいていない）、1が最も近い（買う直前）です。</p></div>
+    <div class="guide-box"><h4>枕難民</h4><p>自分に合う枕が見つからず、枕を何度も買い替えている人を指す、ネットでよく使われる言葉です。</p></div>
+    <div class="guide-box"><h4>検討タイプ</h4><p>買う前にどのくらい調べたり比べたりする人かを、5つに分けて聞く設問です。</p></div>
+  </div>
+</details>
+
+<script type="application/json" id="claude-data">{"章": "商品開発編 第4章", "成果物": "見込み客リサーチ", "理論の版": "2026-12-01_1255", "見込み客に直接聞いていない": true, "仮説": {"H5": {"文": "朝の首・肩のこり、寝起きの腰の痛み、座っている時の腰やお尻の痛みを、寝具や椅子が体に合っていないせいだと思っていない人がいる", "判定": "一部ある"}, "H4": {"文": "枕・マットレス・椅子が合っていないかもと感じながら、「買っても合うか分からない」「前に買って失敗した」ために、買い替えずに使い続けている人がいる", "判定": "一部ある"}, "H3": {"文": "体に合う寝具・椅子を選びたいが、買う前にどう確かめればよいか分からない。店で数分寝てみる・座ってみる以外の方法を知らない", "判定": "一部ある"}, "H2": {"文": "お試し期間・オーダーメイド・計測・レンタルなどの手段は知っているが、どれを選ぶかで迷う。選ぶ時に見ている点は、返品の条件、高さや硬さを変えられるか、価格", "判定": "一部ある"}, "H1": {"文": "買う直前に、先にお金を払うこと、返す時の送料・手数料、重い物を送り返す手間、返品を申し込めない期間が引っかかる", "判定": "一部ある"}, "HX1": {"文": "店で合うと思って買ったのに、家では合わなかった経験を持つ人が多い", "判定": "一部ある"}, "HX2": {"文": "合わなかった理由は、枕では高さ、マットレスでは硬さが多い", "判定": "支える材料がある"}, "HX3": {"文": "寝具・椅子を選ぶ時の情報源は、通販のレビュー、比較・ランキングサイト、YouTube、SNS、店頭の店員の説明", "判定": "一部ある"}, "HX4": {"文": "椅子は、寝具より店で試して外れにくい", "判定": "見つからない"}}, "材料のファイル": [".imt-meta/tmp/ch4_hypotheses.md", ".imt-meta/tmp/outputs/ch4_verify.json", ".imt-meta/tmp/outputs/ch4_design.md"], "Claudeが決めたこと": ["仮説（H1〜H5・HX1〜HX4）", "アンケートの選択肢とインタビューの質問の案", "仮説ごとの判定の読み取り"]}</script>
+<script>
+function toggleToc() {
+  var panel = document.getElementById('tocPanel');
+  var toggle = document.querySelector('.toc-toggle');
+  var isOpen = panel.classList.toggle('open');
+  toggle.style.display = isOpen ? 'none' : '';
+}
+
+function tocJump(e) {
+  e.preventDefault();
+  var href = e.currentTarget.getAttribute('href');
+  var target = document.querySelector(href);
+  if (target) {
+    /* リンク先がいま開いていないタブの中にある時は、そのタブを開いてから移動する（B-22） */
+    var pane = target.closest('.tab-pane');
+    if (pane && !pane.classList.contains('active')) {
+      var btn = document.querySelector('.tab-btn[data-tab="' + pane.id + '"]');
+      if (btn) { btn.click(); }
+    }
+    setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0);
+  }
+  document.getElementById('tocPanel').classList.remove('open');
+  document.querySelector('.toc-toggle').style.display = '';
+}
+
+(function() {
+  var groups = document.querySelectorAll('[id^="group-"]');
+  var cards = document.querySelectorAll('[id^="card-"]');
+  var allTargets = [];
+  groups.forEach(function(g) { allTargets.push(g); });
+  cards.forEach(function(c) { allTargets.push(c); });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var id = entry.target.id;
+      var tocEl = document.querySelector('.toc-item[href="#' + id + '"], summary[data-group="' + id + '"]');
+      if (tocEl) {
+        if (entry.isIntersecting) {
+          tocEl.classList.add('toc-active');
+        } else {
+          tocEl.classList.remove('toc-active');
+        }
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  allTargets.forEach(function(el) { observer.observe(el); });
+})();
+
+function copyTable(btn) {
+  var table = (btn.closest('.table-container') || btn.closest('.modal__panel')).querySelector('table');
+  var collapsed = Array.prototype.slice.call(table.querySelectorAll('.collapsed'));
+  collapsed.forEach(function(el) { el.classList.remove('collapsed'); });
+  var rows = [];
+  table.querySelectorAll('tr').forEach(function(tr) {
+    if (tr.classList.contains('filtered-out')) return;
+    var isHead = tr.closest('thead') !== null;
+    var cells = [];
+    tr.querySelectorAll('th, td').forEach(function(cell) {
+      var text = cell.innerText.replace(/\r\n?/g, '\n').trim();
+      if (isHead) text = text.replace(/\s*\n\s*/g, ' ');
+      cells.push({ tag: cell.tagName.toLowerCase(), text: text, span: cell.colSpan || 1 });
+    });
+    rows.push(cells);
+  });
+  collapsed.forEach(function(el) { el.classList.add('collapsed'); });
+
+  function tsvCell(t) {
+    return /[\t\n"]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  var tsv = rows.map(function(cells) {
+    var out = [];
+    cells.forEach(function(c) {
+      out.push(tsvCell(c.text));
+      for (var i = 1; i < c.span; i++) out.push('');
+    });
+    return out.join('\t');
+  }).join('\n');
+
+  function esc(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var html = '<table>' + rows.map(function(cells) {
+    return '<tr>' + cells.map(function(c) {
+      var span = c.span > 1 ? ' colspan="' + c.span + '"' : '';
+      return '<' + c.tag + span + '>' + esc(c.text).replace(/\n/g, '<br>') + '</' + c.tag + '>';
+    }).join('') + '</tr>';
+  }).join('') + '</table>';
+
+  function done() {
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  }
+  function plainOnly() { navigator.clipboard.writeText(tsv).then(done); }
+  if (window.ClipboardItem && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([tsv], { type: 'text/plain' }),
+      'text/html': new Blob([html], { type: 'text/html' })
+    })]).then(done, plainOnly);
+  } else {
+    plainOnly();
+  }
+}
+
+/* 横に送る表には is-scroll-x を付ける（コピーの印を重ねずに表の上の行へ置くため） */
+function markScrollX() {
+  document.querySelectorAll('.table-container').forEach(function (c) {
+    var s = c.querySelector('.table-scroll') || c.querySelector('.table-wrap');
+    c.classList.toggle('is-scroll-x', !!s && s.scrollWidth > s.clientWidth + 1);
+  });
+}
+document.addEventListener('DOMContentLoaded', markScrollX);
+window.addEventListener('resize', markScrollX);
+
+function applyFilters(el) {
+  var box = el.closest('.table-container') || el.closest('.modal__panel');
+  var rows = Array.prototype.slice.call(box.querySelector('table').querySelectorAll('tbody tr'));
+  var selects = Array.prototype.slice.call(box.querySelectorAll('.toolbar-left select[data-filter-key]'));
+  function hit(tr, skip) {
+    return selects.every(function(s) {
+      return s === skip || !s.value || tr.dataset[s.dataset.filterKey] === s.value;
+    });
+  }
+  rows.forEach(function(tr) { tr.classList.toggle('filtered-out', !hit(tr, null)); });
+  selects.forEach(function(s) {
+    Array.prototype.forEach.call(s.options, function(o) {
+      var n = rows.filter(function(tr) {
+        return hit(tr, s) && (!o.value || tr.dataset[s.dataset.filterKey] === o.value);
+      }).length;
+      var name = o.dataset.label || o.textContent.replace(/（\d+件）$/, '');
+      o.dataset.label = name;
+      o.textContent = name + '（' + n + '件）';
+    });
+  });
+}
+
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.glossary-float[open]').forEach(function (panel) {
+    if (!panel.contains(e.target)) panel.removeAttribute('open');
+  });
+});
+
+/* 画面に固定するボタンが本文の文字に重なる幅では、画面の端の縦の帯にする（0-4 見た目6） */
+function fitFloatButtons() {
+  var root = document.documentElement;
+  if (document.querySelector('details.glossary-float[open]')) return;
+  root.classList.remove('is-float-band-r', 'is-float-band-l');
+  var floats = Array.prototype.slice.call(document.querySelectorAll('.glossary-float, .modal-float'));
+  floats.forEach(function (f) { f.style.bottom = ''; });
+  var c = document.querySelector('.container');
+  if (!c) return;
+  var cr = c.getBoundingClientRect(), cs = getComputedStyle(c);
+  var textL = cr.left + parseFloat(cs.paddingLeft), textR = cr.right - parseFloat(cs.paddingRight);
+  var needR = floats.some(function (f) { return f.getBoundingClientRect().left < textR + 8; });
+  var t = document.querySelector('.toc-toggle');
+  var needL = !!t && getComputedStyle(t).position === 'fixed' && t.getBoundingClientRect().right > textL - 8;
+  root.classList.toggle('is-float-band-r', needR);
+  root.classList.toggle('is-float-band-l', needL);
+  if (needR) {
+    var y = window.innerWidth <= 640 ? 16 : 24;
+    floats.forEach(function (f) { f.style.bottom = y + 'px'; y += f.offsetHeight + 8; });
+  }
+}
+document.addEventListener('DOMContentLoaded', fitFloatButtons);
+window.addEventListener('load', fitFloatButtons);
+window.addEventListener('resize', fitFloatButtons);
+document.addEventListener('toggle', function (e) {
+  if (e.target.matches && e.target.matches('details.glossary-float')) fitFloatButtons();
+}, true);
+</script>
+</body>
+</html>

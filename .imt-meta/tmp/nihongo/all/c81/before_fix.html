@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高さも硬さも家で合わせ直せる枕（仮の名前） 要件定義書（製造サイド向け）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* B-2 配色パレット */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f5f4f0;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --text: #1a1a1a;
+  --text-secondary: #6b6860;
+  --text-muted: #9b978f;
+  --accent: #2563eb;
+  --accent-light: #eff4ff;
+  --accent-border: #c7d7fd;
+  --positive: #0c7a5c;
+  --positive-bg: #eef8f4;
+  --positive-border: #c4e8db;
+  --caution: #92400e;
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --negative: #dc4a22;
+  --negative-bg: #fef2ee;
+  --negative-border: #fcd5c8;
+  --accent-purple: #6d28d9;
+  --accent-purple-bg: #ede9fe;
+  --accent-purple-border: #c4b5fd;
+  --emphasis-band: #4f46e5;
+  --step-1: #eef1f6;
+  --step-2: #d5dfef;
+  --step-3: #b3c6e6;
+  --step-4: #8aa8d8;
+  --step-5: #5f83c4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+/* B-3 タイポグラフィ */
+:root {
+  --font-sans: 'Noto Sans JP', -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+h1, h2, h3, h4, th, .summary-card .label, .summary-card .sub { word-break: auto-phrase; }
+th, td, .summary-card { text-wrap: pretty; }
+
+/* B-1 ページ全体の骨格 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sec {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.sec:last-child { border-bottom: none; }
+.sec h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.sec h3 {
+  font-size: 20px;
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin: 48px 0 12px;
+}
+.sec h2 + h3 { margin-top: 24px; }
+.sec h3:first-child { margin-top: 0; }
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.report-footer {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding: 22px 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.report-footer p { margin: 0; }
+
+/* B-1 ヒーローヘッダー */
+.hero {
+  background: linear-gradient(135deg, #f8f7f4 0%, #eef0f5 50%, #f0f4ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  font-family: var(--font-serif);
+  font-size: 220px;
+  font-weight: 600;
+  color: rgba(37,99,235,.05);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-meta span::before { content: '— '; }
+
+/* A-I-3 見出し */
+.sec h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 40px 0 8px;
+}
+.sec h2 + h4, .sec h3 + h4 { margin-top: 24px; }
+.sec h4:first-child { margin-top: 0; }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; }
+.about-card > div { margin-bottom: 18px; }
+.about-card > div:last-child { margin-bottom: 0; }
+
+/* B-4 コンテンツ要素 */
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.guide-box, .source-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.guide-box h4, .source-box h4 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.guide-box p, .source-box p { margin-bottom: 8px; }
+.guide-box p:last-child, .source-box p:last-child { margin-bottom: 0; }
+
+.prose {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.market-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+.market-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.option-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
+.option-card h4 { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+.option-card .def-body { font-size: 13px; line-height: 1.75; }
+
+/* B-5 テーブル */
+.table-container { margin-bottom: 24px; }
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafaf6; }
+tbody td {
+  min-width: 140px;
+}
+tbody td.col-fixed-vocab {
+  white-space: nowrap;
+  text-align: center;
+}
+tbody td.col-longtext {
+  min-width: 260px;
+}
+.table-wrap-sub {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.table-wrap-sub table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sub-table-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 8px; }
+
+/* B-16 コンテナ内縦スクロール固定ヘッダー */
+.table-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+@media print {
+  .table-scroll { max-height: none; overflow: visible; }
+}
+
+/* B-14 スティッキー文脈列（左固定） */
+.table-scroll thead th.col-ctx-1,
+.table-scroll tbody td.col-ctx-1 {
+  position: sticky;
+  left: 0;
+  width: 70px;
+  min-width: 70px;
+  white-space: nowrap;
+}
+.table-scroll thead th.col-ctx-2,
+.table-scroll tbody td.col-ctx-2 {
+  position: sticky;
+  left: 70px;
+  min-width: 200px;
+}
+.table-scroll tbody td.col-ctx-1,
+.table-scroll tbody td.col-ctx-2 {
+  background: var(--surface);
+  z-index: 5;
+}
+.table-scroll thead th.col-ctx-1,
+.table-scroll thead th.col-ctx-2 {
+  background: var(--surface-alt);
+  z-index: 11;
+}
+/* 固定した範囲の右端を示す罫線は、最後の文脈列に付ける（この表は2列固定） */
+.option-table thead th.col-ctx-2,
+.option-table tbody td.col-ctx-2 { border-right: 1px solid var(--border); }
+/* 表ごとの列幅 */
+.option-table td.col-kind { min-width: 170px; }
+.option-table td.col-example { min-width: 300px; }
+.option-table td.col-how { min-width: 260px; }
+
+/* A-III-1 テーブルの読み方ガイド */
+.read-guide {
+  display: grid;
+  grid-template-columns: fit-content(200px) 1fr;
+  gap: 8px 18px;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+.read-guide dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.read-guide dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* B-6 ボックス */
+.confirmed-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 24px 0;
+}
+.confirmed-box h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+.confirmed-box ul { margin: 0; padding-left: 18px; }
+.confirmed-box li { margin-bottom: 4px; }
+.confirmed-box li:last-child { margin-bottom: 0; }
+
+.box-quote {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 12px 0;
+}
+.box-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* B-7 バッジ */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 100px; white-space: nowrap; border: 1px solid; }
+.badge-positive { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+.badge-caution { background: var(--caution-bg); color: var(--caution); border-color: var(--caution-border); }
+.badge-negative { background: var(--negative-bg); color: var(--negative); border-color: var(--negative-border); }
+.badge-neutral { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.badge-kind { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+.badge-lg { min-width: 76px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-width: 2px; text-align: center; }
+
+/* B-9 サマリーグリッドカード */
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+.summary-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.summary-card .value { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--accent); }
+.summary-card .unit { font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+.summary-card .sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.summary-card.status-positive .value { color: var(--positive); }
+.summary-card.status-caution .value { color: var(--caution); }
+.summary-card.status-muted .value { color: var(--text-muted); }
+
+/* B-10 テーブルコピーボタン */
+.table-container { position: relative; }
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.table-container:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  z-index: 12;
+}
+.table-container:not(:has(.toolbar-left > *)) thead th:last-child { padding-right: 52px; }
+.table-container.is-scroll-x:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: static;
+  padding: 8px 0;
+  justify-content: flex-end;
+}
+.table-container.is-scroll-x thead th:last-child { padding-right: 16px; }
+.table-toolbar .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+  padding: 0;
+}
+.copy-btn:hover {
+  background: #fff;
+  color: var(--text);
+}
+.copy-btn.copied {
+  background: var(--positive);
+  color: #fff;
+  border-color: var(--positive);
+}
+
+/* B-13 テーブルのフィルター機能 */
+.table-toolbar .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.filter-group label { font-weight: 600; }
+.filter-group select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+tbody tr.filtered-out { display: none; }
+
+/* B-1 インプットデータ */
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.input-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.input-card .input-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.input-card .input-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.input-card .input-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 100px; border: 1px solid; }
+.input-badge.real { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.input-badge.mock { background: var(--surface); color: var(--text-secondary); border-color: var(--text-muted); border-style: dashed; }
+.input-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.input-list li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.input-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* B-17 フロート目次 */
+.is-float-band-l .container { padding-left: 36px; }
+.is-float-band-l .toc-toggle {
+  left: 0;
+  writing-mode: vertical-rl;
+  padding: 12px 6px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+.toc-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: all .15s;
+}
+.toc-toggle:hover {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.toc-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  width: 320px;
+  max-height: 80vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  overflow-y: auto;
+  display: none;
+}
+.toc-panel.open { display: block; }
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.toc-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.toc-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.toc-close:hover { background: var(--surface-alt); color: var(--text); }
+.toc-body { padding: 8px 0; }
+.toc-body details { border-bottom: 1px solid var(--border-light); }
+.toc-body details:last-child { border-bottom: none; }
+.toc-body summary {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toc-body summary::-webkit-details-marker { display: none; }
+.toc-body summary::before {
+  content: '\25B6';
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform .15s;
+}
+.toc-body details[open] > summary::before { transform: rotate(90deg); }
+.toc-body summary:hover { background: var(--surface-alt); }
+.toc-body summary.toc-active { color: var(--accent); background: var(--accent-light); }
+.toc-item {
+  display: block;
+  padding: 6px 18px 6px 36px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc-item:hover { background: var(--surface-alt); color: var(--text); }
+.toc-item.toc-active { color: var(--accent); font-weight: 600; }
+.toc-item-id {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 6px;
+}
+@media print { .toc-toggle, .toc-panel { display: none !important; } }
+
+/* B-20 定義集 サイドパネル */
+.glossary-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+.glossary-float[open] {
+  z-index: 1100;
+}
+.glossary-float__summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  user-select: none;
+  white-space: nowrap;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.glossary-float__summary::-webkit-details-marker { display: none; }
+.glossary-float__summary::marker { display: none; }
+.glossary-float__summary:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transform: translateY(-1px);
+}
+.glossary-float__label { line-height: 1; }
+.glossary-float[open] .glossary-float__body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, calc(100vw - 32px));
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid var(--border);
+  padding: 32px 28px 28px;
+  box-shadow: -16px 0 32px rgba(0,0,0,0.18);
+  z-index: 1001;
+  animation: glossary-slide-in 0.22s ease-out;
+}
+@keyframes glossary-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.glossary-float[open] .glossary-float__summary {
+  position: fixed;
+  bottom: 24px;
+  right: calc(min(480px, 100vw - 32px) + 16px);
+  z-index: 1002;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .glossary-float[open] .glossary-float__summary {
+    top: 0;
+    bottom: auto;
+    right: 0;
+    width: min(480px, calc(100vw - 32px));
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 15px 28px;
+  }
+  .glossary-float[open] .glossary-float__body { padding-top: 76px; }
+}
+.glossary-float[open] .glossary-float__label::after {
+  content: '  ✕';
+  margin-left: 4px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.glossary-float__body .guide-box { margin-bottom: 18px; }
+.glossary-float__body h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.glossary-float__body table { font-size: 13px; width: 100%; border-collapse: collapse; }
+.glossary-float__body table th,
+.glossary-float__body table td { padding: 8px 10px; vertical-align: top; line-height: 1.6; }
+@media (max-width: 640px) {
+  .glossary-float { bottom: 16px; right: 16px; }
+}
+.is-float-band-r .container { padding-right: 36px; }
+.is-float-band-r .glossary-float:not([open]) { right: 0; writing-mode: vertical-rl; }
+.is-float-band-r .glossary-float:not([open]) .glossary-float__summary,
+.is-float-band-r .modal-float {
+  right: 0;
+  writing-mode: vertical-rl;
+  padding: 14px 6px;
+  border-radius: 8px 0 0 8px;
+}
+
+/* 図（この成果物で作った部品） */
+.fig {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.fig-title { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.fig-note { font-size: 12px; color: var(--text-secondary); margin-top: 12px; line-height: 1.7; }
+.nest-outer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-alt);
+}
+.nest-outer-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.nest-group-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.nest-group-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+.nest-inner-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.nest-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.nest-inner-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.nest-inner-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.range-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.range-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.range-cell.range-chosen { background: var(--accent-light); border-color: var(--accent-border); }
+.range-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.range-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 768px) {
+  .nest-group-row, .nest-inner-row, .range-row { grid-template-columns: 1fr; }
+}
+
+/* B-1 レスポンシブ */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .sec { padding: 32px 0; }
+  .sec h2 { font-size: 22px; }
+  .sec h3 { font-size: 18px; }
+  .sec h4 { font-size: 16px; }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { font-size: 24px; }
+  .hero-inner { padding: 0 16px; }
+  .input-grid { grid-template-columns: 1fr; }
+}
+
+/* B-1 印刷用スタイル */
+@media print {
+  body { background: #fff; }
+  .hero { padding: 32px 0 24px; }
+  .hero::before { display: none; }
+  .glossary-float { display: none !important; }
+  .table-toolbar { display: none; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  thead { display: table-header-group; }
+  thead th { position: static; }
+  tbody td.col-ctx-1, tbody td.col-ctx-2, tbody td.col-ctx-3,
+  thead th.col-ctx-1, thead th.col-ctx-2, thead th.col-ctx-3 { position: static; }
+  tr { break-inside: avoid; }
+  .sec, .guide-box, .source-box, .option-card, .market-card,
+  .interpretation-comment, .confirmed-box { break-inside: avoid; }
+  .sec { padding: 24px 0; }
+}
+
+a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+<button class="toc-toggle" onclick="toggleToc()">目次</button>
+<div class="toc-panel" id="tocPanel"><div class="toc-header"><span class="toc-header-title">目次</span><button class="toc-close" onclick="toggleToc()">&times;</button></div>
+<div class="toc-body"><details open><summary data-group="group-top">高さも硬さも家で合わせ直せる枕（仮の名前） 要件定義書（製造サイド向け）</summary><a class="toc-item" href="#m-overview" onclick="tocJump(event)">商品の概要</a><a class="toc-item" href="#m-howto" onclick="tocJump(event)">要件の見方</a><a class="toc-item" href="#m-req" onclick="tocJump(event)">要件</a><a class="toc-item" href="#m-wish" onclick="tocJump(event)">要望</a><a class="toc-item" href="#m-conflict" onclick="tocJump(event)">両方を満たしにくい組み合わせ</a><a class="toc-item" href="#m-open" onclick="tocJump(event)">まだ決まっていないこと</a></details></div></div>
+<div class="hero"><div class="hero-inner"><h1>高さも硬さも家で合わせ直せる枕（仮の名前） 要件定義書（製造サイド向け）</h1></div></div>
+<div class="container" id="group-top">
+<section class="sec" id="m-overview">
+    <h2>商品の概要</h2>
+    <p class="prose">届いた後に、ふだん寝ている布団やマットレスの上で、使う人が自分で高さと硬さを何度でも変え直せる枕。買う時に合う枕を当てるのではなく、家で使いながら自分に合わせ込める。</p><p class="prose">提供価値は、この商品が使う人に提供する価値です。この商品の提供価値は2つで、この文書では A・B と呼びます。</p><p class="prose"><strong>提供価値A</strong>：届いてから、家の布団やマットレスの上で、何度でも自分に合う高さに合わせ直せる。高さを変えても形とカバーが崩れず、長く使っても合わせた高さが保たれる</p><p class="prose"><strong>提供価値B</strong>：高さだけでなく、硬さや頭に当たる感じまで、届いた後に家で自分に合わせられる</p><p class="prose">この商品は、提供価値A と B を1つの枕で提供します。</p><div class="fig"><div class="fig-title">提供価値の関係</div><div style="border:2px solid var(--accent, #4a6cf7);border-radius:10px;padding:14px"><div style="font-weight:700;margin-bottom:8px">提供価値B</div><div style="border:2px dashed var(--muted, #888);border-radius:8px;padding:12px"><div style="font-weight:700">提供価値A</div></div></div><p class="fig-note">B は、A の上に、硬さや頭に当たる感じも家で変えられることを足したものです。</p></div>
+  </section>
+<section class="sec" id="m-howto">
+    <h2>要件の見方</h2>
+    <dl class="read-guide"><dt>番号</dt><dd>要件と要望に、通して振った番号です。要件どうしを指す時に使います。通して振ったため、要件の表と要望の表の番号は、それぞれ飛びます</dd><dt>要件と要望</dt><dd>要件は、欠けると提供価値が失われる、満たしてほしいことです。要望は、要件を満たしたうえで叶えてほしいことで、欠けると提供価値が弱まります</dd><dt>なぜ要るか</dt><dd>使う人の声（「」で引いたもの）か、法律の定めです。「—」は、引ける声や定めが無く、提供価値や使う人の条件から導いたものです</dd><dt>失われる提供価値・弱まる提供価値</dt><dd>欠けた時に失われる、または弱まる提供価値の呼び名（A・B）です。B は A を含むので、A が失われる時は B も失われます。「—」は、欠けても提供価値A・B は弱まらず、使う人の安心や使い心地が下がる要望です</dd><dt>代わりの提案を受け入れるか</dt><dd>満たし方について、別の方法や一部の実現を受け入れるかです。分かっている時は、競合の今の水準と、受け入れられる方法の例を添えています</dd><dt>仕様は製造サイドが決めること</dt><dd>この文書は、何を満たしてほしいかを書いたものです。素材・構造・作り方は、製造サイドに決めていただきます</dd></dl>
+  </section>
+<section class="sec" id="m-req">
+    <h2>要件</h2>
+    <p class="prose">14件</p><h3>高さの調整</h3><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr><td class="col-ctx-1">R1</td><td>届いた後に、使う人が、自宅のふだんの布団やマットレスの上で、自分で何度でも枕の高さを変え直せること。高さを変えるために店へ行ったり、人に頼んだりしなくて済むこと</td><td>「店で枕を調整し、自分用に合わせて貰って、自分用枕購入！家に帰ると自分の布団に合わない。」「店頭で良いと思っても実際に数日寝てみないと本当に合っているのかどうかわかりません。」「メンテナンスはまず2か3週間後しか予約出来ないから自分で高さ調整する感じです。」</td><td>A・B</td><td>受け入れない<br><small>競合の今の水準：買った後に家で高さを変えられる枕はすでにある（ただし刻みが粗い・高さを変えるとカバーが合わない）。店で測って作る枕は、直すたびに店へ行く</small></td></tr><tr><td class="col-ctx-1">R2</td><td>変えられる高さの範囲が、使う人ごとの首と頭の位置の違い（体格・体型の変化・その日の体調・下に敷く布団やマットレスの違い）をまかなえる広さであること</td><td>「高さが高すぎて首が痛くて寝れませんでした」「これから仮に太っても調整できるのはありがたいです。」「その日の体調で高さを変えられるので良いと思います。」</td><td>A・B</td><td>競合を上回れば、一部の実現でも受け入れる<br><small>競合の今の水準：買った後に高さを変えられる枕の、変えられる範囲の数字は分かっていない</small></td></tr><tr><td class="col-ctx-1">R3</td><td>枕の高さを、細かい刻みで変えられること</td><td>「シートは3枚のみで高さもバラバラ。細かな調整はできない」</td><td>A・B</td><td>競合を上回れば、一部の実現でも受け入れる<br><small>競合の今の水準：買った後に高さを変えられる枕には「刻みが粗い」という不満が残っている（高さ調整のシートが3枚のものなど）</small><br><small>受け入れられる方法の例：刻みのない、無段階で変えられる形</small></td></tr></tbody></table></div></div></div><h3>硬さ・頭に当たる感じの調整</h3><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr><td class="col-ctx-1">R4</td><td>高さに加えて、硬さや頭に当たる感じも、届いた後に使う人が家で変えられること</td><td>「これは好みですがもう少しだけ柔らかければ尚良かったかなと感じます。」</td><td>B</td><td>競合を上回れば、一部の実現でも受け入れる<br><small>競合の今の水準：調べた範囲では、買った後に変えられるのは、ほとんどの商品で高さだけ。家で硬さを変えられる枕は見つからなかった</small></td></tr><tr><td class="col-ctx-1">R5</td><td>高さと硬さを別々に変えられ、片方を変えても、もう片方が変わらないこと</td><td>—</td><td>B</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr></tbody></table></div></div></div><h3>形・カバー・長持ち</h3><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr><td class="col-ctx-1">R7</td><td>高さや硬さを変えても、枕の形が崩れず、カバーが中身に合ったままになること</td><td>「調整した高さごとのカバーがないと無理」</td><td>A・B</td><td>競合を上回れば、一部の実現でも受け入れる<br><small>競合の今の水準：買った後に高さを変えられる枕は「高さを変えるとカバーが合わない」という不満が残っている</small></td></tr><tr><td class="col-ctx-1">R8</td><td>長く使っても、枕の形と、使う人が合わせた高さ・硬さが保たれること</td><td>「中の綿がすぐヘタって変に低くなるから、逆に肩こる。」「まだひと月も経っていないのにこのヘタレ具合は最悪です。」</td><td>A・B</td><td>同じ結果になれば、別の方法でも受け入れる<br><small>競合の今の水準：調べた枕で、すぐへたって低くなるという不満が出ている</small><br><small>受け入れられる方法の例：へたった分を、使う人が自分で足したり替えたりできる形</small></td></tr></tbody></table></div></div></div><h3>手入れとにおい</h3><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr><td class="col-ctx-1">R12</td><td>枕を丸ごと、またはカバーや中身を外して洗えること</td><td>—</td><td>A・B</td><td>同じ結果になれば、別の方法でも受け入れる<br><small>受け入れられる方法の例：丸ごと洗える形、またはカバーや中身を外して洗える形のどちらか</small></td></tr></tbody></table></div></div></div><h3>価格（原価の上限）</h3><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr><td class="col-ctx-1">R15</td><td>販売価格を1万円までに収められる原価であること</td><td>「あと一万円安かったら、と思います。」</td><td>A・B</td><td>受け入れない<br><small>競合の今の水準：店で測って作るオーダーメイド枕は33,000円から。計測キットはシングル16,500円</small></td></tr></tbody></table></div></div></div><h3>届け方</h3><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr><td class="col-ctx-1">R19</td><td>申し込みから短い日数で届けられること（在庫を持てること）</td><td>「流通に１ヶ月以上かかります。」</td><td>A・B</td><td>同じ結果になれば、別の方法でも受け入れる<br><small>競合の今の水準：届くまで1か月以上かかる、という不満が出ている商品がある</small></td></tr><tr><td class="col-ctx-1">R20</td><td>住んでいる地域に関係なく、自宅まで届けられること</td><td>「レンタルしようと思ったが、対応エリア外だった」</td><td>A・B</td><td>受け入れない<br><small>競合の今の水準：レンタルには対応地域の外がある</small></td></tr></tbody></table></div></div></div><h3>性能を示す数字と試験</h3><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr><td class="col-ctx-1">R21</td><td>高さの刻みの幅と、変えられる範囲を数字で決め、変える前と後の高さを測って見せられること</td><td>「枕の高さの表示があると助かります。」</td><td>A・B</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr><td class="col-ctx-1">R22</td><td>硬さの段階ごとの硬さを、数字で測って示せること</td><td>—</td><td>B</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr></tbody></table></div></div></div><h3>表示（法律）</h3><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1200px"><thead><tr><th class="col-ctx-1">番号</th><th>満たしてほしいこと</th><th>なぜ要るか</th><th>失われる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr><td class="col-ctx-1">R26</td><td>繊維製品の品質表示（繊維の組成・洗濯の表示・表示する者の名前と連絡先）を、日本語で付けられること</td><td>法律の定め（家庭用品品質表示法・繊維製品品質表示規程）</td><td>A・B</td><td>受け入れない</td></tr></tbody></table></div></div></div>
+  </section>
+<section class="sec" id="m-wish">
+    <h2>要望</h2>
+    <p class="prose">12件</p><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-g">商品の部位・働き</label><select id="flt-g" data-filter-key="g" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（12件）</option><option value="g0" data-label="硬さ・頭に当たる感じの調整">硬さ・頭に当たる感じの調整（1件）</option><option value="g1" data-label="頭と首への当たり方・寝ている時の安定">頭と首への当たり方・寝ている時の安定（3件）</option><option value="g2" data-label="手入れとにおい">手入れとにおい（1件）</option><option value="g3" data-label="合う高さ・硬さの決め方">合う高さ・硬さの決め方（1件）</option><option value="g4" data-label="返品・交換">返品・交換（3件）</option><option value="g5" data-label="性能を示す数字と試験">性能を示す数字と試験（3件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">番号</th><th>商品の部位・働き</th><th>叶えてほしいこと</th><th>なぜ要るか</th><th>弱まる提供価値</th><th>代わりの提案を受け入れるか</th></tr></thead><tbody><tr data-g="g0"><td class="col-ctx-1">R6</td><td>硬さ・頭に当たる感じの調整</td><td>部屋の気温が下がっても、枕の硬さが変わりにくいこと</td><td>「トップの部分が寒くなるとかなり固くなってしまい、反発が強くなってしまう」</td><td>B</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr data-g="g1"><td class="col-ctx-1">R9</td><td>頭と首への当たり方・寝ている時の安定</td><td>枕が、使う人の頭と首の形に沿って当たること</td><td>「自分の頭の形にフィットしているのが最高です。」</td><td>B</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr data-g="g1"><td class="col-ctx-1">R10</td><td>頭と首への当たり方・寝ている時の安定</td><td>布団やマットレスの上で、枕がずれにくいこと</td><td>「和室にマットレスを敷いて寝ているのですが、枕が上に逃げてしまい、直すために何度か目が覚めてしまいます。」</td><td>—</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr data-g="g1"><td class="col-ctx-1">R11</td><td>頭と首への当たり方・寝ている時の安定</td><td>寝返りをしても、枕の上で頭が揺れにくいこと</td><td>「寝返りうつたびに頭が揺れて酔ってしまい気持ち悪くなりました。」</td><td>—</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr data-g="g2"><td class="col-ctx-1">R13</td><td>手入れとにおい</td><td>届いて開けた直後から、においがほとんど出ないこと</td><td>「ゴムのような独特の臭いがなかなか消えません。」</td><td>—</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr data-g="g3"><td class="col-ctx-1">R14</td><td>合う高さ・硬さの決め方</td><td>合う高さと硬さを、店員などの判断によらず、決まった手順（説明書など、商品に付けるもの）に沿って、使う人が自分で寝た感覚から決められること。同じ人が手順をくり返した時に同じ結果になることを、試験で示せること</td><td>「同じロフティーでもお勧めの高さが違うので混乱してしまい、早々に店を出ました。」</td><td>A・B</td><td>同じ結果になれば、別の方法でも受け入れる<br><small>競合の今の水準：店で測って作る枕と店頭の試し寝は、店や担当者によって勧める高さが違う。計測キットは紙の物差しで、測っても合っているか分からない</small></td></tr><tr data-g="g4"><td class="col-ctx-1">R16</td><td>返品・交換</td><td>合わなければ、使った後でも、届いた直後から返品・返金を受けられる売り方にできること。製造・調達の段階では、返された品の扱い（検品・再販売できるか・処分）を決めておくこと</td><td>「この状態で2週間使い続けるの結構苦行」「高いと数万円しますし、数年使うものなので失敗したくないと思うと、迷ってしまいました。」</td><td>—</td><td>同じ結果になれば、別の方法でも受け入れる<br><small>競合の今の水準：長期お試しのマットレスは、受け取りから14〜15日たたないと返品を申し込めない。期間条件付きの返金は90日たたないと返せない</small></td></tr><tr data-g="g4"><td class="col-ctx-1">R17</td><td>返品・交換</td><td>返す時に、送料・手数料と、梱包して送り返す手間を、買った人に求めずに済むこと</td><td>「返品できるけど、送料は購入者負担やから」</td><td>—</td><td>同じ結果になれば、別の方法でも受け入れる<br><small>競合の今の水準：短いお試しの寝具は、返送料が買った人の負担</small></td></tr><tr data-g="g4"><td class="col-ctx-1">R18</td><td>返品・交換</td><td>家で変えきれなかった時に、別の高さ・硬さの中身に交換できること（交換用の中身を単品で用意できること）</td><td>「30日交換が出来るのも安心です。」</td><td>—</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr data-g="g5"><td class="col-ctx-1">R23</td><td>性能を示す数字と試験</td><td>くり返し使った後の高さと形の変わり方を、耐久試験で数字で示せること</td><td>—</td><td>A・B</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr data-g="g5"><td class="col-ctx-1">R24</td><td>性能を示す数字と試験</td><td>寝た姿勢での首の角度などを測る試験（自社、または検査機関に頼む）ができること。首や肩の体のしくみに詳しい専門家（医師や理学療法士など）に、試験の方法と結果を確かめてもらえること</td><td>—</td><td>A・B</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr><tr data-g="g5"><td class="col-ctx-1">R25</td><td>性能を示す数字と試験</td><td>売り出す前に、使う人に試してもらうための試作品を用意できること（体験談を集めるため）</td><td>—</td><td>A・B</td><td>同じ結果になれば、別の方法でも受け入れる</td></tr></tbody></table></div></div></div>
+  </section>
+<section class="sec" id="m-conflict">
+    <h2>両方を満たしにくい組み合わせ</h2>
+    <p class="prose">両方を満たしにくい時は、この商品で勝負する、高さも硬さも家で合わせ直せる枕（提供価値A と B を1つの枕で実現すること）を成り立たせる方を優先する。どちらもそれに要る時は、提供価値A（高さを家で合わせ直せる）を成り立たせる方を、提供価値B（硬さも変えられる）より優先する</p><div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">組み合わせ</th><th>ぶつかる理由</th><th>両立のしかた</th><th>両立しない時に優先する方</th></tr></thead><tbody><tr><td class="col-ctx-1">R3・R8</td><td>高さを細かい刻みで変えられるようにするほど、へたりや形崩れが起きやすくなる</td><td>刻みの細かさを、長く使っても合わせた高さが保たれる範囲で決める。へたった分を使う人が自分で足したり替えたりできる形にする</td><td>R8</td></tr><tr><td class="col-ctx-1">R4・R8</td><td>硬さも変えられるようにするほど、変えられる部分が増え、へたりや形崩れが起きやすくなる</td><td>硬さの段階を、長く使っても合わせた硬さと形が保たれる範囲で決める</td><td>R8</td></tr><tr><td class="col-ctx-1">R4・R15</td><td>高さに加えて硬さも変えられるようにすると、変える部分が増え、販売価格を1万円までに収める原価と両立しにくくなるおそれがある（製造サイドの見積りで確かめる）</td><td>硬さを変える部分の数を、1万円までに収まる範囲で決める</td><td>R15</td></tr></tbody></table></div></div></div>
+  </section>
+<section class="sec" id="m-open">
+    <h2>まだ決まっていないこと</h2>
+    <div class="table-container table-no-filter"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll"><table class="option-table" style="min-width:900px"><thead><tr><th class="col-ctx-1">決まっていないこと</th><th>何を見て決めるか</th></tr></thead><tbody><tr><td class="col-ctx-1">高さの刻みの幅と、変えられる高さの範囲（数字）</td><td>製造サイドが出す、実現できる刻みと範囲の案と、それが長く使っても保たれるか（R3・R2・R8）</td></tr><tr><td class="col-ctx-1">硬さの段階の数と、硬さの測り方</td><td>製造サイドが出す、変えられる硬さの段階の案と、その硬さを数字で測れる方法（R4・R22）</td></tr><tr><td class="col-ctx-1">高さと硬さを別々に変えられる形が作れるか</td><td>製造サイドの回答（R5）</td></tr><tr><td class="col-ctx-1">原価と販売価格が1万円までに収まるか</td><td>製造サイドの見積り（R15）</td></tr><tr><td class="col-ctx-1">長く使ったとみなす期間と、耐久試験で合格とする高さと形の変わり方の目安</td><td>製造サイドが出す耐久試験の方法と、へたった分を使う人が足したり替えたりできる形か（R8・R23）</td></tr><tr><td class="col-ctx-1">申し込みから届けるまでの日数の目安</td><td>製造サイドが出す在庫の持ち方と生産にかかる日数。届くまで1か月以上かかる競合より短くする（R19）</td></tr><tr><td class="col-ctx-1">首の角度などを測る試験と、専門家の関与を行うか</td><td>製造サイドが出す試験の方法と費用（R24）</td></tr><tr><td class="col-ctx-1">交換用の中身の単価と、返された品の扱い</td><td>製造サイドの見積りと、交換用の中身を単品で作れるか（R16・R18）</td></tr><tr><td class="col-ctx-1">品質表示の対象が、枕本体か、カバーか</td><td>製造サイドが決める中身とカバーの素材と、消費者庁の家庭用品品質表示法の対象品目（R26）</td></tr><tr><td class="col-ctx-1">電気を使う形にするか（高さや硬さを変える方法の案に、電気で動くものが出た時）</td><td>製造サイドの形の案。電気を使う時は電気用品安全法（PSE）の確認が要る</td></tr></tbody></table></div></div></div>
+  </section>
+</div>
+
+
+<script type="application/json" id="claude-data">{}</script>
+<script>
+function toggleToc() {
+  var panel = document.getElementById('tocPanel');
+  var toggle = document.querySelector('.toc-toggle');
+  var isOpen = panel.classList.toggle('open');
+  toggle.style.display = isOpen ? 'none' : '';
+}
+
+function tocJump(e) {
+  e.preventDefault();
+  var href = e.currentTarget.getAttribute('href');
+  var target = document.querySelector(href);
+  if (target) {
+    /* リンク先がいま開いていないタブの中にある時は、そのタブを開いてから移動する（B-22） */
+    var pane = target.closest('.tab-pane');
+    if (pane && !pane.classList.contains('active')) {
+      var btn = document.querySelector('.tab-btn[data-tab="' + pane.id + '"]');
+      if (btn) { btn.click(); }
+    }
+    setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0);
+  }
+  document.getElementById('tocPanel').classList.remove('open');
+  document.querySelector('.toc-toggle').style.display = '';
+}
+
+(function() {
+  var groups = document.querySelectorAll('[id^="group-"]');
+  var cards = document.querySelectorAll('[id^="card-"]');
+  var allTargets = [];
+  groups.forEach(function(g) { allTargets.push(g); });
+  cards.forEach(function(c) { allTargets.push(c); });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var id = entry.target.id;
+      var tocEl = document.querySelector('.toc-item[href="#' + id + '"], summary[data-group="' + id + '"]');
+      if (tocEl) {
+        if (entry.isIntersecting) {
+          tocEl.classList.add('toc-active');
+        } else {
+          tocEl.classList.remove('toc-active');
+        }
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  allTargets.forEach(function(el) { observer.observe(el); });
+})();
+
+function copyTable(btn) {
+  var table = (btn.closest('.table-container') || btn.closest('.modal__panel')).querySelector('table');
+  var collapsed = Array.prototype.slice.call(table.querySelectorAll('.collapsed'));
+  collapsed.forEach(function(el) { el.classList.remove('collapsed'); });
+  var rows = [];
+  table.querySelectorAll('tr').forEach(function(tr) {
+    if (tr.classList.contains('filtered-out')) return;
+    var isHead = tr.closest('thead') !== null;
+    var cells = [];
+    tr.querySelectorAll('th, td').forEach(function(cell) {
+      var text = cell.innerText.replace(/\r\n?/g, '\n').trim();
+      if (isHead) text = text.replace(/\s*\n\s*/g, ' ');
+      cells.push({ tag: cell.tagName.toLowerCase(), text: text, span: cell.colSpan || 1 });
+    });
+    rows.push(cells);
+  });
+  collapsed.forEach(function(el) { el.classList.add('collapsed'); });
+
+  function tsvCell(t) {
+    return /[\t\n"]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  var tsv = rows.map(function(cells) {
+    var out = [];
+    cells.forEach(function(c) {
+      out.push(tsvCell(c.text));
+      for (var i = 1; i < c.span; i++) out.push('');
+    });
+    return out.join('\t');
+  }).join('\n');
+
+  function esc(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var html = '<table>' + rows.map(function(cells) {
+    return '<tr>' + cells.map(function(c) {
+      var span = c.span > 1 ? ' colspan="' + c.span + '"' : '';
+      return '<' + c.tag + span + '>' + esc(c.text).replace(/\n/g, '<br>') + '</' + c.tag + '>';
+    }).join('') + '</tr>';
+  }).join('') + '</table>';
+
+  function done() {
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  }
+  function plainOnly() { navigator.clipboard.writeText(tsv).then(done); }
+  if (window.ClipboardItem && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([tsv], { type: 'text/plain' }),
+      'text/html': new Blob([html], { type: 'text/html' })
+    })]).then(done, plainOnly);
+  } else {
+    plainOnly();
+  }
+}
+
+/* 横に送る表には is-scroll-x を付ける（コピーの印を重ねずに表の上の行へ置くため） */
+function markScrollX() {
+  document.querySelectorAll('.table-container').forEach(function (c) {
+    var s = c.querySelector('.table-scroll') || c.querySelector('.table-wrap');
+    c.classList.toggle('is-scroll-x', !!s && s.scrollWidth > s.clientWidth + 1);
+  });
+}
+document.addEventListener('DOMContentLoaded', markScrollX);
+window.addEventListener('resize', markScrollX);
+
+function applyFilters(el) {
+  var box = el.closest('.table-container') || el.closest('.modal__panel');
+  var rows = Array.prototype.slice.call(box.querySelector('table').querySelectorAll('tbody tr'));
+  var selects = Array.prototype.slice.call(box.querySelectorAll('.toolbar-left select[data-filter-key]'));
+  function hit(tr, skip) {
+    return selects.every(function(s) {
+      return s === skip || !s.value || tr.dataset[s.dataset.filterKey] === s.value;
+    });
+  }
+  rows.forEach(function(tr) { tr.classList.toggle('filtered-out', !hit(tr, null)); });
+  selects.forEach(function(s) {
+    Array.prototype.forEach.call(s.options, function(o) {
+      var n = rows.filter(function(tr) {
+        return hit(tr, s) && (!o.value || tr.dataset[s.dataset.filterKey] === o.value);
+      }).length;
+      var name = o.dataset.label || o.textContent.replace(/（\d+件）$/, '');
+      o.dataset.label = name;
+      o.textContent = name + '（' + n + '件）';
+    });
+  });
+}
+
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.glossary-float[open]').forEach(function (panel) {
+    if (!panel.contains(e.target)) panel.removeAttribute('open');
+  });
+});
+
+/* 画面に固定するボタンが本文の文字に重なる幅では、画面の端の縦の帯にする（0-4 見た目6） */
+function fitFloatButtons() {
+  var root = document.documentElement;
+  if (document.querySelector('details.glossary-float[open]')) return;
+  root.classList.remove('is-float-band-r', 'is-float-band-l');
+  var floats = Array.prototype.slice.call(document.querySelectorAll('.glossary-float, .modal-float'));
+  floats.forEach(function (f) { f.style.bottom = ''; });
+  var c = document.querySelector('.container');
+  if (!c) return;
+  var cr = c.getBoundingClientRect(), cs = getComputedStyle(c);
+  var textL = cr.left + parseFloat(cs.paddingLeft), textR = cr.right - parseFloat(cs.paddingRight);
+  var needR = floats.some(function (f) { return f.getBoundingClientRect().left < textR + 8; });
+  var t = document.querySelector('.toc-toggle');
+  var needL = !!t && getComputedStyle(t).position === 'fixed' && t.getBoundingClientRect().right > textL - 8;
+  root.classList.toggle('is-float-band-r', needR);
+  root.classList.toggle('is-float-band-l', needL);
+  if (needR) {
+    var y = window.innerWidth <= 640 ? 16 : 24;
+    floats.forEach(function (f) { f.style.bottom = y + 'px'; y += f.offsetHeight + 8; });
+  }
+}
+document.addEventListener('DOMContentLoaded', fitFloatButtons);
+window.addEventListener('load', fitFloatButtons);
+window.addEventListener('resize', fitFloatButtons);
+document.addEventListener('toggle', function (e) {
+  if (e.target.matches && e.target.matches('details.glossary-float')) fitFloatButtons();
+}, true);
+</script>
+</body>
+</html>

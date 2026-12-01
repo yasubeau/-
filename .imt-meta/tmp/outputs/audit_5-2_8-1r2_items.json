@@ -1,0 +1,360 @@
+{
+ "chapter_key": "商品開発_08",
+ "artifact": "### 成果物",
+ "items": [
+  {
+   "item_id": "商品開発_08_1-001",
+   "kind": "table_column",
+   "text": "成果物（ファイル名）",
+   "source_line": 134
+  },
+  {
+   "item_id": "商品開発_08_1-002",
+   "kind": "table_column",
+   "text": "主役",
+   "source_line": 134
+  },
+  {
+   "item_id": "商品開発_08_1-003",
+   "kind": "table_column",
+   "text": "主役を分ける単位",
+   "source_line": 134
+  },
+  {
+   "item_id": "商品開発_08_1-004",
+   "kind": "table_column",
+   "text": "利用者が確かめること",
+   "source_line": 134
+  },
+  {
+   "item_id": "商品開発_08_1-005",
+   "kind": "table_value",
+   "text": "第8章1 製造サイドに渡す要件定義書（商品開発編_第8章1_製造サイドに渡す要件定義書_{商品名}.html）",
+   "source_line": 136
+  },
+  {
+   "item_id": "商品開発_08_1-006",
+   "kind": "table_value",
+   "text": "製造サイドに満たしてほしいこと（要件）",
+   "source_line": 136
+  },
+  {
+   "item_id": "商品開発_08_1-007",
+   "kind": "table_value",
+   "text": "要件1つずつ（商品の部位・働きごとにまとめる）",
+   "source_line": 136
+  },
+  {
+   "item_id": "商品開発_08_1-008",
+   "kind": "table_value",
+   "text": "利用者は確かめない（読むのは製造サイド。製造サイドが、要件と要望を読んで、実現できるかを考える）",
+   "source_line": 136
+  },
+  {
+   "item_id": "商品開発_08_1-012",
+   "kind": "table_value",
+   "text": "製造サイドに渡してよい中身か",
+   "source_line": 137
+  },
+  {
+   "item_id": "商品開発_08_1-013",
+   "kind": "line",
+   "text": "- 第8章1 製造サイドに渡す要件定義書（製造サイドが読む。下の「製造サイドに渡す要件定義書（第8章1）の定義」のとおり）",
+   "source_line": 129
+  },
+  {
+   "item_id": "商品開発_08_1-015",
+   "kind": "line",
+   "text": "成果物の定義（成果物を作る前に、get_chapter_content(area: \"商品開発\") を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+   "source_line": 132
+  },
+  {
+   "item_id": "商品開発_08-W003",
+   "kind": "requirement_outside_output",
+   "text": "商品開発編の最終アウトプットとして、商品要件定義書を作成する。統合マーケ理論が出すのは「何を満たすべきか（要件）」であり、「どう実現するか（仕様）」は製造サイドの領域である。この境界を明確にした上で、製造サイドに渡す要件を定義する。",
+   "source_line": 40
+  },
+  {
+   "item_id": "商品開発_08-W004",
+   "kind": "requirement_outside_output",
+   "text": "商品要件は、読む人ごとに2つの成果物にする。製造サイドに渡す成果物（第8章1 製造サイドに渡す要件定義書）と、利用者が読む成果物（第8章2 商品要件定義書）である。製造サイドが読むのは第8章1 だけなので、第8章1 は、前の章の成果物を読んでいない人が、それ1つだけで要件を理解できるように作る。",
+   "source_line": 42
+  },
+  {
+   "item_id": "商品開発_08-W044",
+   "kind": "bullet_outside_output",
+   "text": "- 第7章の提供価値案に紐づく機能：各提供価値案を実現するために必要な機能が要件になる。統合提供価値を作った時は、束ねたことで新しく要る機能も要件になる",
+   "source_line": 71
+  },
+  {
+   "item_id": "商品開発_08-W045",
+   "kind": "bullet_outside_output",
+   "text": "- 第7章の裏付けの方向性から導かれる要件：裏付けに必要な素材（認証取得、テストデータ、専門家の監修等）で、製造・調達段階で準備が必要なもの",
+   "source_line": 72
+  },
+  {
+   "item_id": "商品開発_08-W046",
+   "kind": "bullet_outside_output",
+   "text": "- 第5章の変わりにくい条件への対応：見込み客の変わりにくい条件に合わせるために商品が満たすべき要件（横断的要件）",
+   "source_line": 73
+  },
+  {
+   "item_id": "商品開発_08-W047",
+   "kind": "bullet_outside_output",
+   "text": "- 第7章の条件の操作のうちリスクリバーサル：製造・調達段階で用意が要るリスクリバーサルの素材（返品・返金保証、お試しサイズ・期間、購入前に体験できる場など）。伝え方は構築編で扱う",
+   "source_line": 74
+  },
+  {
+   "item_id": "商品開発_08-W048",
+   "kind": "bullet_outside_output",
+   "text": "- 第1章で記録した利用者の決めごと：利用者が商品開発編を始める時にすでに決めていた方針。出どころが利用者の決めごとだと分かるようにする（第8章1 の「なぜ要るか」の、販売サイドの決めごと）",
+   "source_line": 75
+  },
+  {
+   "item_id": "商品開発_08-W051",
+   "kind": "bullet_outside_output",
+   "text": "- 要件への反映: 認証取得が必要な場合は「裏付けの素材として認証マーク」を商品要件に含める。製造・調達段階で間に合わなければ販売開始が遅延するため、要件定義時点で確実に確認する",
+   "source_line": 84
+  },
+  {
+   "item_id": "商品開発_08-W052",
+   "kind": "requirement_detail_outside_output",
+   "text": "- ジャンルが規制Tier 4（化粧品・医薬部外品・ひし形PSE・無線ガジェット等）に該当する場合は、投資余力・許容期間・専門家活用可否をクライアントに確認した上で、要件として組み込むかを判断する",
+   "source_line": 85
+  },
+  {
+   "item_id": "商品開発_08-W071",
+   "kind": "requirement_outside_output",
+   "text": "各要件に以下の情報を付与する。",
+   "source_line": 107
+  },
+  {
+   "item_id": "商品開発_08-W072",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 脱落影響：この要件が実現できなかった場合、どの提供価値案（第7章）が脱落するか",
+   "source_line": 109
+  },
+  {
+   "item_id": "商品開発_08-W073",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 代替許容度：代替手段でどこまで許容できるか",
+   "source_line": 110
+  },
+  {
+   "item_id": "商品開発_08-W077",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 販売サイド（要件定義）と製造サイド（仕様実現）の役割分担を明確にする。",
+   "source_line": 123
+  },
+  {
+   "item_id": "商品開発_08-W078",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 調達連携ツールのフォーマットに準拠した出力を行う（フォーマット仕様は 「製造サイド連携」 ナレッジ参照）",
+   "source_line": 124
+  },
+  {
+   "item_id": "商品開発_08-W079",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 第8章1 製造サイドに渡す要件定義書の画面に、前の章で振った番号と理論の言葉を出さない（「製造サイドに渡す要件定義書（第8章1）の定義」のとおり）",
+   "source_line": 125
+  },
+  {
+   "item_id": "商品開発_08-W081",
+   "kind": "bullet_outside_output",
+   "text": "- 見出し・列の名前が言っていることを、その下の見出し・セルでくり返さない（例：「要件」の区切りの中のまとまりの見出しに「〜の要件」と付けない。区切りの頭に、その区切りが何の一覧かを説明する前置きを置かず、件数だけを書く）",
+   "source_line": 147
+  },
+  {
+   "item_id": "商品開発_08-W082",
+   "kind": "bullet_outside_output",
+   "text": "- この文書が何であるかの説明（レポートガイドの「この成果物について」に当たるもの）は置かない（要件定義書という名前で伝わる）。区切りの上の英語のラベルも置かない",
+   "source_line": 148
+  },
+  {
+   "item_id": "商品開発_08-W083",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 表の列の名前と中身は、解説を読まなくても対応して読める言い方にする（列の名前を問いにしたら、中身はその答えにする）",
+   "source_line": 149
+  },
+  {
+   "item_id": "商品開発_08-W084",
+   "kind": "requirement_detail_outside_output",
+   "text": "- どの行にも同じ文がくり返し入る欄は、記号か短い言い方にして、意味は1か所に書く",
+   "source_line": 150
+  },
+  {
+   "item_id": "商品開発_08-W085",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 関係を言っている所は図にする（レポートガイド 0-3a「図解の決まり」に従う）。図で見せたことは、文でくり返さない（含む関係のように、図だけでは読み方に迷う所は、1文で添える）",
+   "source_line": 151
+  },
+  {
+   "item_id": "商品開発_08-W086",
+   "kind": "requirement_outside_output",
+   "text": "載せるもの（この順に置く）：",
+   "source_line": 157
+  },
+  {
+   "item_id": "商品開発_08-W087",
+   "kind": "requirement_detail_outside_output",
+   "text": "1. 商品の概要：どんな商品か（1〜2文）と、提供価値（この商品が見込み客に提供する価値。「提供価値」の語はそのまま使い、何のことかを1文で添え、中身はふだんの言葉で書く。提供価値が2つ以上ある時は、この文書の中だけで使う呼び名〔提供価値A・提供価値B など〕を付け、呼び名と中身をここに書く）。図にするのは次の2つ。商品の形が変わる商品では、形どうしの関係と、それぞれの形に当てはまる要件（要件の番号を添える）を図にする。提供価値が2つ以上あって、含む・含まれるの関係がある時は、その関係を図にする",
+   "source_line": 159
+  },
+  {
+   "item_id": "商品開発_08-W088",
+   "kind": "requirement_detail_outside_output",
+   "text": "2. 要件の見方：次の項目の読み方を、項目ごとに1〜2文で書く。番号／要件と要望／なぜ要るか／代わりの提案を受け入れるか／仕様は製造サイドが決めること。「代わりの提案を受け入れるか」の3つの区分の意味の表は置かない（欄の言い方だけで読めるため）",
+   "source_line": 160
+  },
+  {
+   "item_id": "商品開発_08-W089",
+   "kind": "requirement_detail_outside_output",
+   "text": "3. 要件：要件だけを、商品の部位・働きごとのまとまりに分けて並べる。要件1つごとに、番号（第8章2 と同じ番号）／満たしてほしいこと／なぜ要るか／失われる提供価値／代わりの提案を受け入れるか",
+   "source_line": 161
+  },
+  {
+   "item_id": "商品開発_08-W090",
+   "kind": "requirement_detail_outside_output",
+   "text": "4. 要望：要望だけを、要件の後に、1つにまとめて並べる。要望1つごとに、番号／商品の部位・働き／叶えてほしいこと／なぜ要るか／弱まる提供価値／代わりの提案を受け入れるか",
+   "source_line": 162
+  },
+  {
+   "item_id": "商品開発_08-W091",
+   "kind": "requirement_detail_outside_output",
+   "text": "5. 両方を満たしにくい要件・要望の組み合わせと、どちらを優先するか",
+   "source_line": 163
+  },
+  {
+   "item_id": "商品開発_08-W092",
+   "kind": "requirement_detail_outside_output",
+   "text": "6. まだ決まっていないこと（製造サイドの回答で決まること）",
+   "source_line": 164
+  },
+  {
+   "item_id": "商品開発_08-W093",
+   "kind": "bullet_outside_output",
+   "text": "- 製造サイドに答えてほしいこと（頼みごと）と、回答を書き込む欄。何を答えてもらうかは、案件と、製造サイドとのやりとりの段階によって違うので、要件定義書には書かず、利用者が、製造サイドとのやりとりの中で伝える",
+   "source_line": 168
+  },
+  {
+   "item_id": "商品開発_08-W094",
+   "kind": "bullet_outside_output",
+   "text": "- 前の章で振った番号（機能・ベネフィット・提供価値案・声の番号）。提供価値案や機能は、中身の文で書く。要件を指す時（要件どうしを指す時と、図で要件を指す時）だけ、要件の番号を使う",
+   "source_line": 169
+  },
+  {
+   "item_id": "商品開発_08-W095",
+   "kind": "bullet_outside_output",
+   "text": "- 理論の言葉（ポジショニング4条件・変わりにくい条件・論理裏付け・脱落影響・代替許容度 など）。ふだんの言葉で書く（例：脱落影響は「失われる提供価値」、代替許容度は「代わりの提案を受け入れるか」）。「提供価値」だけは、そのまま使う",
+   "source_line": 170
+  },
+  {
+   "item_id": "商品開発_08-W096",
+   "kind": "bullet_outside_output",
+   "text": "- 製造サイドが仕事で知っている一般的な説明（例：用語集〔本文に置く、用語の説明の一覧〕、「基準の値がある時は、その値を満たす」のような当たり前の注意）",
+   "source_line": 171
+  },
+  {
+   "item_id": "商品開発_08-W097",
+   "kind": "bullet_outside_output",
+   "text": "- 定義集（サイドパネル）。この文書だけで使う言葉（提供価値の呼び名、番号の読み方、「—」の意味）は、「商品の概要」と「要件の見方」に書くので、別に置かない",
+   "source_line": 172
+  },
+  {
+   "item_id": "商品開発_08-W098",
+   "kind": "bullet_outside_output",
+   "text": "- 要件と要望の件数をまとめた区切り（全体像）",
+   "source_line": 173
+  },
+  {
+   "item_id": "商品開発_08-W099",
+   "kind": "bullet_outside_output",
+   "text": "- 必須と推奨の分け方の理論上の根拠、Claude が決めたことの印、もとにした資料の一覧",
+   "source_line": 174
+  },
+  {
+   "item_id": "商品開発_08-W100",
+   "kind": "bullet_outside_output",
+   "text": "- 出力日・モデル・実行環境（製造サイドは使わない。下の「第8章2 に残すもの」のとおり）",
+   "source_line": 175
+  },
+  {
+   "item_id": "商品開発_08-W101",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 提供価値案ごとの要件の数と、要件が欠けた時にどの提供価値案で進めるか（販売サイドが決めること）",
+   "source_line": 176
+  },
+  {
+   "item_id": "商品開発_08-W102",
+   "kind": "requirement_detail_outside_output",
+   "text": "- 価格と売り方の話（製造サイドの回答に要るもの＝原価の上限に関わる要件は載せる）",
+   "source_line": 177
+  },
+  {
+   "item_id": "商品開発_08-W103",
+   "kind": "requirement_outside_output",
+   "text": "なぜ要るか：見込み客の声（「」で引く）・販売サイドの決めごと・法律の定めを書く。この3つのどれも無く、提供価値だけから導いた要件は、この欄を「—」にする（「—」の意味は「要件の見方」に1回だけ書く）。欄は、「—」の行があっても外さない。",
+   "source_line": 183
+  },
+  {
+   "item_id": "商品開発_08-W104",
+   "kind": "requirement_outside_output",
+   "text": "代わりの提案を受け入れるか：第8章2 の代替許容度の区分を、次の言い方で書く（第8章2 の列の名前と区分の名前は変えない）。競合の今の水準と、受け入れられる方法の例は、分かっていれば同じ欄に添える。",
+   "source_line": 187
+  },
+  {
+   "item_id": "商品開発_08-W105",
+   "kind": "table_cell_outside_output",
+   "text": "第8章2 の代替許容度",
+   "source_line": 189
+  },
+  {
+   "item_id": "商品開発_08-W106",
+   "kind": "table_cell_outside_output",
+   "text": "第8章1 の「代わりの提案を受け入れるか」の欄",
+   "source_line": 189
+  },
+  {
+   "item_id": "商品開発_08-W107",
+   "kind": "table_cell_outside_output",
+   "text": "完全実現のみ",
+   "source_line": 191
+  },
+  {
+   "item_id": "商品開発_08-W108",
+   "kind": "table_cell_outside_output",
+   "text": "受け入れない",
+   "source_line": 191
+  },
+  {
+   "item_id": "商品開発_08-W109",
+   "kind": "table_cell_outside_output",
+   "text": "段階的実現可",
+   "source_line": 192
+  },
+  {
+   "item_id": "商品開発_08-W110",
+   "kind": "table_cell_outside_output",
+   "text": "競合を上回れば、一部の実現でも受け入れる",
+   "source_line": 192
+  },
+  {
+   "item_id": "商品開発_08-W111",
+   "kind": "table_cell_outside_output",
+   "text": "代替手段可",
+   "source_line": 193
+  },
+  {
+   "item_id": "商品開発_08-W112",
+   "kind": "table_cell_outside_output",
+   "text": "同じ結果になれば、別の方法でも受け入れる",
+   "source_line": 193
+  },
+  {
+   "item_id": "商品開発_08-W113",
+   "kind": "requirement_outside_output",
+   "text": "第8章2 に残すもの：出力日・モデル・実行環境と、要件ごとの出どころ（前の章のどの行から出たか）と、提供価値の呼び名と第7章の提供価値案の対応は、第8章1 のファイルに残さない（画面に出さない記録〔claude-data と、行の data- の属性〕にも入れない）。第8章1 は製造サイドに渡すファイルで、ページのソースを見れば、画面に出さない記録も製造サイドが読めるので、残さない。これらは第8章2 に残す（画面に出さない記録は、第8章2 の claude-data に入れる）。",
+   "source_line": 199
+  }
+ ]
+}

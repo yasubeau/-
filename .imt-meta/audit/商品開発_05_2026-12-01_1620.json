@@ -1,0 +1,8 @@
+{"chapter":"商品開発_05","round":"変わった所だけを確かめる回(c)","artifact":"成果物/商品開発編_第5章_条件の把握_EC新商品.html",
+"step9c_1":{"judged":23,"kept":23,"dropped":0,"note":"2回目の合格判定23件に引用の機械検証を再実行。全件残った。再判定なし"},
+"step9c_2":{"check_report_guide":"failures 0件・warnings 1件(SENTENCE_TOO_LONG 80字超32件。日本語の点検の範囲で、利用者の判断により今回は行わない)"},
+"step6b":"行わない(c の決まり)。ブラウザは見ないまま合格(利用者の判断)",
+"step6_7":"行わない(利用者の判断)",
+"step7_8":"直す乖離なし",
+"unresolved":0,
+"audit_runlog_check":"rc=0"}

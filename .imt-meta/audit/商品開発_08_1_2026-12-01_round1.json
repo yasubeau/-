@@ -1,0 +1,34 @@
+{
+ "chapter": "商品開発_08_1",
+ "round": 1,
+ "candidates": 131,
+ "step5_1": {
+  "both": 52,
+  "only_second": 13,
+  "kept": 65,
+  "dropped": 66
+ },
+ "step5_2": {
+  "合格": 38,
+  "要修正": 6,
+  "対象外": 21
+ },
+ "step5_3_過剰": 2,
+ "step5_5_dropped": 0,
+ "step6": {
+  "failures": 0,
+  "warnings": 1,
+  "warning_note": "REFERENCE_ONLY は他を指して済ませる書き方ではないため乖離に含めず"
+ },
+ "step6b": {
+  "findings": 13,
+  "returned": 11,
+  "excluded_by_knowledge": 2,
+  "browser": "見ていない（利用者の判断で合格）"
+ },
+ "step6_7": "行わない（利用者の判断。日本語の点検はまだ）",
+ "edits_by_audit": 0,
+ "returned_to_creator": "outputs/audit_kousei_mitame_8-1.json（19件）",
+ "unresolved": 0,
+ "step9_5": "第8章2 の監査後に行う"
+}

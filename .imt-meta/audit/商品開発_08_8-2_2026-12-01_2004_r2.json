@@ -1,0 +1,56 @@
+{
+ "chapter_key": "商品開発_08",
+ "artifact": "成果物/商品開発編_第8章2_商品要件定義書_EC新商品.html",
+ "round": 2,
+ "theory_version": "2026-12-01_1831",
+ "candidates": 131,
+ "narrowing": {
+  "both": 42,
+  "first_only": 3,
+  "second_only": 3,
+  "kept": 48,
+  "dropped": 83
+ },
+ "judged": 48,
+ "verdicts_5_2": {
+  "合格": 33,
+  "対象外": 20
+ },
+ "excess_5_3": 2,
+ "excess_basis_search": "まだ決まっていないこと＝レポートガイド A-I-3a に根拠（名前・ラベル・位置は直しとして返す）／第8章1での呼び名＝前提（言葉の意味）として章のナレッジに根拠あり、取り下げ",
+ "citation_check_5_5": {
+  "judged": 55,
+  "kept": 55,
+  "dropped": 0
+ },
+ "settled_gaps": 0,
+ "guide_check_step6": {
+  "passed": true,
+  "failures": 0,
+  "warnings": 2
+ },
+ "step_6b": {
+  "browser": "見ていない（利用者の判断で合格）",
+  "findings": 12,
+  "外した": 3,
+  "返す指摘": 9,
+  "file": ".imt-meta/tmp/outputs/audit_kousei_mitame_8-2r2.json"
+ },
+ "step_6_7": "行わない（利用者の判断。日本語の点検はまだ）",
+ "undecidable": [],
+ "insufficient_material": [],
+ "guide_vs_chapter_conflicts": [],
+ "fixes_by_audit": {
+  "a_fixes": 0,
+  "b_deletions": 0
+ },
+ "narrowing_r2": {
+  "両方": 27,
+  "1本目だけ": 4,
+  "2本目だけ": 22,
+  "合わせて残し": 53,
+  "落とし": 78,
+  "候補": 131
+ },
+ "step7": ".imt-meta/tmp/outputs/audit_step7_8-2r2.json"
+}

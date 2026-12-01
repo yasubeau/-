@@ -1,0 +1,206 @@
+{
+ "judgements": [
+  {
+   "item_id": "商品開発_06_1-004",
+   "verdict": "対象外",
+   "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06_1-009",
+   "verdict": "合格",
+   "knowledge_quote": "必要な機能一覧（`商品開発編_第6章2_必要な機能一覧_{商品名}.html`）",
+   "name_required": true,
+   "name_required_quote": "必要な機能一覧（`商品開発編_第6章2_必要な機能一覧_{商品名}.html`）",
+   "artifact_quote": [
+    "商品開発編 第6章2",
+    "商品開発編 第6章2｜必要な機能一覧 — EC新商品"
+   ]
+  },
+  {
+   "item_id": "商品開発_06_1-010",
+   "verdict": "合格",
+   "knowledge_quote": "ベネフィットを実現するのに要る機能",
+   "name_required": false,
+   "artifact_quote": [
+    "第6章1 ベネフィット一覧のベネフィットを実現するのに要る機能を、1つずつ書き出した文書です。"
+   ]
+  },
+  {
+   "item_id": "商品開発_06_1-011",
+   "verdict": "合格",
+   "knowledge_quote": "機能1つずつ",
+   "name_required": false,
+   "artifact_quote": [
+    "ベネフィットを実現するのに要る機能を確かめるために、1つずつ番号（F-001〜）を付けて並べました。",
+    "枕の高さを、一人ひとりの首と頭に合わせられる"
+   ]
+  },
+  {
+   "item_id": "商品開発_06_1-012",
+   "verdict": "合格",
+   "knowledge_quote": "機能に抜けが無いか",
+   "name_required": false,
+   "artifact_quote": [
+    "ベネフィットを実現するのに要る機能を確かめるために、1つずつ番号（F-001〜）を付けて並べました。",
+    "売り出したあとに、要る機能に抜けが無かったかを確かめる"
+   ]
+  },
+  {
+   "item_id": "商品開発_06_1-014",
+   "verdict": "合格",
+   "knowledge_quote": "- 必要な機能一覧（抽象的な表現。各機能が紐づくベネフィットを明記）",
+   "name_required": false,
+   "artifact_quote": [
+    "実現するベネフィット（番号と心理変化）",
+    "各機能が、どのベネフィットを実現するかを、ベネフィットの番号と心理変化の文で添えています。",
+    "機能は「見込み客にとって何が要るか」の形で書き、どうやって作るか（素材・技術・仕様）は、製造の側が決めることなので書いていません。"
+   ]
+  },
+  {
+   "item_id": "商品開発_06_1-015",
+   "verdict": "対象外",
+   "knowledge_quote": "**成果物の定義**（成果物を作る前に、`get_chapter_content(area: \"商品開発\")` を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06_1-017",
+   "verdict": "対象外",
+   "knowledge_quote": "💡 ベネフィットの整理は構築編第2章の5層構造に従う。商品開発段階でも同じ階層構造（階層1〜5）を使うことで、構築編に進んだ際にベネフィットの再整理が不要になる。",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W018",
+   "verdict": "対象外",
+   "knowledge_quote": "| 第5章 | 条件 | 変わりにくい条件から導かれる「合わせるべきベネフィット」 |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W019",
+   "verdict": "対象外",
+   "knowledge_quote": "| 構築編 第2章 | ベネフィット判別テスト・LF8 の定義 |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W020",
+   "verdict": "対象外",
+   "knowledge_quote": "| 構築編 第2章 | ベネフィット判別テスト・LF8 の定義 |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W021",
+   "verdict": "対象外",
+   "knowledge_quote": "見込み客の声を5層のどこに置くか、階層5をLF8／非LF8のどちらに分けるかの判定",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W022",
+   "verdict": "対象外",
+   "knowledge_quote": "### ① ベネフィットの洗い出し",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W023",
+   "verdict": "対象外",
+   "knowledge_quote": "- 第3章の競合調査データ（見込み客が使っている言葉でのベネフィット表現）",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W024",
+   "verdict": "対象外",
+   "knowledge_quote": "- 第4章のリサーチ結果（見込み客が直接語った欲求と期待）",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W025",
+   "verdict": "対象外",
+   "knowledge_quote": "- 第5章の条件（変わりにくい条件から導かれる「合わせるべきベネフィット」）",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W026",
+   "verdict": "対象外",
+   "knowledge_quote": "- 第2章の競合選択肢の全体マップ（どの選択肢も満たせていない空白地帯を、マップの上で読み取る）",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W046",
+   "verdict": "対象外",
+   "knowledge_quote": "### ② 機能の洗い出し",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W047",
+   "verdict": "対象外",
+   "knowledge_quote": "| 例 | 抽象的な機能（理論の範囲） | 具体的な仕様（理論の範囲外） |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W048",
+   "verdict": "対象外",
+   "knowledge_quote": "| 例 | 抽象的な機能（理論の範囲） | 具体的な仕様（理論の範囲外） |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W049",
+   "verdict": "対象外",
+   "knowledge_quote": "| 例 | 抽象的な機能（理論の範囲） | 具体的な仕様（理論の範囲外） |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W050",
+   "verdict": "対象外",
+   "knowledge_quote": "| ゴミ箱 | ゴミ箱上部から臭気が漏れない | 横開きシャッター方式で密閉する |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W051",
+   "verdict": "対象外",
+   "knowledge_quote": "| ゴミ箱 | ゴミ箱上部から臭気が漏れない | 横開きシャッター方式で密閉する |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W052",
+   "verdict": "対象外",
+   "knowledge_quote": "| ゴミ箱 | ゴミ箱上部から臭気が漏れない | 横開きシャッター方式で密閉する |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W053",
+   "verdict": "対象外",
+   "knowledge_quote": "| 枕 | 高さを一人ひとりの首と頭に合わせられる | パイプ素材の量を調整できる構造 |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W054",
+   "verdict": "対象外",
+   "knowledge_quote": "| 枕 | 高さを一人ひとりの首と頭に合わせられる | パイプ素材の量を調整できる構造 |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W055",
+   "verdict": "対象外",
+   "knowledge_quote": "| 枕 | 高さを一人ひとりの首と頭に合わせられる | パイプ素材の量を調整できる構造 |",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W057",
+   "verdict": "対象外",
+   "knowledge_quote": "- 4つの情報源（競合調査・リサーチ・条件分析・空白地帯）を全て統合してベネフィットを洗い出す。",
+   "name_required": false
+  },
+  {
+   "item_id": "商品開発_06-W058",
+   "verdict": "対象外",
+   "knowledge_quote": "- 各ベネフィットの導出源を明記する",
+   "name_required": false
+  },
+  {
+   "item_id": "OVER-001",
+   "verdict": "過剰",
+   "artifact_quote": "<div class=\"label\">結びつくベネフィット</div><div class=\"value\">39<span class=\"unit\">件</span></div><div class=\"sub\">ベネフィット一覧 39件のうち</div>",
+   "knowledge_quote": "",
+   "note": "サマリーの2枚目のカード。第6章のアウトプット節（必要な機能一覧：抽象的な表現。各機能が紐づくベネフィットを明記）・品質深化要件・成果物の定義の表のどこにも、紐づくベネフィットの件数を数えて載せる要求は見つからなかった。レポートガイドの部品（サマリー）の枠には入るが、このカードの数値の中身に対応する要求は章のナレッジに無い。"
+  }
+ ]
+}

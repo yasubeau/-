@@ -1,0 +1,19 @@
+{
+  "artifact": "成果物/商品開発編_第3章_競合調査_EC新商品.html",
+  "guide": ".imt-meta/tmp/packs/knowledge_レポートガイド.md",
+  "passed": false,
+  "failures": [
+    {
+      "type": "SUBJECTIVE_WORD",
+      "message": "判断の基準にならない主観語が使われています: ある程度（A-0-2 消極定義6）。判断できる基準に書き換えてください",
+      "severity": "fail"
+    }
+  ],
+  "warnings": [
+    {
+      "type": "SENTENCE_TOO_LONG",
+      "message": "80字を超える文が 86 件あります（最長 270 字）。A-0 記述の言葉づかい「同じ意味のまま短く書けるなら短くする」に照らして、短くしても意味が変わらないものが混じっていないかを読んで確かめてください（短くすると意味が落ちる記述は長さを問いません）。引用・目次・生の言葉の羅列は数えていません。例: 「コアラマットレス：https://docs.channel.io/koalasleep_faq/ja/articles/…」",
+      "severity": "warn"
+    }
+  ]
+}

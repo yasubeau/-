@@ -1,0 +1,18 @@
+{
+  "artifact": "/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/成果物/商品開発編_第8章2_商品要件定義書_EC新商品.html",
+  "guide": ".imt-meta/tmp/packs/knowledge_レポートガイド.md",
+  "passed": true,
+  "failures": [],
+  "warnings": [
+    {
+      "type": "SENTENCE_TOO_LONG",
+      "message": "80字を超える文が 2 件あります（最長 119 字）。A-0 記述の言葉づかい「同じ意味のまま短く書けるなら短くする」に照らして、短くしても意味が変わらないものが混じっていないかを読んで確かめてください（短くすると意味が落ちる記述は長さを問いません）。引用・目次・生の言葉の羅列は数えていません。例: 「出どころ：F-002・B-002・B-003・B-004・B-005・B-006・B-007・B-008・B-020・C…」",
+      "severity": "warn"
+    },
+    {
+      "type": "REFERENCE_ONLY",
+      "message": "参照のみの記述の疑いが 1 件あります（A-I-2 禁止パターン「参照のみの記述」）。例: 「合う高さと硬さを、店員などの判断によらず、決まった手順に沿って、使う人が自分で寝た感覚から決められること。同じ人が手順を」",
+      "severity": "warn"
+    }
+  ]
+}
