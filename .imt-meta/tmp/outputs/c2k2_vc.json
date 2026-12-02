@@ -1,0 +1,215 @@
+{
+  "kept": [
+    {
+      "item_id": "商品開発_02_1-001",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false,
+      "undecidable_reason": "",
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-002",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false,
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-003",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false,
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-004",
+      "verdict": "対象外",
+      "knowledge_quote": "| 成果物（ファイル名） | 主役 | 主役を分ける単位 | 利用者が確かめること |",
+      "name_required": false,
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-005",
+      "verdict": "合格",
+      "knowledge_quote": "競合の範囲（`商品開発編_第2章_競合の範囲_{商品名}.html`）",
+      "name_required": true,
+      "name_required_quote": "競合の範囲（`商品開発編_第2章_競合の範囲_{商品名}.html`）",
+      "artifact_quote": [
+        "競合の範囲 — 土を使わない植物",
+        "商品開発編 第2章"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-006",
+      "verdict": "合格",
+      "knowledge_quote": "メイン顕在欲求を満たす選択肢の全体と、調べる範囲",
+      "name_required": false,
+      "artifact_quote": [
+        "欲求を満たす選択肢の全体",
+        "調べる範囲"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-007",
+      "verdict": "合格",
+      "knowledge_quote": "選択肢1つずつ",
+      "name_required": false,
+      "artifact_quote": [
+        "壁に掛ける、土を使わない本物の植物",
+        "虫が出ても、そのまま育て続ける"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-008",
+      "verdict": "合格",
+      "knowledge_quote": "選択肢に抜けが無いか。調べる範囲がこれでよいか",
+      "name_required": false,
+      "artifact_quote": [
+        "選択肢に抜けが無いか：",
+        "Claude が決めた・変えられます"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-009",
+      "verdict": "合格",
+      "knowledge_quote": "- 競合選択肢の全体マップ（同カテゴリ競合商品・異カテゴリ競合・代替手段・何もしない）",
+      "name_required": false,
+      "artifact_quote": [
+        "欲求を満たす選択肢の全体",
+        "同じカテゴリの商品",
+        "違うカテゴリの商品やサービス",
+        "商品ではない解決方法",
+        "何もしない"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-010",
+      "verdict": "合格",
+      "knowledge_quote": "- 競合の範囲定義（どこまでを調査・比較対象とするか）",
+      "name_required": false,
+      "artifact_quote": [
+        "範囲に入れるもの：お金を払って手に入るものと、区分に迷ったもの（14件）",
+        "範囲の外に置くもの：商品ではない解決方法と、何もしない（4件）"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02_1-011",
+      "verdict": "対象外",
+      "knowledge_quote": "**成果物の定義**（成果物を作る前に、`get_chapter_content(area: \"商品開発\")` を chapter を付けずに呼んで、商品開発編の冒頭の「成果物の定義（全章に共通）」を取得する。読む人・載せ方・番号の扱い・利用者が読む成果物の決まり・ファイル名の決まりは、そこに書いてある）",
+      "name_required": false,
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W027",
+      "verdict": "対象外",
+      "knowledge_quote": "| 多岐にわたる競合を含める | 顕在欲求を満たす商品・サービス全般を開発の対象とする | 「肩こりを解消したい」の競合に枕・マッサージ器・整体・ストレッチ器具を含める → 手段を問わず最適な商品を開発する |",
+      "name_required": false,
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W029",
+      "verdict": "合格",
+      "knowledge_quote": "- 同カテゴリ競合商品：同じ商品カテゴリに属する他社商品",
+      "name_required": false,
+      "artifact_quote": [
+        "同じ商品カテゴリに属する他社の商品"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W030",
+      "verdict": "合格",
+      "knowledge_quote": "- 異カテゴリ競合：異なるカテゴリだが同じ顕在欲求を満たす商品・サービス",
+      "name_required": false,
+      "artifact_quote": [
+        "カテゴリは違うが、メイン顕在欲求を満たす商品やサービス"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W031",
+      "verdict": "合格",
+      "knowledge_quote": "- 代替手段：商品ではない解決方法（行動変容、外注、我慢など）",
+      "name_required": false,
+      "artifact_quote": [
+        "自分でやる、置き方を変える、我慢する"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W032",
+      "verdict": "合格",
+      "knowledge_quote": "- 「何もしない」：常に存在する選択肢",
+      "name_required": false,
+      "artifact_quote": [
+        "いつでも存在する選択肢"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W033",
+      "verdict": "合格",
+      "knowledge_quote": "全体マップに「区分に迷った点」を書き添え、第3章ではその仮の区分のまま調べる。",
+      "name_required": true,
+      "name_required_quote": "全体マップに「区分に迷った点」を書き添え、第3章ではその仮の区分のまま調べる。",
+      "artifact_quote": [
+        "区分に迷った点",
+        "区分に迷ったので、範囲からは外さず、調べる範囲に入れています。第3章ではこの区分のまま扱います"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W035",
+      "verdict": "合格",
+      "knowledge_quote": "- 競合選択肢を同カテゴリ競合商品・異カテゴリ競合・代替手段・何もしないの全カテゴリで列挙する。",
+      "name_required": false,
+      "artifact_quote": [
+        "同じカテゴリの商品（4件）",
+        "違うカテゴリの商品やサービス（8件）",
+        "商品ではない解決方法（4件）",
+        "何もしない（2件）"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W036",
+      "verdict": "合格",
+      "knowledge_quote": "- 各選択肢が「同じ顕在欲求を別の方法で満たす」関係にあることを明記する。",
+      "name_required": false,
+      "artifact_quote": [
+        "メイン顕在欲求をどう満たすか",
+        "確かめるのは、それぞれがメイン顕在欲求を別の方法で満たす関係にあるかです"
+      ],
+      "conflict_claimed": false
+    },
+    {
+      "item_id": "商品開発_02-W037",
+      "verdict": "合格",
+      "knowledge_quote": "- 競合の範囲定義が商品開発全体の方向性を決定づけるため、漏れなく網羅する",
+      "name_required": false,
+      "artifact_quote": [
+        "商品かどうかを問わず洗い出しました",
+        "18件が集まり"
+      ],
+      "conflict_claimed": false
+    }
+  ],
+  "dropped": [],
+  "summary": {
+    "judged": 20,
+    "kept": 20,
+    "dropped": 0,
+    "kept_by_verdict": {
+      "対象外": 6,
+      "合格": 14
+    },
+    "dropped_by_reason": {}
+  }
+}

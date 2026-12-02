@@ -1,0 +1,15 @@
+{
+  "chapter_key": "商品開発_01",
+  "round": "変わった所だけを確かめる回（c1k3）",
+  "artifact": "成果物/商品開発編_第1章_メイン顕在欲求_土を使わない植物.html",
+  "step1": "SI・設定とも最新（2026-12-01_1831）",
+  "step1_5": "対象外の章（第10章でも担当分けの章でもない）。--verify は担当記録なしで終了コード1だったが、判定の関門には使わなかった",
+  "citation_recheck": {"judged": 18, "kept": 18, "dropped": 0},
+  "report_guide_check": {"failures": 0, "warnings": 1, "warning_note": "SENTENCE_TOO_LONG 4件（最長102字）。変わった文は『下調べの結果』の導入文（101字）。目的・見る3点・方法を1文に並べた文で、分けると W028（構想に答える形で状況を見せる）の合格引用が変わるため、乖離とせず残した。一度分けて試し、引用が落ちたので元に戻した。残る長文は理論の欲求の一覧・出典URL・商品の数字の並び"},
+  "step6_7": "利用者の指示で行っていない",
+  "step6_b": "行っていない（この回の決まり）",
+  "fixes": {"rewrites": 0, "deletions": 0},
+  "unresolved": 0,
+  "cleanup": "理論の本文2件を片付け済み",
+  "runlog_check": "audit_runlog.py --check 終了コード0"
+}

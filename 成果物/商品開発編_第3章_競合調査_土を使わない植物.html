@@ -1,0 +1,1654 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>競合調査 — 土を使わない植物｜商品開発編 第3章</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* B-2 配色パレット */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f5f4f0;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --text: #1a1a1a;
+  --text-secondary: #6b6860;
+  --text-muted: #9b978f;
+  --accent: #2563eb;
+  --accent-light: #eff4ff;
+  --accent-border: #c7d7fd;
+  --positive: #0c7a5c;
+  --positive-bg: #eef8f4;
+  --positive-border: #c4e8db;
+  --caution: #92400e;
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --negative: #dc4a22;
+  --negative-bg: #fef2ee;
+  --negative-border: #fcd5c8;
+  --accent-purple: #6d28d9;
+  --accent-purple-bg: #ede9fe;
+  --accent-purple-border: #c4b5fd;
+  --emphasis-band: #4f46e5;
+  --step-1: #eef1f6;
+  --step-2: #d5dfef;
+  --step-3: #b3c6e6;
+  --step-4: #8aa8d8;
+  --step-5: #5f83c4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+/* B-3 タイポグラフィ */
+:root {
+  --font-sans: 'Noto Sans JP', -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+h1, h2, h3, h4, th, .summary-card .label, .summary-card .sub { word-break: auto-phrase; }
+th, td, .summary-card { text-wrap: pretty; }
+
+/* B-1 ページ全体の骨格 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sec {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.sec:last-child { border-bottom: none; }
+.sec h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.sec h3 {
+  font-size: 20px;
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin: 48px 0 12px;
+}
+.sec h2 + h3 { margin-top: 24px; }
+.sec h3:first-child { margin-top: 0; }
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.report-footer {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding: 22px 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.report-footer p { margin: 0; }
+
+/* B-1 ヒーローヘッダー */
+.hero {
+  background: linear-gradient(135deg, #f8f7f4 0%, #eef0f5 50%, #f0f4ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '03';
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  font-family: var(--font-serif);
+  font-size: 220px;
+  font-weight: 600;
+  color: rgba(37,99,235,.05);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-meta span::before { content: '— '; }
+
+/* A-I-3 見出し */
+.sec h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 40px 0 8px;
+}
+.sec h2 + h4, .sec h3 + h4 { margin-top: 24px; }
+.sec h4:first-child { margin-top: 0; }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; }
+.about-card > div { margin-bottom: 18px; }
+.about-card > div:last-child { margin-bottom: 0; }
+
+/* B-4 コンテンツ要素 */
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.guide-box, .source-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.guide-box h4, .source-box h4 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.guide-box p, .source-box p { margin-bottom: 8px; }
+.guide-box p:last-child, .source-box p:last-child { margin-bottom: 0; }
+
+.prose {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.market-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+.market-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.option-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
+.option-card h4 { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+.option-card .def-body { font-size: 13px; line-height: 1.75; }
+
+/* B-5 テーブル */
+.table-container { margin-bottom: 24px; }
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafaf6; }
+tbody td {
+  min-width: 140px;
+}
+tbody td.col-fixed-vocab {
+  white-space: nowrap;
+  text-align: center;
+}
+tbody td.col-longtext {
+  min-width: 260px;
+}
+.table-wrap-sub {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.table-wrap-sub table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sub-table-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 8px; }
+
+/* B-16 コンテナ内縦スクロール固定ヘッダー */
+.table-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+@media print {
+  .table-scroll { max-height: none; overflow: visible; }
+}
+
+/* B-14 スティッキー文脈列（左固定） */
+.table-scroll thead th.col-ctx-1,
+.table-scroll tbody td.col-ctx-1 {
+  position: sticky;
+  left: 0;
+  width: 70px;
+  min-width: 70px;
+  white-space: nowrap;
+}
+.table-scroll thead th.col-ctx-2,
+.table-scroll tbody td.col-ctx-2 {
+  position: sticky;
+  left: 70px;
+  min-width: 200px;
+}
+.table-scroll tbody td.col-ctx-1,
+.table-scroll tbody td.col-ctx-2 {
+  background: var(--surface);
+  z-index: 5;
+}
+.table-scroll thead th.col-ctx-1,
+.table-scroll thead th.col-ctx-2 {
+  background: var(--surface-alt);
+  z-index: 11;
+}
+/* 固定した範囲の右端を示す罫線は、最後の文脈列に付ける（この表は2列固定） */
+.option-table thead th.col-ctx-2,
+.option-table tbody td.col-ctx-2 { border-right: 1px solid var(--border); }
+/* 表ごとの列幅 */
+.option-table td.col-kind { min-width: 170px; }
+.option-table td.col-example { min-width: 300px; }
+.option-table td.col-how { min-width: 260px; }
+
+/* A-III-1 テーブルの読み方ガイド */
+.read-guide {
+  display: grid;
+  grid-template-columns: fit-content(200px) 1fr;
+  gap: 8px 18px;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+.read-guide dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.read-guide dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* B-6 ボックス */
+.confirmed-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 24px 0;
+}
+.confirmed-box h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+.confirmed-box ul { margin: 0; padding-left: 18px; }
+.confirmed-box li { margin-bottom: 4px; }
+.confirmed-box li:last-child { margin-bottom: 0; }
+
+.box-quote {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 12px 0;
+}
+.box-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* B-7 バッジ */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 100px; white-space: nowrap; border: 1px solid; }
+.badge-positive { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+.badge-caution { background: var(--caution-bg); color: var(--caution); border-color: var(--caution-border); }
+.badge-negative { background: var(--negative-bg); color: var(--negative); border-color: var(--negative-border); }
+.badge-neutral { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.badge-kind { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+.badge-lg { min-width: 76px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-width: 2px; text-align: center; }
+
+/* B-9 サマリーグリッドカード */
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+.summary-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.summary-card .value { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--accent); }
+.summary-card .unit { font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+.summary-card .sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.summary-card.status-positive .value { color: var(--positive); }
+.summary-card.status-caution .value { color: var(--caution); }
+.summary-card.status-muted .value { color: var(--text-muted); }
+
+/* B-10 テーブルコピーボタン */
+.table-container { position: relative; }
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.table-container:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  z-index: 12;
+}
+.table-container:not(:has(.toolbar-left > *)) thead th:last-child { padding-right: 52px; }
+.table-container.is-scroll-x:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: static;
+  padding: 8px 0;
+  justify-content: flex-end;
+}
+.table-container.is-scroll-x thead th:last-child { padding-right: 16px; }
+.table-toolbar .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+  padding: 0;
+}
+.copy-btn:hover {
+  background: #fff;
+  color: var(--text);
+}
+.copy-btn.copied {
+  background: var(--positive);
+  color: #fff;
+  border-color: var(--positive);
+}
+
+/* B-13 テーブルのフィルター機能 */
+.table-toolbar .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.filter-group label { font-weight: 600; }
+.filter-group select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+tbody tr.filtered-out { display: none; }
+
+/* B-1 インプットデータ */
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.input-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.input-card .input-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.input-card .input-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.input-card .input-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 100px; border: 1px solid; }
+.input-badge.real { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.input-badge.mock { background: var(--surface); color: var(--text-secondary); border-color: var(--text-muted); border-style: dashed; }
+.input-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.input-list li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.input-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* B-17 フロート目次 */
+.is-float-band-l .container { padding-left: 36px; }
+.is-float-band-l .toc-toggle {
+  left: 0;
+  writing-mode: vertical-rl;
+  padding: 12px 6px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+.toc-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: all .15s;
+}
+.toc-toggle:hover {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.toc-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  width: 320px;
+  max-height: 80vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  overflow-y: auto;
+  display: none;
+}
+.toc-panel.open { display: block; }
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.toc-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.toc-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.toc-close:hover { background: var(--surface-alt); color: var(--text); }
+.toc-body { padding: 8px 0; }
+.toc-body details { border-bottom: 1px solid var(--border-light); }
+.toc-body details:last-child { border-bottom: none; }
+.toc-body summary {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toc-body summary::-webkit-details-marker { display: none; }
+.toc-body summary::before {
+  content: '\25B6';
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform .15s;
+}
+.toc-body details[open] > summary::before { transform: rotate(90deg); }
+.toc-body summary:hover { background: var(--surface-alt); }
+.toc-body summary.toc-active { color: var(--accent); background: var(--accent-light); }
+.toc-item {
+  display: block;
+  padding: 6px 18px 6px 36px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc-item:hover { background: var(--surface-alt); color: var(--text); }
+.toc-item.toc-active { color: var(--accent); font-weight: 600; }
+.toc-item-id {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 6px;
+}
+@media print { .toc-toggle, .toc-panel { display: none !important; } }
+
+/* B-20 定義集 サイドパネル */
+.glossary-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+.glossary-float[open] {
+  z-index: 1100;
+}
+.glossary-float__summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  user-select: none;
+  white-space: nowrap;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.glossary-float__summary::-webkit-details-marker { display: none; }
+.glossary-float__summary::marker { display: none; }
+.glossary-float__summary:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transform: translateY(-1px);
+}
+.glossary-float__label { line-height: 1; }
+.glossary-float[open] .glossary-float__body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, calc(100vw - 32px));
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid var(--border);
+  padding: 32px 28px 28px;
+  box-shadow: -16px 0 32px rgba(0,0,0,0.18);
+  z-index: 1001;
+  animation: glossary-slide-in 0.22s ease-out;
+}
+@keyframes glossary-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.glossary-float[open] .glossary-float__summary {
+  position: fixed;
+  bottom: 24px;
+  right: calc(min(480px, 100vw - 32px) + 16px);
+  z-index: 1002;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .glossary-float[open] .glossary-float__summary {
+    top: 0;
+    bottom: auto;
+    right: 0;
+    width: min(480px, calc(100vw - 32px));
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 15px 28px;
+  }
+  .glossary-float[open] .glossary-float__body { padding-top: 76px; }
+}
+.glossary-float[open] .glossary-float__label::after {
+  content: '  ✕';
+  margin-left: 4px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.glossary-float__body .guide-box { margin-bottom: 18px; }
+.glossary-float__body h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.glossary-float__body table { font-size: 13px; width: 100%; border-collapse: collapse; }
+.glossary-float__body table th,
+.glossary-float__body table td { padding: 8px 10px; vertical-align: top; line-height: 1.6; }
+@media (max-width: 640px) {
+  .glossary-float { bottom: 16px; right: 16px; }
+}
+.is-float-band-r .container { padding-right: 36px; }
+.is-float-band-r .glossary-float:not([open]) { right: 0; writing-mode: vertical-rl; }
+.is-float-band-r .glossary-float:not([open]) .glossary-float__summary,
+.is-float-band-r .modal-float {
+  right: 0;
+  writing-mode: vertical-rl;
+  padding: 14px 6px;
+  border-radius: 8px 0 0 8px;
+}
+
+/* 図（この成果物で作った部品） */
+.fig {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.fig-title { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.fig-note { font-size: 12px; color: var(--text-secondary); margin-top: 12px; line-height: 1.7; }
+.nest-outer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-alt);
+}
+.nest-outer-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.nest-group-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.nest-group-label { font-size: 12px; font-weight: 600; color: var(--text-secondary); margin-bottom: 8px; }
+.nest-inner-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.nest-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.nest-inner-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.nest-inner-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.range-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.range-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.range-cell.range-chosen { background: var(--accent-light); border-color: var(--accent-border); }
+.range-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.range-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 768px) {
+  .nest-group-row, .nest-inner-row, .range-row { grid-template-columns: 1fr; }
+}
+
+/* B-1 レスポンシブ */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .sec { padding: 32px 0; }
+  .sec h2 { font-size: 22px; }
+  .sec h3 { font-size: 18px; }
+  .sec h4 { font-size: 16px; }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { font-size: 24px; }
+  .hero-inner { padding: 0 16px; }
+  .input-grid { grid-template-columns: 1fr; }
+}
+
+/* B-1 印刷用スタイル */
+@media print {
+  body { background: #fff; }
+  .hero { padding: 32px 0 24px; }
+  .hero::before { display: none; }
+  .glossary-float { display: none !important; }
+  .table-toolbar { display: none; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  thead { display: table-header-group; }
+  thead th { position: static; }
+  tbody td.col-ctx-1, tbody td.col-ctx-2, tbody td.col-ctx-3,
+  thead th.col-ctx-1, thead th.col-ctx-2, thead th.col-ctx-3 { position: static; }
+  tr { break-inside: avoid; }
+  .sec, .guide-box, .source-box, .option-card, .market-card,
+  .interpretation-comment, .confirmed-box { break-inside: avoid; }
+  .sec { padding: 24px 0; }
+}
+
+a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+</style>
+</head>
+<body>
+
+<button class="toc-toggle" onclick="toggleToc()">目次</button>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-header"><span class="toc-header-title">目次</span><button class="toc-close" onclick="toggleToc()">&times;</button></div>
+  <div class="toc-body">
+    <details open>
+      <summary data-group="group-top">競合調査 — 土を使わない植物</summary>
+      <a class="toc-item" href="#sec-summary" onclick="tocJump(event)">サマリー</a>
+      <a class="toc-item" href="#sec-about" onclick="tocJump(event)">この成果物について</a>
+      <a class="toc-item" href="#sec-background" onclick="tocJump(event)">背景にある考え方</a>
+      <a class="toc-item" href="#sec-options" onclick="tocJump(event)">選択肢ごとの競合調査</a>
+    </details>
+    <details>
+      <summary data-group="sec-options">14の選択肢</summary>
+      <a class="toc-item" href="#opt-1" onclick="tocJump(event)"><span class="toc-item-id">1</span>壁に掛ける、土を使わない本物の植物</a><a class="toc-item" href="#opt-2" onclick="tocJump(event)"><span class="toc-item-id">2</span>陶器の表面で育てる、土を使わない鉢</a><a class="toc-item" href="#opt-3" onclick="tocJump(event)"><span class="toc-item-id">3</span>ハイドロカルチャーで植えた観葉植物</a><a class="toc-item" href="#opt-4" onclick="tocJump(event)"><span class="toc-item-id">4</span>セラミックや炭で育てる、土を使わない植物</a><a class="toc-item" href="#opt-5" onclick="tocJump(event)"><span class="toc-item-id">5</span>虫の出にくい室内用の土</a><a class="toc-item" href="#opt-6" onclick="tocJump(event)"><span class="toc-item-id">6</span>LED付きの水耕栽培キット</a><a class="toc-item" href="#opt-7" onclick="tocJump(event)"><span class="toc-item-id">7</span>本物そっくりの造花（フェイクグリーン）</a><a class="toc-item" href="#opt-8" onclick="tocJump(event)"><span class="toc-item-id">8</span>苔の壁のパネル</a><a class="toc-item" href="#opt-9" onclick="tocJump(event)"><span class="toc-item-id">9</span>エアプランツ</a><a class="toc-item" href="#opt-10" onclick="tocJump(event)"><span class="toc-item-id">10</span>虫よけ・虫取りの薬剤や道具</a><a class="toc-item" href="#opt-11" onclick="tocJump(event)"><span class="toc-item-id">11</span>小さな植物を閉じた器で育てるもの（テラリウム・苔玉）</a><a class="toc-item" href="#opt-12" onclick="tocJump(event)"><span class="toc-item-id">12</span>手入れ付きの観葉植物のレンタル</a><a class="toc-item" href="#opt-13" onclick="tocJump(event)"><span class="toc-item-id">13</span>今の植物を、自分で土を使わない素材に植え替える</a><a class="toc-item" href="#opt-14" onclick="tocJump(event)"><span class="toc-item-id">14</span>土の表面を砂や石で覆う</a>
+    </details>
+    <details open>
+      <summary data-group="group-top">ほかの節</summary>
+      <a class="toc-item" href="#sec-undecided" onclick="tocJump(event)">決めきれていないこと</a>
+      <a class="toc-item" href="#usage" onclick="tocJump(event)">活用先</a>
+      <a class="toc-item" href="#sec-input" onclick="tocJump(event)">インプットデータ</a>
+    </details>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="pill">商品開発編 第3章</div>
+    <h1>競合調査 — 土を使わない植物</h1>
+    <div class="hero-meta">
+      <span>出力日: 2026-12-03</span>
+      <span>モデル: claude-opus-5-5</span>
+      <span>実行環境: SI v2026-12-01_1831</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="group-top">
+
+  <section class="sec" id="sec-summary">
+    <span class="section-label">SUMMARY</span>
+    <h2>サマリー</h2>
+    <div class="summary-grid">
+      <div class="summary-card"><div class="label">調べた選択肢</div><div class="value">14<span class="unit">件</span></div><div class="sub">第2章で範囲に入れたもの全部</div></div>
+      <div class="summary-card"><div class="label">調べた商品・サービス・材料</div><div class="value">58<span class="unit">件</span></div><div class="sub">選択肢ごとの件数の合計</div></div>
+      <div class="summary-card status-positive"><div class="label">使った人の満足点</div><div class="value">93<span class="unit">件</span></div><div class="sub">原文の声つき</div></div>
+      <div class="summary-card status-caution"><div class="label">使った人の不満点</div><div class="value">141<span class="unit">件</span></div><div class="sub">原文の声つき</div></div>
+    </div>
+    <p class="prose">第1章で決めた欲求「虫がわく心配をせずに、部屋で植物を育てたい」を、見込み客がいま何で満たしているかを知るために、第2章で範囲に入れた14の選択肢を調べました。選択肢ごとに、実在する商品やサービスの提供内容・前に出している言葉・価格・売っている場所と、使った人の満足点・不満点を集めました。</p>
+    <div class="confirmed-box">
+      <h4>ここで確定したこと</h4>
+      <ul>
+        <li>土を使わずに育てる選択肢でも、虫を避けた先で、カビ・根腐れ・枯れが不満になっている。カビの声は、選択肢1・2・3・5・6・11・13 に出ている</li>
+        <li>土を残したまま虫を減らす選択肢（5 室内用の土・10 薬剤や道具・14 表面を覆う）には、「減るがゼロにはならない」「またすぐ出る」という不満が出ている</li>
+        <li>虫の心配が無いと受け取られている造花（7）と苔の壁のパネル（8）は、水をやって育てる物ではないので「育てたい」を満たしにくい。造花には「作り物感」の不満が、声を集めた4商品すべてに出ている</li>
+        <li>壁に掛ける本物の植物は、ミドリエ（1）と Tile（2）の2つだけ見つかった。ミドリエには「壁に掛けたまま水をやると壁が汚れる」「付属のピンが折れる」、Tile には「植物が生きられるほど水が出ない」という不満がある</li>
+        <li>手入れまで任せられるレンタル（12）は、エリアは東京とその周りが中心で、家庭で使った人の声は見つからなかった</li>
+      </ul>
+      <p><span class="badge badge-caution">Claude が決めた・変えられます</span> <span class="badge badge-neutral">実際の見込み客では未確認</span></p>
+    </div>
+    <div class="guide-box">
+      <h4>この調査で確かめていないこと</h4>
+      <p>商品開発編の初めに、見込み客に直接聞く調べ（アンケートとインタビュー）は行わないと決めていただきました。そのため、ここに集めた声は、すでに商品やサービスを使った人と、ネットで質問している人の声です。まだ買っていない見込み客がどう考えているかは、実際の見込み客では確かめていません。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-about">
+    <span class="section-label">ABOUT</span>
+    <h2>この成果物について</h2>
+    <div class="about-card"><div>
+      <h4>この成果物は何の文書か</h4>
+      <p>第2章で調べる範囲に入れた14の選択肢について、実際に手に入る商品やサービスが何を提供していて、使った人が何に満足し、何に不満を持っているかをまとめた文書です。</p>
+      <p>この章は、第2章で決めた範囲（14の選択肢）を受け取ります。ここで集めた満足点・不満点と言葉は、第4章で見込み客について確かめる仮説を作る時と、第6章でベネフィットを洗い出す時に使います。第7章では、ここで分かった競合の弱い所をもとに、競合に勝てる価値を考えます。</p>
+    </div></div>
+  </section>
+
+  <section class="sec" id="sec-background">
+    <h2>背景にある考え方</h2>
+    <h3>競合の言葉と、使った人の声の両方を集める</h3>
+    <p>競合が前に出している言葉だけを見ても、見込み客がそれをどう受け取ったかは分かりません。使った人の声だけを見ても、競合がその不満にどう応えているかは分かりません。両方を並べると、競合がまだ応えきれていない所が見えます。</p>
+    <div class="fig">
+      <div class="fig-title">2つを並べると見えるもの</div>
+      <div class="range-row">
+        <div class="range-cell"><div class="range-head">競合の言葉と仕組み</div><div class="range-body" style="font-size:13px">何を約束しているか（例：「無機質で虫がわきにくい」）</div></div>
+        <div class="range-cell range-chosen"><div class="range-head">まだ応えきれていない所</div><div class="range-body" style="font-size:13px">約束しているのに、使った人の不満が残っている所</div></div>
+        <div class="range-cell"><div class="range-head">使った人の声</div><div class="range-body" style="font-size:13px">実際に何に満足し、何に不満を持ったか（例：「室内用なのに小虫が沸く」）</div></div>
+      </div>
+      <p class="fig-note" style="font-size:13px">左右の2つを突き合わせた結果が、真ん中の「まだ応えきれていない所」です。</p>
+    </div>
+    <h3>満足点と不満点の分け方</h3>
+    <dl class="read-guide">
+      <dt>満足点</dt><dd>その商品やサービスで、いま満たされていること</dd>
+      <dt>不満点</dt><dd>その商品やサービスで、満たされていないこと。競合の弱い所になる</dd>
+      <dt>誰の何への声か</dt><dd>声が、調べている商品への声かを先に確かめました。たとえば「外だと葉虫とアブラムシがつく」は、外で育てていた時への不満なので、水耕栽培キットの不満点には入れていません</dd>
+      <dt>届いた時の状態の不満</dt><dd>植物を送ってもらう商品では、届いた時に葉が折れていた・枯れていたという不満があります。これも不満点に入れ、「何に不満か」の頭に「届いた時の状態」と書いて、仕組みへの不満と見分けられるようにしました</dd>
+      <dt>どちらとも言えない声</dt><dd>満足とも不満とも決められない声と、まだ買っていない人の言葉は、満足点・不満点に入れず、見込み客の言葉としてだけ残しました（各選択肢の「見込み客の言葉・出典・読めなかったページを開く」の中にあります）</dd>
+    </dl>
+    <h3>競合の種類ごとに、声を集めた場所</h3>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+    <table class="option-table" style="min-width:900px"><thead><tr><th class="col-ctx-1">競合の種類</th><th>集めたこと</th><th>集めた場所</th><th>当たる選択肢</th></tr></thead><tbody>
+    <tr><td class="col-ctx-1">商品</td><td>仕様・機能・価格・前に出している言葉・使った人の満足点と不満点</td><td>Amazon・楽天・Makuake の商品ページとレビュー、海外の口コミサイト（Trustpilot）、使った人の記事、Yahoo!知恵袋</td><td>1〜11</td></tr>
+    <tr><td class="col-ctx-1">サービス</td><td>提供内容・価格・頻度・使った人の満足点と不満点</td><td>各社の公式サイト・LINE の公式アカウント・比較サイト・Yahoo!知恵袋</td><td>12</td></tr>
+    <tr><td class="col-ctx-1">商品ではない解決方法</td><td>やり方・かかるお金・効いたか・続かなかった理由</td><td>Yahoo!知恵袋・園芸の記事・材料の Amazon レビュー</td><td>13・14</td></tr>
+    </tbody></table></div></div></div>
+    <p class="fig-note">Amazon の星の数のように、自動では取れなかった情報がありました。取れなかった情報は、選択肢ごとの「読めなかったページ」に載せています。</p>
+  </section>
+
+  <section class="sec" id="sec-options">
+    <h2>選択肢ごとの競合調査</h2>
+    <p class="section-desc">見込み客がこの欲求を満たす手段ごとに、どこで応えていて、どこで応えきれていないかを知るために、14の選択肢を1つずつ調べました。確かめるのは、商品やサービスごとの提供内容・前に出している言葉・価格・売っている場所と、使った人の満足点と不満点です。満足点と不満点は、「背景にある考え方」に書いた分け方で分けています。58件の商品・サービス・材料から、満足点93件と不満点141件が集まりました。</p>
+    <dl class="read-guide">
+      <dt>強い所・弱い所</dt><dd>集めた仕組みと声から、その選択肢が欲求にどこで応えていて、どこで応えきれていないかを Claude が読み取ったものです</dd>
+      <dt>前に出している言葉（訴求）</dt><dd>商品ページや公式サイトで、その商品が前に出している言葉を原文のまま載せています</dd>
+      <dt>使った人の声（原文）</dt><dd>レビューや書き込みの原文です。Amazon のレビューは1件ずつの星が取れなかったため、星1〜3の絞り込みで出た声は「星1〜3」、星4〜5の絞り込みで出た声は「星4〜5」、言葉で絞り込んだ声は「星は不明」と書いています</dd>
+    </dl>
+    <h3>14の選択肢の見渡し</h3>
+<p>14の選択肢を個別に見る前に、選択肢ごとの件数と、いちばん大きな弱い所を並べました。弱い所は、各選択肢の「弱い所」を短くしたものです。</p>
+<p><span class="badge badge-caution">Claude が決めた・変えられます</span> <span class="badge badge-neutral">実際の見込み客では未確認</span></p>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-ov">区分</label><select id="flt-ov" data-filter-key="kubun" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（14件）</option><option value="same" data-label="同じカテゴリの商品">同じカテゴリの商品（4件）</option><option value="other" data-label="違うカテゴリの商品やサービス">違うカテゴリの商品やサービス（8件）</option><option value="nonprod" data-label="商品ではない解決方法">商品ではない解決方法（2件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">選択肢</th><th>区分</th><th>調べた商品・サービス・材料</th><th>満足点</th><th>不満点</th><th>いちばん大きな弱い所</th></tr></thead><tbody><tr data-kubun="same"><td class="col-ctx-1"><a href="#opt-1">1. 壁に掛ける、土を使わない本物の植物</a></td><td>同じカテゴリの商品</td><td>4件</td><td>11件</td><td>18件</td><td>壁に掛けたまま水をやると壁が汚れ、付属のピンが折れる</td></tr><tr data-kubun="same"><td class="col-ctx-1"><a href="#opt-2">2. 陶器の表面で育てる、土を使わない鉢</a></td><td>同じカテゴリの商品</td><td>2件</td><td>5件</td><td>17件</td><td>陶器から水がにじまず乾く・下から漏れるなど、品によって水の出方がそろわない</td></tr><tr data-kubun="same"><td class="col-ctx-1"><a href="#opt-3">3. ハイドロカルチャーで植えた観葉植物</a></td><td>同じカテゴリの商品</td><td>5件</td><td>10件</td><td>23件</td><td>説明どおりに水をやっても根腐れして枯れる。カビも出る</td></tr><tr data-kubun="same"><td class="col-ctx-1"><a href="#opt-4">4. セラミックや炭で育てる、土を使わない植物</a></td><td>同じカテゴリの商品</td><td>2件</td><td>1件</td><td>0件</td><td>使った人の声が1件だけで、使った後に枯れやカビが起きているかが分からない</td></tr><tr data-kubun="other"><td class="col-ctx-1"><a href="#opt-5">5. 虫の出にくい室内用の土</a></td><td>違うカテゴリの商品やサービス</td><td>4件</td><td>11件</td><td>14件</td><td>「虫がわかない」とうたっても虫が出た声があり、カビ・キノコも出る</td></tr><tr data-kubun="other"><td class="col-ctx-1"><a href="#opt-6">6. LED付きの水耕栽培キット</a></td><td>違うカテゴリの商品やサービス</td><td>4件</td><td>10件</td><td>9件</td><td>カビ・藻・水漏れ・ポンプの故障が出る。野菜向けで、観葉植物を育てた声が無い</td></tr><tr data-kubun="other"><td class="col-ctx-1"><a href="#opt-7">7. 本物そっくりの造花（フェイクグリーン）</a></td><td>違うカテゴリの商品やサービス</td><td>5件</td><td>10件</td><td>13件</td><td>近くで見ると作り物と分かる。生きていないので「育てたい」を満たせない</td></tr><tr data-kubun="other"><td class="col-ctx-1"><a href="#opt-8">8. 苔の壁のパネル</a></td><td>違うカテゴリの商品やサービス</td><td>5件</td><td>2件</td><td>0件</td><td>1枚1.8万〜2万円台が中心で、水をやらずに飾る物なので「育てたい」を満たしにくい</td></tr><tr data-kubun="other"><td class="col-ctx-1"><a href="#opt-9">9. エアプランツ</a></td><td>違うカテゴリの商品やサービス</td><td>4件</td><td>7件</td><td>10件</td><td>何もしなくていいと思って枯らす。土が無くてもカイガラムシが付く</td></tr><tr data-kubun="other"><td class="col-ctx-1"><a href="#opt-10">10. 虫よけ・虫取りの薬剤や道具</a></td><td>違うカテゴリの商品やサービス</td><td>5件</td><td>8件</td><td>13件</td><td>虫が出てから使う物で、使ってもまたすぐ出る</td></tr><tr data-kubun="other"><td class="col-ctx-1"><a href="#opt-11">11. 小さな植物を閉じた器で育てるもの（テラリウム・苔玉）</a></td><td>違うカテゴリの商品やサービス</td><td>5件</td><td>8件</td><td>11件</td><td>苔に虫が紛れ、閉じた器でカビが出る</td></tr><tr data-kubun="other"><td class="col-ctx-1"><a href="#opt-12">12. 手入れ付きの観葉植物のレンタル</a></td><td>違うカテゴリの商品やサービス</td><td>5件</td><td>2件</td><td>1件</td><td>エリアは東京とその周りが中心で、家庭で使った人の声が見つからない</td></tr><tr data-kubun="nonprod"><td class="col-ctx-1"><a href="#opt-13">13. 今の植物を、自分で土を使わない素材に植え替える</a></td><td>商品ではない解決方法</td><td>4件</td><td>3件</td><td>8件</td><td>植え替えた後にカビ・育ちの遅さ・枯れが出て、「やはり土の方がいいのか」と迷う</td></tr><tr data-kubun="nonprod"><td class="col-ctx-1"><a href="#opt-14">14. 土の表面を砂や石で覆う</a></td><td>商品ではない解決方法</td><td>4件</td><td>5件</td><td>4件</td><td>表面だけなので土の中から出る虫に効かないと感じる。土の乾き具合が見えなくなる</td></tr></tbody></table></div></div></div>
+<div class="option-card" id="opt-1" data-opt="1">
+<h3>1. 壁に掛ける、土を使わない本物の植物 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">ミドリエデザイン 壁掛け FRAME スクエア 8色<div class="fig-note">サントリーのミドリエ（ミドリエオンライン 楽天市場店、運営はソアラ株式会社）</div></td><td>土の代わりの素材「パフカル」に寄せ植えした本物の観葉植物を、壁掛けの枠に入れたもの。H19.2×W18.7×D4.8cm、枠は ABS樹脂、専用ピンつき。植栽パターンを選ぶ（11種のうち10種が売り切れの表示）</td><td>「絵画や写真のように、壁に植物を飾ることができます」<br>「土に代わる土壌 パフカル」<br>「ミドリエデザイン一番人気のスクエアタイプのフレーム」</td><td>5,995円（送料無料）</td><td>楽天（公式店）・Amazon（同型 5,995円）</td><td>楽天 3.9（21件。星5が10・星4が4・星3が3・星2が3・星1が1）／Amazon 3.0（1件）</td></tr>
+<tr><td class="col-ctx-1">ミドリエデザイン 植栽お任せセット</td><td>上の FRAME を、植物の組み合わせを店に任せて2〜4個で買う。4個は給水ボトルつき</td><td>「お得な植栽お任せセット」</td><td>2個 9,500円／3個 13,500円／4個 16,800円（Amazon の「植栽おまかせ model」は1個 5,000円・2個 9,500円）</td><td>楽天（公式店）・Amazon</td><td>楽天 2個 3.5（8件）・3個 4.82（11件）／Amazon 3.4（7件）</td></tr>
+<tr><td class="col-ctx-1">GREEN FRAME ミドリエデザイン（丸型）</td><td>パフカルの壁掛け（丸型）</td><td>なし（取れていない）</td><td>3,850円</td><td>モノタロウ</td><td>なし（取れていない）</td></tr>
+<tr><td class="col-ctx-1">無印良品「壁にかけられる観葉植物」<div class="fig-note">ミドリエから供給とされる</div></td><td>パフカルに小さな観葉植物を寄せ植え。外枠160mm四方。給水確認窓つき。水やりは週に2〜3回が目安（2012年の記事）</td><td>なし（今の商品ページが取れなかった）</td><td>今の価格は取れなかった（2012年の記事で各3,900円・送料別）</td><td>無印良品の店とネットストア</td><td>なし（取れなかった）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">楽天で「壁掛け 観葉植物 本物 土を使わない」を検索すると、本物の植物はミドリエだけで、ほかは造花だった。</p>
+<div class="sub-table-label">使った人の満足点と不満点（29件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v1">声の種類</label><select id="flt-v1" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（29件）</option><option value="sat" data-label="満足点">満足点（11件）</option><option value="dis" data-label="不満点">不満点（18件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-positive">満足点</span></td><td>土が無く虫が出ず、育てやすい</td><td class="box-quote">「土を使っていないので、虫が発生することもなく、育てやすくお気に入りです。」</td><td>楽天 星5・2022/01/11</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-positive">満足点</span></td><td>鉢の置き場が無く猫もいる家で、壁に飾れた</td><td class="box-quote">「花瓶や鉢の置き場がなく、さらに猫も飼っているため壁掛けタイプの観葉植物を探していました。まさにピッタリな商品です。」</td><td>楽天 星5・2022/12/06</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-positive">満足点</span></td><td>床が狭くても壁に取り付けられる</td><td class="box-quote">「家の床面の面積がせまく、あまり植木鉢はおけなかったので、壁に取り付ける植物を探していました。」</td><td>楽天 星5・2023/02/20</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-positive">満足点</span></td><td>猫がいても壁掛けなら置ける</td><td class="box-quote">「ネコがいるので壁掛け すごくいいです。」</td><td>楽天 星5・2021/07/28</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-positive">満足点</span></td><td>水やりが簡単で、初めての人にも扱いやすい</td><td class="box-quote">「水やりも簡単で、初心者にはとても扱いやすい植物です。」</td><td>楽天 星5・2022/06/09</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-positive">満足点</span></td><td>届いてすぐ飾れ、給水も簡単</td><td class="box-quote">「そのまますぐに飾れて、給水も簡単でした」</td><td>楽天 星5・2023/07/06</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-positive">満足点</span></td><td>玄関ニッチに大きさが合った</td><td class="box-quote">「家の玄関ニッチにサイズがピッタリだったのが購入の決め手になりました。」</td><td>楽天 星4・2024/11/13</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-positive">満足点</span></td><td>8年ほど使い、同じ物を買い直した</td><td class="box-quote">「以前地元の観葉植物の店で購入し、８年くらいでスポンジがダメになり、同じものを買いに行った」</td><td>楽天 星4・2022/06/18</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">植栽お任せ3個セット</td><td><span class="badge badge-positive">満足点</span></td><td>置き場所が無くて見送っていた植物を飾れた</td><td class="box-quote">「置き場所がなくて購入を見送っていた植物が入っていたのも嬉しいポイントでした。」</td><td>楽天 星5・2023/01/25</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">植栽お任せ3個セット</td><td><span class="badge badge-positive">満足点</span></td><td>玄関に重ねて飾り、華やかになった</td><td class="box-quote">「玄関に6コ重ねて飾ってみましたが、とても華やかで一気におしゃれになりました！」</td><td>楽天 星5・2023/03/25</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">植栽おまかせ model（Amazon）</td><td><span class="badge badge-positive">満足点</span></td><td>来た人にほめられる</td><td class="box-quote">「壁掛けにしています！ 来客に必ず素敵ですねと言われて嬉しいです！」</td><td>Amazon 星は不明・2024/8/4</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>掛けたまま水をやると壁が汚れ、外して水をやる</td><td class="box-quote">「お水をあげるのに、壁にかけた状態だと壁のクロスが汚れることがあったので、外してお水をあげてる」</td><td>楽天 星4・2025/02/16</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>外すと掛け直しにくい（無印良品で買った同じ物は掛ける所が広かったと比べている）</td><td class="box-quote">「外すとなかなかスムーズに取り付けできません。」</td><td>楽天 星4・2025/02/16</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>横にして戻すと水がこぼれる</td><td class="box-quote">「一度、横にして縦に戻すと水がこぼれる。 壁にかけるならこの構造は恐い。」</td><td>楽天 星1・2023/09/19</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>付属のピンが折れて取り付けられない</td><td class="box-quote">「壁掛け専用ピンが小さく、いまいち刺しづらくて1本折れてしまい壁に取付ける事ができなくなってしまいました。」</td><td>楽天 星3・2023/10/11</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>ピンが折れ、家具に傷が付いた</td><td class="box-quote">「ピンを金槌で打っていたら折れました。…直せない傷になってしまいました。」</td><td>楽天 星2・2021/09/09</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>ピンが折れた</td><td class="box-quote">「壁に設置するピンが折れてしまいました。」</td><td>楽天 星3・2021/09/05</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">植栽お任せ2個セット</td><td><span class="badge badge-negative">不満点</span></td><td>付属のピンが折れた</td><td class="box-quote">「残念ながら付いていたピンが折れました。」</td><td>楽天 星4・2023/04/04</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>1か所で留めるので、落ちないか不安</td><td class="box-quote">「壁への負担は少なくていいですが、落ちないかすこし不安になります。２ヶ所で止められたりできた方が安心な気がします。」</td><td>楽天 星5・2023/02/20</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">植栽お任せ2個セット</td><td><span class="badge badge-negative">不満点</span></td><td>白カビが何度も出る</td><td class="box-quote">「購入して1週間後辺りから白カビや何か茶色い物が発生…。何回取り除いても発生してくるので、元気そうなやつは鉢に植え替えました。」</td><td>楽天 星1・2023/04/20</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">植栽おまかせ model（Amazon）</td><td><span class="badge badge-negative">不満点</span></td><td>水やりが少し空いただけで枯れた</td><td class="box-quote">「水やりで少し間が空いてしまい、結局一部の植物は枯れてしまいました。以前の他社のものと比べると耐久性が無いと思います。」</td><td>Amazon 星は不明・2025/4/28</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>価格</td><td class="box-quote">「お値段ももう少し下がると良いかなと。」</td><td>楽天 星4・2024/11/13</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>価格</td><td class="box-quote">「もう少しリーズナブルなお値段だと嬉しいかなと思い、星一つ減らしました。」</td><td>楽天 星4・2022/06/18</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">植栽お任せ3個セット</td><td><span class="badge badge-negative">不満点</span></td><td>枯れた時の植え替えの案内が無い</td><td class="box-quote">「枯れてしまったときの植え替え用の案内があると嬉しいです。」</td><td>楽天 星5・2025/04/21</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：一部の植物が枯れていた</td><td class="box-quote">「一種類だけ６本中３本が元々枯れたのか切り取られていた。」</td><td>楽天 星1・2023/09/19</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">植栽お任せ2個セット</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：パフカルが欠け、植物が枯れそう</td><td class="box-quote">「パフカルが欠けてダンボールのなかに落ちていました。」「壁に掛けると陰になる小さなハツユキカズラはもう枯れそうです。」</td><td>楽天 星1・2024/10/11</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：葉の縁が枯れ、差し込みが雑</td><td class="box-quote">「ネフロレピスホンコンの葉の縁が茶色く枯れていましたし、差し込みも雑でした。」</td><td>楽天 星2・2023/07/26</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：ポットから落ちてパフカルが割れていた</td><td class="box-quote">「到着した時点で ひとつポットから落ちていて パフカルが割れていました。」</td><td>楽天 星3・2022/07/24</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ミドリエ FRAME スクエア</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：植物がカタログと違う</td><td class="box-quote">「真ん中のがカタログと違うと思うのですが」</td><td>楽天 星2・2025/02/03</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 床に置けない人・猫を飼う人の「置き場所が無い」を、壁に掛けることで解いている。土が無く虫が出ないことも満足として語られている。8年ほど使って同じ物を買い直した人がいる。</p>
+<p><span class="badge badge-negative">弱い所</span> 壁に掛けたまま水をやると壁が汚れ、傾けると水がこぼれるので、外して水をやることになる。「壁を濡らさずに水をやれるか」が埋まっていない。付属のピンが折れる声が4件あり、落ちないかの不安もある。土が無くても、白カビと水切れで枯れる声がある。価格の声が2件あり、3個セットを買った人も「良いお値段なので購入を躊躇していた」と書いている。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「水は線のところに入れても3日ほどでなくなります。葉水もしています。」（植栽お任せ2個セット、楽天 星4・2023/05/28）</li><li>「以前から観葉植物の壁掛けがしたくて商品をチェックしていましたが、良いお値段なので購入を躊躇していた」（植栽お任せ3個セット、楽天 星5・2023/01/25）</li><li>「育てるのも楽そう」「毎日成長が楽しみ」（ミドリエのレビュー）</li></ul><h4>出典</h4><ul><li>ミドリエ FRAME スクエア：https://item.rakuten.co.jp/midorie/frame1001-v8/</li><li>ミドリエ FRAME スクエアのレビュー：https://review.rakuten.co.jp/item/1/398700_10000178/1.1/</li><li>植栽お任せ2個セット：https://review.rakuten.co.jp/item/1/398700_10000280/1.1/</li><li>植栽お任せ3個セット：https://review.rakuten.co.jp/item/1/398700_10000279/1.1/</li><li>植栽おまかせ model（Amazon）：https://www.amazon.co.jp/product-reviews/B0CC8VCNZT/</li><li>GREEN FRAME（丸型）：https://www.monotaro.com/s/b-13955/</li><li>無印良品：https://www.muji.com/jp/ja/store/cmdty/detail/0280001012025</li><li>無印良品（2012年の記事）：https://kaden.watch.impress.co.jp/docs/column_review/kdnreview/506998.html</li></ul><h4>読めなかったページ</h4><ul><li>無印良品「壁にかけられる観葉植物」の今の価格・商品ページの文・レビュー：無印良品のネットストアが「セキュリティ強化」のため全サービス停止中（2026-12-03 に見た表示）で読めなかった</li><li>Amazon のレビュー：植栽おまかせ model の3件だけ読んだ。FRAME 24N1（1件）は読んでいない。1件ずつの星は取れなかった</li><li>GREEN FRAME（丸型）の訴求と評価：取れていない</li></ul></details>
+</div>
+<div class="option-card" id="opt-2" data-opt="2">
+<h3>2. 陶器の表面で育てる、土を使わない鉢 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（2件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">tevaplanter<div class="fig-note">Terra Studio（旧名 Terraplanter）</div></td><td>多孔質の陶器の器。中に水をため、外の表面から水がにじみ、表面で植物を育てる。イタリアの職人の手作りとうたう。器・陶器のふた・陶器の台・ゴムバンド・はじめ方の案内が入る。向く植物は苔・スプラウト（チア・クレソン等）・ラン・シダ・つる性・小さな熱帯の植物</td><td>「Grow like nature」<br>「with Self watering planters」<br>「Planters, Reimagined」<br>「Let Your Plants Thrive」<br>「Over 100,000 planters shipped worldwide」<br>「Raised over $7M on Kickstarter」</td><td>1個48ドル・2個で1個40ドル・3個以上で1個32ドル（公式）。2020年の記事では「約6500円（62ドル）」</td><td>公式サイト（世界へ発送とうたう。日本円の表示あり）。日本の Amazon・楽天と、日本の正規の販売店は見つからなかった</td><td>Trustpilot（tevaplanter.com）2.3（159件。星5が35%・星1が51%）／Trustpilot（terraplanter.com）2.1（38件）</td></tr>
+<tr><td class="col-ctx-1">Tile<div class="fig-note">Terra Studio</div></td><td>壁に掛ける平らな陶器の板。中に水をため、表面から水がにじむ。複数をつなげて壁一面にできる。壁にもテーブルにも置ける</td><td>「Art for your walls. Life for your home.」<br>「Design for nature. Crafted for you.」</td><td>1枚48ドルから（tevaplanter と同じ値引き）。Kickstarter では1枚59ドルから</td><td>公式サイト・Kickstarter（支援者 約6,965人・約94万ドル、発送予定2025年2月。Kicktraq の表示）</td><td>上の Trustpilot に含まれる（Tile だけの評価は無い）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">公式サイトに載る声は21件すべて星5（作り手が選んで載せたもの）。</p>
+<div class="sub-table-label">使った人の満足点と不満点（22件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v2">声の種類</label><select id="flt-v2" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（22件）</option><option value="sat" data-label="満足点">満足点（5件）</option><option value="dis" data-label="不満点">不満点（17件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">tevaplanter</td><td><span class="badge badge-positive">満足点</span></td><td>種から1日で芽が出た</td><td class="box-quote">"Within 24 hours, I could already see small buds breaking out of the seeds."</td><td>The Gadgeteer の使用記事（作り手から無料で提供された品）・2024/7/5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">tevaplanter</td><td><span class="badge badge-positive">満足点</span></td><td>使い方と手入れが簡単</td><td class="box-quote">"Simple to use and maintain"</td><td>The Gadgeteer の使用記事（作り手から無料で提供された品）・2024/7/5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-positive">満足点</span></td><td>すっきりした見た目</td><td class="box-quote">"The clean, minimal look really stands out"</td><td>Trustpilot 星5・2026/9/7</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-positive">満足点</span></td><td>作りが美しく、育て方の幅が広い</td><td class="box-quote">"beautifully made and offers a wide range of exciting possibilities for growing"</td><td>Trustpilot 星5・2025/1/23</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">商品の区別なし</td><td><span class="badge badge-positive">満足点</span></td><td>作りが良く、仕事場が華やかになった</td><td class="box-quote">"Worth the wait, amazing craftsmanship, added beauty and life to my office."</td><td>公式サイトに載る声（作り手が選んだもの）星5・日付なし</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Tile</td><td><span class="badge badge-negative">不満点</span></td><td>植物が生きられるほど水が出ない</td><td class="box-quote">"The tiles do not put out enough water for a plant to live."</td><td>Trustpilot 星1・2026/5/9</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>水を満たしても陶器が乾いたまま</td><td class="box-quote">"the terracotta remains almost completely dry, even with the reservoirs full."</td><td>Trustpilot 星1・2026/10/16</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>いつも乾いている</td><td class="box-quote">"It's always dry."</td><td>Trustpilot 星1・2026/6/16</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>横から水が出ず、下から漏れるだけ</td><td class="box-quote">"The water does not diffuse out of the sides and only leaks out the bottom."</td><td>Trustpilot 星1・2026/3/20</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>中の塗りで水が陶器に通らない</td><td class="box-quote">"some kind of coating on the inside, that prevents the water to seep into the clay."</td><td>Trustpilot 星1・2026/2/27</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>いつも漏れる</td><td class="box-quote">"it leaks all the time."</td><td>Trustpilot 星1・2025/11/9</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>洗えず、一度失敗すると使えなくなる</td><td class="box-quote">"Impossible to clean. One bad batch and the thing is ruined for good."</td><td>Trustpilot 星2・2025/11/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>穴がすぐ詰まり、植物が枯れる</td><td class="box-quote">"it doesn't even work. The plants die, pores get super quickly clogged"</td><td>Trustpilot 星1・2024/11/28</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>数日から数週間で枯れる</td><td class="box-quote">"the plants die after a couple of days or weeks."</td><td>Trustpilot 星1・2026/7/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>一度も植物が育たなかった</td><td class="box-quote">"it hasn't once kept a plant alive"</td><td>Trustpilot 星1・2025/10/30</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（tevaplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>4つのうち2つは水が出なかった</td><td class="box-quote">"Two of them worked when I received them, and two did not."</td><td>Trustpilot 星1・2026/3/26</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（terraplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>受け皿が2日であふれる</td><td class="box-quote">"The bowl at the bottom that collects the moisture is overflowing within two days"</td><td>Trustpilot 星2・2024/4/18</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（terraplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>毎日霧吹きしないと上の半分が育たない</td><td class="box-quote">"No plants are growing in the upper half of the terraplanter unless you spray everything with water daily."</td><td>Trustpilot 星2・2023/2/5</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（terraplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>乾いて枯れた</td><td class="box-quote">"In both cases, the plants dried and died."</td><td>Trustpilot 星1・2023/9/22</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品の区別なし（terraplanter.com）</td><td><span class="badge badge-negative">不満点</span></td><td>カビが出た</td><td class="box-quote">"Got a little mold on my first try (which is still ongoing)"</td><td>Trustpilot 星5・2023/5/1</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">tevaplanter</td><td><span class="badge badge-negative">不満点</span></td><td>下からしか水が出ず枯れ、交換品も同じだった</td><td class="box-quote">"claiming the lives of one orchid and two ferns" "the only water that flowed from the planter was at the bottom" "They sent me three replacements. None have worked."</td><td>個人ブログ（約半年使用、68ドル）・2024/4/27</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">tevaplanter</td><td><span class="badge badge-negative">不満点</span></td><td>水の減りが早く、値段の割に高い</td><td class="box-quote">"It consistently lost about an inch of water." "Kind of pricey for what it is."</td><td>The Gadgeteer の使用記事・2024/7/5</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 器としての見た目の美しさが満足として語られている。種から芽が出るのが早い、手入れが簡単という声もある。ただし満足の声5件のうち、1件は作り手が選んだ声、2件は無料で品を受け取った記事の声である。</p>
+<p><span class="badge badge-negative">弱い所</span> 陶器から水がにじむ量が、品によってそろわない。「乾く」「下からだけ漏れる」「受け皿があふれる」が同時に出ていて、水が出すぎる品と出ない品があると読める。壁掛けの Tile にも「植物が生きられるほど水が出ない」という声が1件ある。穴が詰まる・洗えないという声もあり、使い続けると水が通らなくなる心配がある。日本で買う道が無く、terraplanter.com の見えた20件のうち11件が「届かない・届くのが遅い」だけの不満だった。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>"Self watering"（売り手の言葉）</li><li>"a more modern chia pet"（The Gadgeteer の記事の見出し）</li></ul><h4>出典</h4><ul><li>tevaplanter・Tile 公式：https://tevaplanter.com</li><li>Tile の Kickstarter（Kicktraq）：https://www.kicktraq.com/projects/terraplanter/tile/</li><li>Trustpilot（tevaplanter.com）：https://ca.trustpilot.com/review/tevaplanter.com</li><li>Trustpilot（terraplanter.com）：2026-12-03 に見えた20件（「届かない・届くのが遅い」だけの不満11件は、この20件から数えた）</li><li>The Gadgeteer：https://the-gadgeteer.com/2024/07/05/tevaplanter-planter-review-a-more-modern-chia-pet</li><li>個人ブログ：https://islandinthenet.com/tevaplanter/</li><li>2020年の記事（日本への発送と価格）：https://www.roomie.jp/2020/07/639817/</li></ul><h4>読めなかったページ</h4><ul><li>tevaplanter・Tile の日本の使用者の声：見つからなかった。日本の正規の販売店も無い</li><li>Tile だけの評価：Trustpilot は会社単位で、Tile と書かれた声は1件だけ。Kickstarter のコメント欄は読んでいない（支援者のログインが要る場合がある）</li><li>feddit.it の Terraplanter の使用報告（https://feddit.it/post/7930440）：ボット対策で読めなかった</li><li>2024年に GREEN FUNDING で12,200円からと紹介された記事：今は読めない</li><li>Reddit・X：読めていない（Reddit はブラウザの安全の決まりでアクセスできない、X はログインが要る）</li></ul></details>
+</div>
+<div class="option-card" id="opt-3" data-opt="3">
+<h3>3. ハイドロカルチャーで植えた観葉植物 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（5件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-p3">売っている場所</label><select id="flt-p3" data-filter-key="place" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（5件）</option><option value="amazon" data-label="Amazon">Amazon（4件）</option><option value="both" data-label="楽天・Amazon">楽天・Amazon（1件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr data-place="amazon"><td class="col-ctx-1">東京寿園 観葉植物3点セット</td><td>ガジュマル・サンスベリア・パキラを、ゼオライト等で植えたガラス鉢。底面給水。マンガの取扱説明つき</td><td>「【土を使わないハイドロカルチャー】」<br>「【虫がわかない観葉植物】…土を使わないからこそ虫が湧きにくい東京寿園の観葉植物は、お部屋で清潔に育てられます。」<br>「【数日に一度の水やりでOK】」</td><td>4,304円</td><td>Amazon</td><td>4.4（159件）</td></tr>
+<tr data-place="amazon"><td class="col-ctx-1">Bonds ガジュマル 黒砂利</td><td>黒い砂利で植えたガジュマルのグラス。水の抜け口なし（水はグラスの3分の1）</td><td>「土をつかっておらず衛生的」<br>「清潔感」</td><td>2,200円</td><td>Amazon</td><td>4.1（528件）</td></tr>
+<tr data-place="amazon"><td class="col-ctx-1">bloomee ガジュマル 3号</td><td>ハイドロボールで植えたガジュマルのガラス鉢</td><td>商品名に「虫がわかない 土を使わない」「初心者向け」</td><td>2,219円</td><td>Amazon</td><td>4.2（108件）</td></tr>
+<tr data-place="amazon"><td class="col-ctx-1">東京寿園 サンスベリア 土を使わない</td><td>ゼオライト・ハイドロボールで植えたサンスベリアのスクエア鉢</td><td>商品名に「土を使わない」「風水に良い観葉植物」</td><td>1,586円</td><td>Amazon</td><td>4.1（76件）</td></tr>
+<tr data-place="both"><td class="col-ctx-1">タノシミドリ パキラ 水位計つき ピュアボウルLL 陶器鉢セット</td><td>ハイドロカルチャーのパキラ。器 W12×H11cm、植物を含む高さ約25〜30cm。水位計つき。イオン交換樹脂栄養剤入り（約3か月肥料と根腐れ予防）</td><td>「水やり簡単！」<br>「水管理に必要な水位計付きです。」</td><td>3,850円（送料込み）。Amazon の同型は3,194円</td><td>楽天・Amazon</td><td>楽天 4.82（89件）／Amazon 4.6（30件）</td></tr>
+</tbody></table></div></div></div>
+<div class="sub-table-label">使った人の満足点と不満点（33件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v3">声の種類</label><select id="flt-v3" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（33件）</option><option value="sat" data-label="満足点">満足点（10件）</option><option value="dis" data-label="不満点">不満点（23件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-positive">満足点</span></td><td>水やりがたまにで済み、虫の心配が無く、植え替えも要らない</td><td class="box-quote">「水やり回数も少ないし虫の心配もなくサイズも大きくならないので植替えなくて済むので本当に観葉植物初心者向けで、ありがたい！」</td><td>Amazon 星は不明・2026/3/3</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-positive">満足点</span></td><td>衛生的で虫がわかず、水をやる時が見て分かる</td><td class="box-quote">「土でないので衛生的、虫もわかないし、ガラスの鉢なので水をあげるタイミングがわかりやすい。」</td><td>Amazon 星は不明・2024/8/28</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-positive">満足点</span></td><td>マンガの説明書と問い合わせ先で、初めてでも安心して始められた</td><td class="box-quote">「取説がマンガで、とてもわかりやすく、わからなあ事があった場合のフォロー体制もしっかりしてるので、初めての私にも安心して、スタート出来ました」</td><td>Amazon 星1〜3・2024/12/8</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">東京寿園 サンスベリア</td><td><span class="badge badge-positive">満足点</span></td><td>水やりで悩まず、土のにおいも虫の心配も無い</td><td class="box-quote">「サンスベリアは乾燥に強く、土を使わないハイドロカルチャー仕立てなので、水やりの頻度や量で悩むことがありません。土のにおいや虫の心配もなく、室内の作業スペースにも置きやすいです。」</td><td>Amazon 星4〜5・2026/10/3</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">bloomee ガジュマル</td><td><span class="badge badge-positive">満足点</span></td><td>水が減ったら足すだけで手間がかからない</td><td class="box-quote">「手間もかからず、たまに太陽に当てて、水が少なくなったら水道に持っていっていれるだけで手間がかかりません。」</td><td>Amazon 星4〜5・2026/8/15</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">bloomee ガジュマル</td><td><span class="badge badge-positive">満足点</span></td><td>水を足す時が見て分かる</td><td class="box-quote">「ガラス鉢なので、水の補給タイミングが分かりやすくて良い。」</td><td>Amazon 星4〜5・2026/11/23</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">bloomee ガジュマル</td><td><span class="badge badge-positive">満足点</span></td><td>新しい芽が出て、育つのを感じられる</td><td class="box-quote">「日光当てると新しい芽がポコポコ出来てきて、 成長を感じれて楽しいです。」</td><td>Amazon 星4〜5・2026/10/19</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">タノシミドリ パキラ</td><td><span class="badge badge-positive">満足点</span></td><td>水位計があり、問題なく育っている</td><td class="box-quote">「水位計が付いてるので育てやすいのかな？と思い購入　玄関に置きました 今の所問題なく育ってます」</td><td>楽天 星4・2025/12/16</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">Bonds ガジュマル 黒砂利</td><td><span class="badge badge-positive">満足点</span></td><td>かわいく、管理しやすい</td><td class="box-quote">「とても可愛くて、たくましさもあり、管理もしやすく癒されます！」</td><td>Amazon 星4〜5・2026/9/29</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-positive">満足点</span></td><td>場所を取らない大きさ</td><td class="box-quote">「大きさもちょうど良く場所も取りません。」</td><td>Amazon 星4〜5・2026/10/9</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">bloomee ガジュマル</td><td><span class="badge badge-negative">不満点</span></td><td>水を与えていても2週間ほどで根腐れした</td><td class="box-quote">「届いてから、お水もキチンと与えてたのに、２週間ほどで、葉っぱが落ち始め、また、足の部分がフニャフニャに腐ってきて」「ハイドロボールが小さ過ぎるのでは無いでしょうか?」</td><td>Amazon 星1〜3・2026/9/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">bloomee ガジュマル</td><td><span class="badge badge-negative">不満点</span></td><td>葉が白っぽくなり元気が無い</td><td class="box-quote">「最近葉が白っぽくなり元気が無いので栄養が必要かな？」</td><td>Amazon 星1〜3・2026/9/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 サンスベリア</td><td><span class="badge badge-negative">不満点</span></td><td>水やりの間隔が分からず根腐れした</td><td class="box-quote">「お水あげる間隔わからず 根が腐ってしまった。」</td><td>Amazon 星1〜3・2026/5/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 サンスベリア</td><td><span class="badge badge-negative">不満点</span></td><td>書いてあるとおり水を控えたら3か月で枯れた</td><td class="box-quote">「お水もあまりあげなくてもいいとかいてあったのでそのまま飾ってましたが3ヶ月後枯れました。」</td><td>Amazon 星1〜3・2026/4/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 サンスベリア</td><td><span class="badge badge-negative">不満点</span></td><td>植物が石から根元ごと抜ける</td><td class="box-quote">「土の塊？石から、根元ごと ポロって落ちて中々、キレイに収まらない！」</td><td>Amazon 星1〜3・2025/5/4</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">タノシミドリ パキラ</td><td><span class="badge badge-negative">不満点</span></td><td>水位計の説明どおりにしても根腐れした</td><td class="box-quote">「3ヶ月も持たず枯れてしまいました。木の幹を触るとぶよぶよしており、根腐れしたかと思います。きちんと説明通りに水位計が完全に下に下がってから追加の水をやったり」</td><td>楽天 星5の表示・2025/08/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Bonds ガジュマル 黒砂利</td><td><span class="badge badge-negative">不満点</span></td><td>半年で枯らした</td><td class="box-quote">「半年で枯らした男。残念。気落ちした。泣いた。」</td><td>Amazon 星4〜5・2025/12/21</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Bonds ガジュマル 黒砂利</td><td><span class="badge badge-negative">不満点</span></td><td>葉が薄く、幹が弱くてすぐ枯れ落ちる</td><td class="box-quote">「葉も頑張って生えてくるが厚みも無く幹自体が弱いのですぐ枯れ落ちる。」</td><td>Amazon 星1〜3・2022/7/5</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-negative">不満点</span></td><td>値段の割に、普通の観葉植物と違いが無い</td><td class="box-quote">「値段の割に、他の観葉植物との違いがほぼ無い。」</td><td>Amazon 星1〜3・2025/5/25</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Bonds ガジュマル 黒砂利</td><td><span class="badge badge-negative">不満点</span></td><td>質の割に高い</td><td class="box-quote">「このクオリティでこの値段は少し高いと感じた。」</td><td>Amazon 星1〜3・2022/4/14</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Bonds ガジュマル 黒砂利</td><td><span class="badge badge-negative">不満点</span></td><td>ホームセンターで買う方が安い</td><td class="box-quote">「このサイズのガジュマルなら、ホームセンター等で買う方がだいぶ安上がりです。」</td><td>Amazon 星1〜3・2022/7/26</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Bonds ガジュマル 黒砂利</td><td><span class="badge badge-negative">不満点</span></td><td>9か月で葉が横に伸び、木は変わらない</td><td class="box-quote">「購入して、今は9ヶ月ぐらいですが、上の葉っぱが横に伸びて、木の方は変化なしです。」</td><td>Amazon 星1〜3・2022/8/13</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">bloomee ガジュマル</td><td><span class="badge badge-negative">不満点</span></td><td>思っていたより小さい（同じ声が3件）</td><td class="box-quote">「思っていたよりサイズが小さかった」「もう少し大きが欲しかった」</td><td>Amazon 星1〜3・2026/7/10・2026/8/23・2026/11/9</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（ハイドロカルチャー）</td><td><span class="badge badge-negative">不満点</span></td><td>ガラス容器の表面にカビが生える</td><td class="box-quote">「ガラスの容器なのですが、丸い容器の２つだけ、表面にカビが生えてしまいます。」</td><td>Yahoo!知恵袋・2026/12/2</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：3つとも元気が無い</td><td class="box-quote">「受け取り時間が遅くなったからか３つとも元気ない。枯れてる葉もあった。」</td><td>Amazon・2026/9/23</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：弱々しい</td><td class="box-quote">「サンスベリアとパキラは弱々しい感じ」</td><td>Amazon・2026/5/31</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：見本の写真より見劣りする</td><td class="box-quote">「サンプル画像に比べて商品がしょぼ過ぎる！」</td><td>Amazon・2026/2/3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：葉が折れていた</td><td class="box-quote">「到着時に葉が折れてしまっていた」</td><td>Amazon・2025/6/4</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 3点セット</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：同じ植物が2つ届いた</td><td class="box-quote">「パキラが2つ届いた」</td><td>Amazon・2025/7/19</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 サンスベリア</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：茎から折れていた</td><td class="box-quote">「茎から折れている商品が届きました。」</td><td>Amazon・2026/4/26</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 サンスベリア</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：植物が鉢から飛び出していた</td><td class="box-quote">「サンスベリアが飛び出している状態でした。」</td><td>Amazon・2026/7/11</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">東京寿園 サンスベリア</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：葉先が枯れていて返品した</td><td class="box-quote">「葉っぱの穂先が枯れている？部分が結構あったので返品」</td><td>Amazon・2026/9/6</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Bonds ガジュマル 黒砂利</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：写真と違い、高さが無い</td><td class="box-quote">「写真とは全く違い、高さもないです。」</td><td>Amazon・2026/1/15</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">知恵袋のハイドロカルチャーのカビの声のうち、自分で植え替えた人と、植え替えたかが書かれていない人の声（2026/4/12・2026/2/8・2024/5/7 の3件）は、選択肢13 に載せた。</p>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 「虫が出ない・土で汚れない」が、使った人の満足としてはっきり語られている。メイン顕在欲求の「虫がわく心配をせずに」には、この選択肢がすでに応えている。ガラス鉢・水位計で「水をやる時が見て分かる」ことも満足になっている。価格は1,500〜4,300円で、試しやすい。</p>
+<p><span class="badge badge-negative">弱い所</span> 根腐れと枯れの声が6件あり、説明どおりにしても根腐れしたという声もある。土の代わりに石や粒で植えても「枯らす不安」は消えていない。カビの声は、商品レビューより知恵袋に出ていて（知恵袋の「ハイドロカルチャー カビ」の検索は約249件）、虫を避けた先でカビが出る困りごとがある。「値段の割に普通の観葉植物と違いが無い」という声もあり、値段の差の理由が見えにくい。届いた植物の状態の不満が9件ある。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「水やりの目安も分かりやすい」</li><li>「植物を育てるのが本当に苦手な私でも」「観葉植物を育てるのがとっても下手」「ズボラな性格でずいぶんと枯らしてしまいました」</li><li>「前の住居では置く場所がなくて、でも欲しくて、ポチれないままずっと保存項目の中に入れていました。」（東京寿園 3点、2026/10/17）</li><li>「植物はやっぱり直接見て買った方が後悔しませんね〜」（東京寿園 3点、2026/5/31）</li><li>「植物には当たり外れや好みの形がある」（bloomee、2026/9/6）</li></ul><h4>出典</h4><ul><li>東京寿園 3点セット：https://www.amazon.co.jp/dp/B0BZBZQGFT ／レビュー https://www.amazon.co.jp/product-reviews/B0BZBZQGFT/</li><li>Bonds ガジュマル 黒砂利：https://www.amazon.co.jp/dp/B097SZF1VM ／レビュー https://www.amazon.co.jp/product-reviews/B097SZF1VM/</li><li>bloomee ガジュマル：https://www.amazon.co.jp/dp/B0FWJTMF19 ／レビュー https://www.amazon.co.jp/product-reviews/B0FWJTMF19/</li><li>東京寿園 サンスベリア：https://www.amazon.co.jp/dp/B0CJR2ZWZK ／レビュー https://www.amazon.co.jp/product-reviews/B0CJR2ZWZK/</li><li>タノシミドリ パキラ：https://item.rakuten.co.jp/tanoshimidori/10000420/ ／レビュー https://review.rakuten.co.jp/item/1/334056_10000632/1.1/</li><li>Yahoo!知恵袋：「ハイドロカルチャー カビ」の検索（約249件）</li></ul><h4>読めなかったページ</h4><ul><li>Amazon のレビューの星の数：画面の文字から1件ずつの星が取れなかった</li><li>Amazon の各商品のレビュー：絞り込みの先頭8〜10件だけを読んだ（ページ送りはしていない）。東京寿園 3点セット 159件・Bonds 528件・bloomee 108件のうち、読んだのは一部</li></ul></details>
+</div>
+<div class="option-card" id="opt-4" data-opt="4">
+<h3>4. セラミックや炭で育てる、土を使わない植物 <span class="badge badge-kind">同じカテゴリの商品</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（2件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">炭の樹（スミノキ）<div class="fig-note">長沢燃料商事（山形県）。ブランド名 SUMINO</div></td><td>山形県米沢市産のナラ材の「やまが炭」を砕いたもので植えた観葉植物。透明な2層のポット、紐で下から給水。高さ約15〜20cm、ガラス容器の直径約5.5cm（紹介記事）。植物はクロトン・ペペロミア・サンスベリア・シェフレラ・パキラ等から選ぶ（2026年はコーヒーの木も）</td><td>「土不要！ブランド炭が水と空気のバランスを保つ。ズボラでも枯らさない新感覚グリーン」<br>「土がないから部屋汚さず虫が寄りにくい、小型で様々な場所に設置可能、且つ末永く使えます」</td><td>1個 4,300〜4,500円（2025年の早割）、2026年は6,700〜7,540円（税込）の組み合わせ等</td><td>Makuake（2025年に1回目、2026年に2回目）・machi-ya（2026年6月〜）</td><td>1回目：応援購入総額 4,014,780円・サポーター484人／2回目：2,599,569円・160人</td></tr>
+<tr><td class="col-ctx-1">G-STICK 梛（ナギ）の木とガラス容器『玻璃 - HARI』</td><td>吸水性セラミックと給水紐で育てる。容器の最大径約4.5cm・高さ約5cm、植物を含む全高約10cm。色違いあり。G-STICK の名で槇の木の物もある</td><td>「土なし・清潔なセラミック栽培」<br>「【土を使わないセラミック栽培】…土を使わず清潔。容器の水が少なくなったら足すだけで、室内で手軽に観葉植物を楽しめます。」<br>「室内の蛍光灯下でも育てられます。」</td><td>2,700円</td><td>Amazon</td><td>レビューなし</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">Amazon で「セラミック 観葉植物 土を使わない」をレビュー件数順に見ると、セラミックで植えた植物は G-STICK だけで、ほかはハイドロカルチャー・砂利の物だった。</p>
+<div class="sub-table-label">使った人の満足点と不満点（1件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v4">声の種類</label><select id="flt-v4" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（1件）</option><option value="sat" data-label="満足点">満足点（1件）</option><option value="dis" data-label="不満点">不満点（0件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">炭の樹</td><td><span class="badge badge-positive">満足点</span></td><td>水が減ったら足すだけで、枯らさずに育つのを楽しめた（1回目で買って使った人）</td><td class="box-quote">「以前にも炭の樹を応援購入させてもらった夫婦です。 水が減ったら足すだけで、手間なく枯らすことなく植物の成長を楽しむことができて二人でとても癒されています。」</td><td>Makuake 2回目の応援コメント・2026/5/2</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">使った人の不満の声は取れなかった（0件）。製品の貸し出しを受けた紹介記事（PR表記あり）は「土由来の虫やにおいの心配もほとんどありません」と書いているが、使った人の声ではないので件数に入れていない。紹介記事には「地域の水質等の関係で、炭が白く変色してしまったとき」のための詰め替えが用意されているとも書かれている（売り手が想定している困りごと）。</p>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 「枯らしてしまう」「小蠅が嫌で置いていなかった」人が、土を使わないこと・水が見えることを理由に買っている。2回のクラウドファンディングで合わせて約660万円・640人ほどが買い、1回目に買った人が2回目でも買っている。炭の産地や素材を語れることが、清潔さ・脱臭への期待につながっている（ただし売り手も効果は「と言われています」と書いており、裏付けは示されていない）。</p>
+<p><span class="badge badge-negative">弱い所</span> 使った人の声が1件しか無く、届いた後に枯れた・カビたなどが起きているかが分からない。G-STICK はレビューが無い。どちらも高さ10〜20cmの小さな卓上の植物で、壁に飾る物ではない。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉（Makuake の応援コメント。届く前の期待の言葉を含む）</h4><ul><li>「直ぐに枯らしてしまうのと土の植木鉢は小蠅が飛ぶのが嫌で部屋に観葉植物を置いていなかったのですが、今回もう一度チャレンジしてみます。」（1回目、2025/7/27）</li><li>「草花を育てる自信がないですが、これなら私でも育てることが出来そうです。」（2回目、2026/4/5）</li><li>「つい枯らしてしまう観葉植物。玄関にもよさそう。」（2回目、2026/4/11）</li><li>「手間なしで清潔なのが気に入りました。 炭の効用にも興味があります」（2回目、2026/5/4）</li><li>「土を使わず水やりの手間が軽減されるのは魅力的です。」（2回目、2026/5/10）</li><li>「今まで観葉植物ですらうまく育てられなかった私ですが、見た目も機能も素敵な商品に惹かれました。」「空気が澄むというのをとても期待しています！」（2回目、2026/5/13）</li><li>「犬がいるので特に脱臭剤としての機能が楽しみです」（1回目、2025/7/8）</li><li>「家と職場にひとつずつ置こうと思い購入しました。」（1回目、2025/7/19）</li></ul><h4>出典</h4><ul><li>炭の樹 1回目：https://www.makuake.com/project/suminoki/</li><li>炭の樹 2回目：https://www.makuake.com/project/suminoki2/ ／応援コメント https://www.makuake.com/project/suminoki2/communication/supporter/</li><li>紹介記事（ライフハッカー 2026/6/5）：https://www.lifehacker.jp/article/machi-ya-suminoki-review943341/</li><li>紹介記事（ROOMIE 2026/6/11）：https://www.roomie.jp/2026/06/1798978/</li><li>G-STICK 梛の木：https://www.amazon.co.jp/dp/B0HLNSSY7K （槇の木 https://www.amazon.co.jp/dp/B0HLP88V2Z）</li></ul><h4>読めなかったページ</h4><ul><li>炭の樹を使った人の不満の声・届いた後の声：Makuake の応援コメントで使った後の声は1件だけで、ほかは届く前の期待の言葉。machi-ya の購入者の声は見ていない</li><li>G-STICK の作り手の公式サイト・売れている数：見つからなかった。Amazon のストアの名前だけ確認した</li><li>この選択肢の実在する商品は、炭の樹と G-STICK の2点しか見つからなかった</li></ul></details>
+</div>
+<div class="option-card" id="opt-5" data-opt="5">
+<h3>5. 虫の出にくい室内用の土 <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">プロトリーフ 室内向け観葉・多肉の土</td><td>8.4L（10号鉢用）ほか 0.6L〜8.4L。鹿沼土、パーライト、赤玉土、速効性化成肥料、緩効性化成肥料 等</td><td>「観葉植物の土のロングセラー 無機質で虫がわきにくい」<br>「鉢の中の水分がなくなると色が薄く白っぽくなるので、水やりのタイミングがわかりやすいです」</td><td>1,160円から（容量違い10個）</td><td>Amazon（園芸用土 売れ筋1位）ほか</td><td>4.4（2,179件。星5が65%、星1が2%）</td></tr>
+<tr><td class="col-ctx-1">花ごころ 三つ星 室内観葉植物の土</td><td>5L。鹿沼土、ココナッツファイバー、パーライト、赤玉土。マグネシウム・カルシウム配合</td><td>「コバエも寄りにくい自然素材」<br>「鹿沼土やパーライトなどの鉱物質原料を主に配合し、コバエを寄りにくくしました」</td><td>754円</td><td>Amazon（園芸用土 売れ筋5位）ほか</td><td>4.1（868件）</td></tr>
+<tr><td class="col-ctx-1">ラテラ クリスタルグレイン 観葉植物の土</td><td>1L（細目）。天然鉱石の粒に栄養素を充填した人工土。栄養は約1〜2年続くと表示。pH6.8〜7.0</td><td>「虫がわかない 泥汚れがない」<br>「化粧砂のように美しく、清潔で」<br>「虫を見る機会はほぼゼロになります」<br>「別途肥料をお買い求めいただく必要がなく」</td><td>1,690円</td><td>Amazon ほか</td><td>4.0（320件）</td></tr>
+<tr><td class="col-ctx-1">杉山拓巳「プレミアム用土」<div class="fig-note">e-花屋さん</div></td><td>1L・3L・6L。硬質の無機質用土、肥料なし</td><td>「【虫がわかない無機質用土】」<br>「リピート率No.1、プレミアム用土。」<br>「粒が硬く劣化しにくいので、植え替えの間隔が空いても安心」</td><td>1L 1,080円／3L 2,780円／6L 5,480円</td><td>楽天</td><td>4.85（710件。評価点は第1章の下調べの値）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">Amazon がレビューから作ったプロトリーフの要約は「虫も湧かず、室内の鉢に適している」「使用時の細かい砂が出る可能性があるため、ふるいにかけて使用する方がよい」。Amazon の関連商品欄には、同じく虫を訴求する土（アンドプランツ「虫が出づらい 防虫 土」1,654円・90件、botani soil「虫が湧かない 無機質」2,480円・67件）が並んでいた。</p>
+<div class="sub-table-label">使った人の満足点と不満点（25件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v5">声の種類</label><select id="flt-v5" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（25件）</option><option value="sat" data-label="満足点">満足点（11件）</option><option value="dis" data-label="不満点">不満点（14件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-positive">満足点</span></td><td>小さい虫を避けられ、乾くと色が変わって水やりの時が分かる</td><td class="box-quote">「小さい虫が部屋に飛ぶのが嫌だったのでこの土を使い始めました。」「土が乾いて色が変わるので水をあげるタイミングがわかるのは良いと思います。」</td><td>Amazon 星5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-positive">満足点</span></td><td>水はけが良く、虫が来ない</td><td class="box-quote">「水はけも良くて虫が来ない室内の鉢にとても良い土です。」</td><td>Amazon 星5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-positive">満足点</span></td><td>水はけ・虫がわかない・乾き具合が見える</td><td class="box-quote">「室内で観葉植物を育てるならこれ一択 水捌けがいい、虫がわかない 乾いた状態も確認しやすい」</td><td>Amazon 星5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-positive">満足点</span></td><td>植物に虫がつかない</td><td class="box-quote">「植物に虫もつかず、とてもいいです。」</td><td>Amazon 星5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">花ごころ</td><td><span class="badge badge-positive">満足点</span></td><td>土を変えたらコバエがいなくなった</td><td class="box-quote">「本当にコバエいなくなった！」「この土に変えたらまったくいなくなった」</td><td>Amazon 星4〜5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">花ごころ</td><td><span class="badge badge-positive">満足点</span></td><td>家の中で虫の心配をしなくていい</td><td class="box-quote">「家の中用に使いました。虫の心配しなくていいです。」</td><td>Amazon 星4〜5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ラテラ</td><td><span class="badge badge-positive">満足点</span></td><td>土を替えてから小蝿をほぼ見なくなった</td><td class="box-quote">「本当に虫が沸かなくて、土と交換してから、ほぼ小蝿を見ることがなくなりました。」</td><td>Amazon 星4〜5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ラテラ</td><td><span class="badge badge-positive">満足点</span></td><td>虫を避けられ、白い粒で植物の緑が引き立つ</td><td class="box-quote">「土に付く虫がとにかく嫌でこの商品に辿り着きました。」「白に近い色なので植物の緑が引き立ちとても美しいです。」</td><td>Amazon 星4〜5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ラテラ</td><td><span class="badge badge-positive">満足点</span></td><td>栄養が入っていて、肥料や水のやりすぎがなくなった</td><td class="box-quote">「ハイドロカルチャーと違い栄養分が含まれているので肥料の与えすぎや水のやりすぎがなくなり」</td><td>Amazon 星4〜5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">杉山拓巳 プレミアム用土</td><td><span class="badge badge-positive">満足点</span></td><td>虫が来ないので買い直した。安心して室内に置ける</td><td class="box-quote">「虫が来ない土にしたくて２回目の購入です。」「安心して室内に植物置けるからいいです」</td><td>楽天 星5</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">杉山拓巳 プレミアム用土</td><td><span class="badge badge-positive">満足点</span></td><td>土を変えただけで鉢が高級に見える</td><td class="box-quote">「土を変えただけで、安いプラ鉢も高級に見えます笑」</td><td>楽天 星4</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-negative">不満点</span></td><td>室内用なのに小虫がわく</td><td class="box-quote">「室内用なのに小虫が沸く。なんでこんなに出てくるんだろう？ちょっとがっかり。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-negative">不満点</span></td><td>開けたら虫が無数にいた</td><td class="box-quote">「開封したところ、非常に小さい黒色でぴんぴん跳ねる虫が、無数に湧いていた。」「虫が湧きにくい土とはなんなのか。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-negative">不満点</span></td><td>虫は減ったがゼロにはならない</td><td class="box-quote">「虫は減ったように思います。もともとが10だとしたら、３ぐらいになるイメージです。」「０にはならないみたいです。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-negative">不満点</span></td><td>使ってすぐカビ臭くなった</td><td class="box-quote">「見た目は綺麗ですが使用してすぐにカビ臭くなりました。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-negative">不満点</span></td><td>細かい粉が出て、水やりで茶色い水が流れる</td><td class="box-quote">「微塵がすごくて水遣りするとまっ茶色の水が流れます。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-negative">不満点</span></td><td>底から出る泥水でベランダが汚れる</td><td class="box-quote">「ベランダで水やりした後、底から出て来た泥水でベランダがすごく汚れます。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-negative">不満点</span></td><td>水やり後の色がまだらで、数日続く</td><td class="box-quote">「水やり後の毒々しい茶系トリコロールカラー(白、オレンジ、焦茶)な状態が数日続きます。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">プロトリーフ</td><td><span class="badge badge-negative">不満点</span></td><td>植え替えたら育ちが遅い気がする</td><td class="box-quote">「虫が湧くのが嫌なのでプロトリーフという土を購入し植え替えたのですが成長がゆっくりな気がします」</td><td>Yahoo!知恵袋・2025/3/27</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">花ごころ</td><td><span class="badge badge-negative">不満点</span></td><td>小蝿がわき、薬をまいても毎日いる</td><td class="box-quote">「めっちゃ小蝿が湧きました。薬を撒きましたが、毎日居ます。小蝿との戦いが終わりません。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">花ごころ</td><td><span class="badge badge-negative">不満点</span></td><td>虫が寄りにくいはずが小蝿がわいた</td><td class="box-quote">「虫が寄りづらいということで購入したが、めっちゃ小蝿が湧いてきて残念です。」</td><td>Amazon 星2</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">花ごころ</td><td><span class="badge badge-negative">不満点</span></td><td>白いキノコが生えた</td><td class="box-quote">「この土に植替た鉢から小さい白いキノコが生えてきました」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ラテラ</td><td><span class="badge badge-negative">不満点</span></td><td>水やりの時の見極めが難しい</td><td class="box-quote">「水やりが意外と難しい。」「水やりのタイミングの見極めが必要です。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ラテラ</td><td><span class="badge badge-negative">不満点</span></td><td>すぐ乾き、植物が枯れていく</td><td class="box-quote">「おすすめとかいてあり使いましたが、すぐ乾くし、植物は枯れていくし。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">杉山拓巳 プレミアム用土</td><td><span class="badge badge-negative">不満点</span></td><td>植え替えて4日ほどで白いカビが出た</td><td class="box-quote">「植え替えて4日ほど経ったころ」「3号鉢の土に白いカビが発生していました。」</td><td>楽天 星4</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 「虫が来ない」「虫の心配をしなくていい」を、土を替えるだけで得られる。754円〜2,000円台で、鉢も植物もそのまま使える。乾くと色が変わり、水やりの時が分かる。</p>
+<p><span class="badge badge-negative">弱い所</span> 「虫がわかない」とうたっても、虫が出たという声が売れ筋の土（プロトリーフ3件・花ごころ2件）にある。「減るがゼロにはならない」と受け取られている。虫は避けられても、カビ・キノコ・育ちの遅さ・枯れが次の困りごとになる。植え替えの手間と、泥水・細かい粉の汚れもつく。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「虫がわかない土を探していた」</li><li>「前は100均の土を使っていたが、本当に小さな虫がわく！」（花ごころの星4〜5のレビュー。100均の土への不満なので、花ごころの不満点には入れていない）</li><li>「ダイソーで200円の虫がつかない室内用の土を購入していました」（プロトリーフのレビュー）</li><li>「虫は本当に湧かなくなり」「冬を迎えたあたりから、黄色い葉っぱが目立ち」（ラテラのレビュー。1件の中に満足と不満の両方がある）</li></ul><h4>出典</h4><ul><li>プロトリーフ：https://www.amazon.co.jp/dp/B07BG6VZPR ／星1〜3 https://www.amazon.co.jp/product-reviews/B07BG6VZPR/?filterByStar=critical</li><li>花ごころ：https://www.amazon.co.jp/dp/B09TX88R6J ／星4〜5 https://www.amazon.co.jp/product-reviews/B09TX88R6J/?filterByStar=positive ／星1〜3 https://www.amazon.co.jp/product-reviews/B09TX88R6J/?filterByStar=critical</li><li>ラテラ：https://www.amazon.co.jp/dp/B0BY9419VC ／星4〜5 https://www.amazon.co.jp/product-reviews/B0BY9419VC/?filterByStar=positive ／星1〜3 https://www.amazon.co.jp/product-reviews/B0BY9419VC/?filterByStar=critical</li><li>杉山拓巳 プレミアム用土：https://item.rakuten.co.jp/e-8783/bc-2/ ／レビュー https://review.rakuten.co.jp/item/1/225192_10004294/1.1/</li><li>プロトリーフの知恵袋の声：第1章の下調べの材料（2025/3/27 の質問）</li></ul><h4>読めなかったページ</h4><ul><li>Amazon の星の数：絞り込みでは読めたが、1件ずつの星は画面の作りの都合で取り出せなかった</li><li>楽天の杉山拓巳「プレミアム用土」：レビューを星で絞り込む方法が分からず、1ページ目（新しい物が中心）だけを読んだ。評価点（4.85）は第1章の下調べの値で、この日の画面からは読み取れなかった</li><li>プロトリーフ・花ごころ・ラテラの、楽天・ホームセンターでの価格と訴求は調べていない（Amazon だけ）</li></ul></details>
+</div>
+<div class="option-card" id="opt-6" data-opt="6">
+<h3>6. LED付きの水耕栽培キット <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">iDOO 水耕栽培キット（12株）</td><td>23W LED、ファンと水中ポンプで自動循環、野菜モード／果物モード、泥炭スポンジ、10時間消灯タイマー、ランプシェードは最大38cmまで伸びる、最大12株</td><td>「太陽の光に近いLEDライト」<br>「自動で空気と水を循環」<br>「低ノイズなので、寝室に設置しても安心です」<br>「同時に最大12株まで栽培でき」</td><td>11,562円</td><td>Amazon</td><td>4.0（6,443件。星5が51%・星4が25%・星3が11%・星2が5%・星1が8%）</td></tr>
+<tr><td class="col-ctx-1">iDOO 水耕栽培キット（8株）</td><td>22W LED、自動循環、野菜／果物モード、最大8株、10時間消灯タイマー</td><td>「太陽の光に近いLEDライト」<br>「家庭菜園にぴったりの水耕栽培キットです」</td><td>8,711円</td><td>Amazon</td><td>4.0（640件）</td></tr>
+<tr><td class="col-ctx-1">EastForce スマート水耕栽培キット</td><td>時計付きタッチパネル、LEDは4段階調光（100〜25%）、最大20株、10Lタンク、ポンプは5分作動→25分停止、静音20dB</td><td>「室内インテリアとしても美」<br>「ハーブ、葉物野菜、エディブルフラワー、観葉植物まで」<br>「静音20dBで快適」</td><td>12,456円</td><td>Amazon</td><td>4.5（23件）</td></tr>
+<tr><td class="col-ctx-1">Garvee 水耕栽培キット IGS-20SE</td><td>12ポッド、LEDは高さ約50cmまで調節、36W・フルスペクトル、ポンプは30分ON／30分OFF、Veg／Flower モード</td><td>「最大約50cmまで高さ調節可能」<br>「静音水循環システムで年間を通じて安定栽培」</td><td>7,801円</td><td>Amazon</td><td>4.7（43件）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">iDOO・Garvee の訴求は「野菜」「果物」「家庭菜園」が中心で、観葉植物の言葉は商品ページの箇条書きに無かった。EastForce だけが箇条書きに「観葉植物」を入れている。iDOO（12株）のレビューを「観葉植物」で絞ると1件だけで、その1件も野菜を育てた人の声だった。</p>
+<div class="sub-table-label">使った人の満足点と不満点（19件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v6">声の種類</label><select id="flt-v6" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（19件）</option><option value="sat" data-label="満足点">満足点（10件）</option><option value="dis" data-label="不満点">不満点（9件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-positive">満足点</span></td><td>室内なので虫が一匹もつかない</td><td class="box-quote">「虫がつかない 外だと葉虫とアブラムシがつくし対策もかなり面倒に感じていましたが、虫が一匹もつかずストレスフリーです。」</td><td>Amazon 星は不明・2022/7/9</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-positive">満足点</span></td><td>家の中で育てられ、虫がつかない</td><td class="box-quote">「何より家の中で栽培できるので虫がつかなくていいです。」</td><td>Amazon 星は不明・2025/4/20</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-positive">満足点</span></td><td>虫がつかず、消毒も要らない</td><td class="box-quote">「室内で育てると葉に虫も付かないので、消毒の必要もなく、葉野菜系の栽培に大活躍中です。」</td><td>Amazon 星は不明・2025/2/20</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-positive">満足点</span></td><td>虫がわかず、手がかからない</td><td class="box-quote">「虫もわかず手がかからず楽です おすすめです。」</td><td>Amazon 星は不明・2025/2/1</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-positive">満足点</span></td><td>部屋の飾りとして育つのを見て癒される</td><td class="box-quote">「お洒落 我が家では部屋の中の観葉植物的位置づけです」「日々成長を感じられますし全体的にお洒落で私としてはアクアリウムのような感じで癒やされています。」</td><td>Amazon 星は不明・2022/7/9</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">iDOO（8株）</td><td><span class="badge badge-positive">満足点</span></td><td>照明が自動で、育つのを間近で見られる</td><td class="box-quote">「照明時間は自動でオンオフするので超楽チン、生育具合も間近で鑑賞できるので手軽で便利です。」</td><td>Amazon 星5・2026/10/29</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">EastForce</td><td><span class="badge badge-positive">満足点</span></td><td>放っておいても育ち、虫がつかない</td><td class="box-quote">「水入れて種まいて放置しているだけで勝手に生えてきて便利です。外でも色々育ててますが、虫が基本ついてないので」</td><td>Amazon 星5・2026/8/3</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">EastForce</td><td><span class="badge badge-positive">満足点</span></td><td>静かで、部屋になじむ</td><td class="box-quote">「音が静かで、植物が良く育つオシャレで部屋に馴染む」</td><td>Amazon 星4・2026/11/7</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">Garvee</td><td><span class="badge badge-positive">満足点</span></td><td>水やポンプの音が気にならない</td><td class="box-quote">「水やポンプの音がうるさいかと思いましたが、そこまで気にならずでよかったです。」</td><td>Amazon 星5・2026/9/20</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-positive">満足点</span></td><td>3日で全部発芽し、初めてでも簡単</td><td class="box-quote">「3日で全ての種が発芽しました。初めての栽培ですが、簡単でした。」</td><td>Amazon 星5・2026/5/26</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-negative">不満点</span></td><td>高さと広さが足りず、植物同士がぶつかる</td><td class="box-quote">「写真のとおり高さが足りません。またスペースも狭いため隣の鉢の植物と干渉しますし光も奪い合いになります。」</td><td>Amazon 星1〜3・2023/5/31</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-negative">不満点</span></td><td>1年半で水漏れした</td><td class="box-quote">「購入から1年半で水漏れが発生しました 耐久性には問題ありですね」</td><td>Amazon 星1〜3・2026/5/17</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-negative">不満点</span></td><td>8か月ほどで水中ポンプが壊れた</td><td class="box-quote">「８ヶ月位経った今は水中ポンプが壊れたようです。」</td><td>Amazon 星1〜3・2025/9/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-negative">不満点</span></td><td>スポンジに白カビと藻が出た</td><td class="box-quote">「ルッコラの土スポンジ表面に白カビが生えてきました。三つ葉の土スポンジ表面には緑の藻が、、、」</td><td>Amazon 星1〜3・2022/10/16</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">iDOO（12株）</td><td><span class="badge badge-negative">不満点</span></td><td>キャップが外れ、水があふれて部屋が濡れた</td><td class="box-quote">「水を満タンに入れたら勝手にキャップが外れ４Lの水が洪水のように流れ部屋がびしょびしょになりました」</td><td>Amazon 星1〜3・2022/6/2</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">iDOO（12株）の付属品</td><td><span class="badge badge-negative">不満点</span></td><td>付属のスポンジでは育たない</td><td class="box-quote">「付属してるスポンジは質が悪く全然育たないので使わない方が良いです。」</td><td>Amazon 星5・2026/10/6</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">iDOO（8株）</td><td><span class="badge badge-negative">不満点</span></td><td>LED が劣化し、出品者が交換に応じない</td><td class="box-quote">「機械上部のLEDライトが劣化してしまい、そのパネルの交換を出品者に連絡しましたが無視されます」</td><td>Amazon 星1・2025/7/12</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">EastForce</td><td><span class="badge badge-negative">不満点</span></td><td>モーターの振動音と、水を満たした時の重さ</td><td class="box-quote">「若干モーターの振動音が、気になりますが」「給水時満タンだから結構プラが歪むくらい重いので慎重な作業がいる。」</td><td>Amazon 星4・2026/9/29</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">EastForce の付属品</td><td><span class="badge badge-negative">不満点</span></td><td>付属のスポンジが良くない</td><td class="box-quote">「付属のスポンジがあんまり良くないので自分で用意したほうがいい」</td><td>Amazon 星5・2026/4/14</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 「室内で育てると虫がつかない」が満足点に5回出ている。光を機械が出すので置き場所を選ばず、点灯の手間もいらない。</p>
+<p><span class="badge badge-negative">弱い所</span> 水と機械を使うことで、虫の代わりにカビ・藻・水漏れ・ポンプの故障という別の困りごとが出ている。訴求も声も「食べる野菜を育てる」ことに寄っていて、観葉植物を飾る用途には作られていない。高さ・広さが足りない声からも、背の伸びる観葉植物を長く育てる器としては弱いと読める。本体が重く音もするので、飾る植物の見た目より家電の見た目になる。声はほぼ葉物野菜・ハーブを育てた人のもので、観葉植物を育てた人の声は見つからなかった。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「水耕栽培は興味があったのですが、敷居が高いような気がしており手を出しておりませんでした。」（iDOO 12株、Amazon 星5・2026/5/26）</li><li>「夏はベランダでベビーリーフ等を栽培してましたが虫食い鳥食いが多くて室内に退避」（iDOO 8株、Amazon 星5。外で育てていた時への不満なので、このキットの不満点には入れていない）</li></ul><h4>出典</h4><ul><li>iDOO（12株）：https://www.amazon.co.jp/dp/B08ZCN278C ／「虫」で絞ったレビュー https://www.amazon.co.jp/product-reviews/B08ZCN278C/?filterByKeyword=虫 ／星1〜3 https://www.amazon.co.jp/product-reviews/B08ZCN278C/?filterByStar=critical ／「カビ」で絞った星1〜3 https://www.amazon.co.jp/product-reviews/B08ZCN278C/?filterByKeyword=カビ&amp;filterByStar=critical</li><li>iDOO（8株）：https://www.amazon.co.jp/dp/B0GMHKWD5H</li><li>EastForce：https://www.amazon.co.jp/dp/B0FX4216W4</li><li>Garvee：https://www.amazon.co.jp/dp/B0H6JFQSKP</li></ul><h4>読めなかったページ</h4><ul><li>SUNCOZE 水耕栽培キット（7,613円・4.3・28件）：検索結果の一覧で価格と評価だけ確かめ、商品ページとレビューは読んでいない</li><li>観葉植物を LED付きの水耕栽培キットで育てた人の声：Amazon のレビューでは見つからなかった。ブログ・動画は調べていない</li></ul></details>
+</div>
+<div class="option-card" id="opt-7" data-opt="7">
+<h3>7. 本物そっくりの造花（フェイクグリーン） <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="sub-table-label">商品・サービスごとの提供内容・訴求・価格・売っている場所（5件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品・サービス</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">Alupssuc オリーブの木 150cm（光触媒とうたう）</td><td>高さ150cm・重さ3.9kg。幹2本。シルク素材の葉、ポリプロピレンの白い鉢（中にセメント）。金属のワイヤーで枝の形を変えられる。難燃処理</td><td>「水やりや植え替え、害虫駆除などの手間がかからないので、枯らしたり虫に悩まされたりする心配もなく安心です」<br>「植物の世話が苦手な人でも気軽にグリーンを取り入れられる」<br>「ほこりが付いたら、湿った布で拭き取るだけ」<br>「場所によって真正性を見分けがつかないほど」</td><td>5,642円</td><td>Amazon（過去1か月で50点以上購入の表示）</td><td>4.3（2,260件。海外の購入者の評価を含む）</td></tr>
+<tr><td class="col-ctx-1">MedianField 光触媒 ミニ鉢植え 3個セット（モンステラ・アイビー・ポトス）</td><td>約27cm×21cm。鉢は白い陶器風のプラスチック。鉢の土の部分は緑のスポンジ（レビューより）</td><td>「光触媒で消臭＆抗菌！」<br>「国内で光触媒加工」<br>「フェイクグリーンのメリットは何といっても手間いらず！ 枯れない、水やり不要、掃除不要、肥料不要、害虫がつかない、土を使わないので部屋が汚れない」<br>「植物の世話が苦手、虫が嫌い、一年中植物を楽しみたい方などには」</td><td>2,580円</td><td>Amazon（過去1か月で100点以上購入の表示）</td><td>4.2（206件。文のあるレビュー74件）</td></tr>
+<tr><td class="col-ctx-1">BELICOO 吊り下げ 4個セット（グリーンネックレス・ユーカリ・ポトス・ボストンファーン）</td><td>ポリエチレン（PE）素材の葉。黒い鉢4個つき。飾り用の蝶8個つき</td><td>「光触媒加工・消臭や抗菌機能を備えたフェイクグリーン」<br>「リアルなPE素材・自然な葉の質感を再現」<br>「水やり・日光調整不要・お手入れ簡単」<br>「枯れる心配がなく、長期間不在にするときも美しいグリーンのある空間を楽しめます」</td><td>2,477円</td><td>Amazon</td><td>4.0（418件）</td></tr>
+<tr><td class="col-ctx-1">ビータ(Vita) ベンジャミン 160cm</td><td>幅約70×高さ160cm。竹カゴ・鉢つき。幹は本物の木（レビューより）</td><td>商品ページの箇条は「サイズ/約幅70×高さ160cm」のみ</td><td>6,435円</td><td>Amazon（過去1か月で50点以上購入の表示）</td><td>3.9（258件）</td></tr>
+<tr><td class="col-ctx-1">CLAS（家具・家電のレンタル）のフェイクグリーン</td><td>フェイクグリーン16点を月額で貸す（例：ファイカスツリーポットミニ 90cm、ウンベラータ120cm、パキラ180cm など）。「観葉植物」で検索して出る16点はすべてフェイクグリーンで、本物の植物は無かった</td><td>「お手入れ不要」<br>「幅広いスタイルに対応」<br>「気に入ったら購入可能」</td><td>月495円〜2,800円（13か月目から安くなる。例：ウンベラータ120cm 1,700円/月→1,275円/月）</td><td>CLAS 公式サイト</td><td>なし</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">Amazon で「フェイクグリーン 鉢」をレビューの数の多い順で並べると、Alupssuc（2,260件）、BELICOO（418件）が上に来た。上位には「光触媒」「消臭」「抗菌」を商品名に入れた商品が並んだ。</p>
+<div class="sub-table-label">使った人の満足点と不満点（23件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v7">声の種類</label><select id="flt-v7" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（23件）</option><option value="sat" data-label="満足点">満足点（10件）</option><option value="dis" data-label="不満点">不満点（13件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">Alupssuc オリーブ</td><td><span class="badge badge-positive">満足点</span></td><td>本物と間違われ、枯れず、植え替えも要らず、虫もわかない</td><td class="box-quote">「かなり、リアルに造られており、来客時、皆さん、本物と間違われます。 本物と違い、枯れない、植え替えが必要無い、虫が湧かない等、メリットしか無い。」</td><td>Amazon 星5・2026/8/22</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-positive">満足点</span></td><td>トイレに置いても、水やりも虫の心配も無く清潔感がある</td><td class="box-quote">「光触媒作用で消臭、抗菌があるそうなので、トイレ用に購入。水やりの手間、虫が発生の問題が無く、トイレにグリーンがあって清潔感が有り、とても良い。」</td><td>Amazon 星5・2026/1/12</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-positive">満足点</span></td><td>枯れたり虫が来たりする心配が無い</td><td class="box-quote">「枯れたり、虫が来る心配もないので良かった。」</td><td>Amazon 星4・2025/6/19</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-positive">満足点</span></td><td>本物と違い虫の心配が無い</td><td class="box-quote">「本物だと虫などの懸念もありますがこちらなら心配なしです」</td><td>Amazon 星5・2025/6/28</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-positive">満足点</span></td><td>本物に見え、虫が付かず長く使える</td><td class="box-quote">「きれいで、本物かと思いました。虫が付かないから長く使えて便利。」</td><td>Amazon 星4・2024/6/18</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-positive">満足点</span></td><td>離れて見ると本物らしい</td><td class="box-quote">「棚の上などに飾って少し離れて見たらかなりリアル感高いです！」</td><td>Amazon 星5・2026/4/19</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-positive">満足点</span></td><td>水やりや肥料の世話が要らない（以前は暑い部屋で本物の植物を枯らしていた）</td><td class="box-quote">「水やりや追肥など、世話無しで良かったです。」</td><td>Amazon 星3・2024/8/19</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ビータ ベンジャミン</td><td><span class="badge badge-positive">満足点</span></td><td>偽物でも部屋に緑があると雰囲気が良くなる</td><td class="box-quote">「偽物でも部屋に緑があるのと無いのでは大違いで、雰囲気良くなりました。」</td><td>Amazon 星4・2021/1/30</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ビータ ベンジャミン</td><td><span class="badge badge-positive">満足点</span></td><td>殺風景な部屋が締まり、ぱっと見では分からない</td><td class="box-quote">「新築の20畳のLDKが殺風景なので、購入しました。…部屋の雰囲気が締まり映える様になりました。 枝も思い通りに開き、パッと見は分かりません。」</td><td>Amazon 星5・2026/5/19</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">BELICOO 4個セット</td><td><span class="badge badge-positive">満足点</span></td><td>狭い洗面台が見違え、作り物でも気にならない</td><td class="box-quote">「狭い洗面台がコンプレックスでしたが、グリーンが入って見違えるようになり、洗面台に立つのが楽しくなりました。フェイクだということも気になりません。」</td><td>Amazon 星5・2026/10/20</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-negative">不満点</span></td><td>1mほど近づくと人工物と分かる</td><td class="box-quote">「遠目からは観葉植物ですが1mくらいから人工物と分かる感じになります。」</td><td>Amazon 星3・2025/11/24</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-negative">不満点</span></td><td>作り物感がありすぎる</td><td class="box-quote">「作り物感かありすぎて残念。」</td><td>Amazon 星3・2026/1/4</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-negative">不満点</span></td><td>造花感が強く、すぐ捨てた</td><td class="box-quote">「３個のうち、２個は造花感が強く違和感がすごいあったのですぐ捨ててしまいました」</td><td>Amazon 星2・2023/12/25</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-negative">不満点</span></td><td>鉢の部分が緑のスポンジで人工物感がある</td><td class="box-quote">「鉢植え部分は緑のスポンジなので、より人工物感覚があります。」</td><td>Amazon 星3・2024/2/6</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">MedianField 3個セット</td><td><span class="badge badge-negative">不満点</span></td><td>接着剤がはみ出し、プラスチックに見える</td><td class="box-quote">「茎のつなぎ目に接着剤を使用しているようですが、その接着剤が茶色で目立つうえにタップリとはみ出しています。見た目もプラスチック丸出しです。」</td><td>Amazon 星1・2023/3/15</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">BELICOO 4個セット</td><td><span class="badge badge-negative">不満点</span></td><td>においが強く、家族に言われて外に出した</td><td class="box-quote">「とにかく匂いが強いです。光媒体のせいなのか何なのか…。家族に臭い臭いと言われ、しばらく外に出しておくことにしました。」</td><td>Amazon 星3・2026/11/20</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">BELICOO 4個セット</td><td><span class="badge badge-negative">不満点</span></td><td>ケミカル臭がきつい</td><td class="box-quote">「ケミカル臭がきついです。」</td><td>Amazon 星2・2026/7/10</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">BELICOO 4個セット</td><td><span class="badge badge-negative">不満点</span></td><td>作り物感と光沢</td><td class="box-quote">「作り物感が凄い。 光沢の感じがちょっとなー。」</td><td>Amazon 星2・2026/9/19</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ビータ ベンジャミン</td><td><span class="badge badge-negative">不満点</span></td><td>近くで見るとすぐ造花と分かる</td><td class="box-quote">「見た目も安っぽく近くで見ると造花だとすぐ分かるぐらいチープです。」</td><td>Amazon 星2・2025/8/5</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ビータ ベンジャミン</td><td><span class="badge badge-negative">不満点</span></td><td>鉢が小さく軽く、倒れやすい</td><td class="box-quote">「下の植木鉢が小さく軽いので倒れやすく重石を入ないと駄目なのが残念です」</td><td>Amazon 星3・2020/10/21</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ビータ ベンジャミン</td><td><span class="badge badge-negative">不満点</span></td><td>死んだ虫が入っていた（幹が本物の木のため）</td><td class="box-quote">「一緒に気色の悪い2cmほどの死んだ虫が入っていて…木は本物らしいので付いてきたのかも。」</td><td>Amazon 星4・2023/9/11</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Alupssuc オリーブ</td><td><span class="badge badge-negative">不満点</span></td><td>葉が薄く、作り物で安っぽい</td><td class="box-quote">「葉の部分はペラペラ、オリーブも作り物！って感じで安っぽいですが、遠目で見る分には良い商品だと思います。」</td><td>Amazon 星4・2026/5/21</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Alupssuc オリーブ</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：ほこりやごみが付いていた</td><td class="box-quote">「ほこりゴミカスもついてて汚い。返品します」</td><td>Amazon 星1・2025/9/19</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 「虫が湧かない」「枯れない」「水やり不要」の3つが、使った人の満足の言葉としてそろって出ている。メイン顕在欲求の「虫がわく心配をせずに」の部分は、満たしていると受け取られている。値段は2,000円台から大きい木でも6,000円台で、安く始められる。「部屋に緑がある」「来客に本物と間違われる」という声もあり、見た目の緑で部屋を変える目的は満たせている。</p>
+<p><span class="badge badge-negative">弱い所</span> 「近くで見ると作り物と分かる」という不満が、調べた4商品すべてで出ている。メイン顕在欲求の「植物を育てたい」の部分（生きている物を育てること）は、造花では満たせない。知恵袋の「ダサいですか？」という問いもあり、本物でないことへの引っかかりがある。光触媒で消臭をうたう商品に、においが出たという声がある（「匂いがきつい」「ケミカル臭がきつい」）。幹に本物の木を使う大きな造花では、虫が一緒に入っていた例が1件ある。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「室内に観葉植物を置きたいのですが、虫が苦手なためフェイクグリーンを考えているのですがダサいですか??」（知恵袋 q10324829360、2026/1/30）</li><li>「虫が苦手ならフェイクでいいですよ」「最近は、精巧かつ空気清浄作用があるフェイクグリーンもある」（同じ質問への回答、2026/2/1）</li><li>「お部屋に植物を置きたいけど、絶対絶対虫が出ないのどれ？」（同じ回答の中で、園芸店で聞いていた人の言葉として）</li><li>「ホコリ被るのが難点ではあるんですけどね。」（同じ質問への回答、2026/2/1。フェイクグリーン一般についての書き込み）</li><li>「枯らしてしまったり虫とかが心配なので造花？(造葉？ )のものにしようかとも思いますがやはり本物のほうがいいものでしょうか？」（知恵袋 q1333909428）</li><li>「お世話もいらず」「ものぐさ」</li></ul><h4>出典</h4><ul><li>Alupssuc オリーブ：https://www.amazon.co.jp/dp/B0FGQ5ZY48 ／レビュー https://www.amazon.co.jp/product-reviews/B0FGQ5ZY48</li><li>MedianField 3個セット：https://www.amazon.co.jp/dp/B0B4ZV11SM ／レビュー https://www.amazon.co.jp/product-reviews/B0B4ZV11SM</li><li>BELICOO 4個セット：https://www.amazon.co.jp/dp/B0FJRKM46J ／レビュー https://www.amazon.co.jp/product-reviews/B0FJRKM46J</li><li>ビータ ベンジャミン：https://www.amazon.co.jp/dp/B00KXK3R3E ／レビュー https://www.amazon.co.jp/product-reviews/B00KXK3R3E</li><li>CLAS：https://clas.style/search?q=観葉植物</li><li>知恵袋：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10324829360 ／ https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q1333909428</li></ul><h4>読めなかったページ</h4><ul><li>造花の「ほこり」の声：Amazon の4商品のレビューを「ほこり」「埃」で絞り込んだが、使い始めてからのほこりの声は見つからなかった（届いた時に汚れていたという声1件のみ）</li><li>楽天の造花の売れている順：楽天の検索の並べ替えで、レビューの数の多い順を確かめられなかったため、表は Amazon の商品だけにした</li><li>文を読めたのは各商品の上位の書き込みに限られる</li></ul></details>
+</div>
+<div class="option-card" id="opt-8" data-opt="8">
+<h3>8. 苔の壁のパネル <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（5件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">イタリア製 モスウォール MW02<div class="fig-note">VERDE PROFILO社製 MOSSwall</div></td><td>約60cm×約40cm・高さ約5cm。天然の苔。ハンドメイド。アンカーボルトつき</td><td>「水やりなどのメンテナンスが一切必要なく、空気中の湿度を40%～50%に保つだけで生育するとても素晴らしい製品です」<br>「100%天然、イタリア製、ハンドメイド」<br>注意書き：「水を与えないでください」「直射日光に長期間さらされると変色する場合があります」「乾燥が強いと粉砕されてしまう恐れがあります」「衣服などが汚れる場合がございます」</td><td>19,800円</td><td>楽天（マスキ）・Amazon</td><td>楽天は件数の表示を確かめられなかった／Amazon 5.0（1件、文は日本語で読めず）</td></tr>
+<tr><td class="col-ctx-1">天然 モスウォール 40×60cm<div class="fig-note">ColorsPro。北欧産レインディアモス</div></td><td>40×60cm。フィンランド産レインディアモス（トナカイ苔）</td><td>「法人・店舗向けの壁面装飾材」<br>「造花・人工グリーンではありません」<br>「本物の天然素材ならではの質感と立体感により、『安っぽく見えない空間づくり』を目的とした、企業・デザイン会社様向けの商品です」<br>「水やり不要で、空間演出に適した壁面装飾材です」</td><td>20,860円〜77,000円（セール時30%引き）</td><td>楽天（ColorsPro）</td><td>4.5（2件）</td></tr>
+<tr><td class="col-ctx-1">MOSSWALLFRAME 40cm×40cm<div class="fig-note">ColorsPro（同じ店の額入り）</div></td><td>40×40cm の額にレインディアモス</td><td>「北欧フィンランドのお洒落なレインディアモス」</td><td>17,800円〜</td><td>楽天（ColorsPro）</td><td>表示なし</td></tr>
+<tr><td class="col-ctx-1">Mokof プリザーブドモスウォールアート 2枚組</td><td>1枚 高さ17.3インチ×幅4.7インチ×奥行1.6インチ。木の額に加工した苔。壁に掛ける金具・釘つき</td><td>「メンテナンスゼロ&amp;長持ち美」<br>「コケは本物で自然で、水や日光を必要とせずに、鮮やかな緑色と柔らかい風合いを維持する」<br>「組み立て不要&amp;すぐに飾れる」</td><td>6,401円</td><td>Amazon</td><td>4.2（22件。日本語の文のレビューは0件）</td></tr>
+<tr><td class="col-ctx-1">ベル・フルール グリーンウォール 300</td><td>幅21cm×奥行8cm×高さ30cm。加工した苔・アジサイなどに造花の素材を合わせたもの。サイズ違い・注文製作あり</td><td>「プリザーブドフラワーの苔は水やりなどのお世話が一切不要」<br>「オフィスの無機質な空間にグリーンで癒しを」</td><td>56,650円（表示の価格）</td><td>楽天（ベル・フルール）・高島屋オンライン</td><td>この商品のレビューは見つけられなかった</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">楽天・Amazon で「苔 壁掛け」「モスウォール」「モス パネル」を検索すると、レビューが付いている物は1商品あたり1〜2件だった。家で使う人向けより、法人・店舗向けや贈り物向けとして売られている物が多い。</p>
+<div class="sub-table-label">使った人の満足点と不満点（2件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v8">声の種類</label><select id="flt-v8" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（2件）</option><option value="sat" data-label="満足点">満足点（2件）</option><option value="dis" data-label="不満点">不満点（0件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">天然 モスウォール 40×60cm</td><td><span class="badge badge-positive">満足点</span></td><td>洗面所が明るくなった</td><td class="box-quote">「洗面所に貼りました とても明るくなりました 気に入っています」</td><td>楽天 星5・2020/10/31</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">天然 モスウォール 40×60cm</td><td><span class="badge badge-positive">満足点</span></td><td>何度も触りたくなる感触</td><td class="box-quote">「会社の受付に使用するインテリアとして購入しました。 思わず何度も触りたくなる感触です。」</td><td>楽天 星4・2019/11/15</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 売り手は「造花・人工グリーンではありません」「本物の天然素材」と書いており、造花の「作り物感」の不満（選択肢7）への答えとして、本物の素材であることを訴求している。「思わず何度も触りたくなる感触」という声もある。水やりが要らず土も使わないので、売り手の説明どおりなら虫がわく元になる土や水は無い。ただし、虫が出なかったという使った人の声は取れていない。</p>
+<p><span class="badge badge-negative">弱い所</span> 価格は1枚1.8万〜2万円台が中心で、造花（2,000〜6,000円台）より高い。売り方も、家で使う人向けより法人・店舗向けや贈り物向けが中心である。湿度を40〜50%に保つ、直射日光で色が変わる、乾燥で崩れる、と売り手自身が書いていて、冬の部屋の乾燥で崩れたり、窓の近くで色が変わったりするおそれがある（実際に起きたという声は取れていない）。Mokof とベル・フルールは加工した苔（プリザーブド）で、水やりも日光も要らないとうたっている。イタリア製 モスウォールの売り手は「生育する」と書いているが、「水を与えないでください」ともあり、見込み客が水をやって育てる物ではない。そのため「植物を育てたい」の部分は満たしにくい。使った人の声が3件だけなので、ここでの読み取りは売り手の説明が中心である。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「PRESERVED MOSS ARRANGE（プリザーブドモスアレンジ）って苔アートのことで...」（知恵袋の検索結果に出た質問の題、2026/7/16）</li><li>売り手の言葉としては「苔アート」「モスアート」「苔パネル」「壁面緑化」「メンテナンス不要」「水やり不要」が使われている</li><li>「置いてみたら大きさが1枚では少し物足りなかったので追加購入することになりました。」（天然 モスウォール 40×60cm のレビュー、楽天 星4・2019/11/15）</li></ul><h4>出典</h4><ul><li>イタリア製 モスウォール：https://item.rakuten.co.jp/masuki/y-vp6040/ ／Amazon https://www.amazon.co.jp/dp/B0FCSCKPFC</li><li>天然 モスウォール 40×60cm：https://item.rakuten.co.jp/light-art/reindeermosswall/ ／レビュー https://review.rakuten.co.jp/item/1/271615_10001347/1.1/</li><li>MOSSWALLFRAME：同じ店のレビュー欄の関連商品から確認</li><li>Mokof：https://www.amazon.co.jp/dp/B0GM11HKYL</li><li>ベル・フルール：https://item.rakuten.co.jp/belles-fleurs/grwall/</li></ul><h4>読めなかったページ</h4><ul><li>苔の壁のパネルの、使った人の声：レビューは1商品あたり0〜2件だった。Amazon の Mokof（22件）・材料のトナカイモス（1,060件）は、日本語の文のレビューが見つからなかった</li><li>イタリア製 モスウォールとベル・フルールの楽天のレビュー：商品ページのレビューへのリンクが店全体のレビューの画面につながり、この商品のレビューを読めなかった</li><li>知恵袋の「プリザーブド 苔」の検索は3件で、使った感想は無かった</li><li>ほこり・色あせ・虫の声：日本語の書き込みは見つからなかった</li></ul></details>
+</div>
+<div class="option-card" id="opt-9" data-opt="9">
+<h3>9. エアプランツ <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">エアープランツ ウスネオイデス ミニサイズ</td><td>長さ20〜25cm程度。ギフト包装（別料金）。メール便</td><td>「自分で育てる、インテリア。壁に画鋲ひとつで簡単に飾れる！白壁にもとっても映えます。まさに天然の絵画のよう。」</td><td>1,080円</td><td>Amazon</td><td>3.9（346件）</td></tr>
+<tr><td class="col-ctx-1">エアプランツ チランジア・ウスネオイデス（通常サイズ）</td><td>長さ35〜45cm。育て方の冊子つき</td><td>「自分で育てる、インテリア。壁に画鋲ひとつで簡単に飾れる！」<br>「育て方の冊子も無料でお付けしています。」</td><td>1,250円</td><td>Amazon</td><td>3.6（214件）</td></tr>
+<tr><td class="col-ctx-1">エアプランツ Sサイズ 4種類 おまかせセット</td><td>1株 約5〜7cm、4種類おまかせ</td><td>「土を使わず空気中の湿度で育つ、手軽でスタイリッシュな観葉植物。吊るすだけでインテリア性アップ」<br>「週に数回の霧吹きでお手入れ。初心者でも簡単に育てられます」</td><td>1,500円</td><td>Amazon</td><td>4.2（119件）</td></tr>
+<tr><td class="col-ctx-1">特大サイズのウスネオイデス 中葉</td><td>50〜60cm</td><td>なし（商品ページは読んでいない）</td><td>2,097円</td><td>Amazon</td><td>4.4（85件）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">本物用の飾る道具で、レビューのある商品は見つけられなかった。</p>
+<div class="sub-table-label">使った人の満足点と不満点（17件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v9">声の種類</label><select id="flt-v9" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（17件）</option><option value="sat" data-label="満足点">満足点（7件）</option><option value="dis" data-label="不満点">不満点（10件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">ウスネオイデス ミニ</td><td><span class="badge badge-positive">満足点</span></td><td>水に浸したら元気になった</td><td class="box-quote">「きれいな状態のウスネオイデスが届きました！乾燥していたので、ソーキングしたら、ハリが出て元気になりました。」</td><td>Amazon 星5・2026/2/7</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ウスネオイデス ミニ</td><td><span class="badge badge-positive">満足点</span></td><td>部屋にうるおいが戻った</td><td class="box-quote">「お部屋にうるおいと生活感が取り戻せました。」</td><td>Amazon 星5・2026/8/11</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ウスネオイデス ミニ</td><td><span class="badge badge-positive">満足点</span></td><td>少しずつ大きくなっている</td><td class="box-quote">「少しづつ大きくなっています。」</td><td>Amazon 星5・2026/4/25</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ウスネオイデス（通常）</td><td><span class="badge badge-positive">満足点</span></td><td>見た目と手ざわりがきれい</td><td class="box-quote">「トリコームが美しく、袋から出したときのふわふわな感じが感動的でした。」</td><td>Amazon 星5・2025/7/20</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">Sサイズ 4種類セット</td><td><span class="badge badge-positive">満足点</span></td><td>名札が付いていて、初めてでも分かる</td><td class="box-quote">「ひとつひとつ 名札までついていて初心者には嬉しいです。」</td><td>Amazon 星5・2026/5/21</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">Sサイズ 4種類セット</td><td><span class="badge badge-positive">満足点</span></td><td>思ったより小さくなく、鮮度が良い</td><td class="box-quote">「Sサイズですが、思ったより小さくないので飾って楽しめます。鮮度もいい感じです。」</td><td>Amazon 星5・2026/11/6</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ウスネオイデス（通常）</td><td><span class="badge badge-positive">満足点</span></td><td>色と手ざわりが良い</td><td class="box-quote">「状態は良くキレイな淡いグリーンで肌触りもしっとりしてとても良かったです。」</td><td>Amazon 星4・2025/12/7</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ウスネオイデス ミニ</td><td><span class="badge badge-negative">不満点</span></td><td>何もしなくていいと思っていたら、水が要って枯らした</td><td class="box-quote">「サボテンの様に何もしないでいいと思ってましたが、定期的に水をあげないとダメだった様です。 枯らしてしまいました。」</td><td>Amazon 星1〜3・2025/2/8</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ウスネオイデス ミニ</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：枯れた部分があり、量が画像の4分の1ほど</td><td class="box-quote">「茶色く枯れている部分があり、葉の色も全体に白っぽくてグッタリしていました。 店が紹介している画像の1/4ほどの分量です。」</td><td>Amazon 星1〜3・2025/10/20</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ウスネオイデス ミニ</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：受け取りが遅れてしなび、すぐ枯れた</td><td class="box-quote">「2度目は郵便局との何度か入れ違いでしなしなですぐ枯れてしまい」</td><td>Amazon 星1〜3・2025/10/12</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ウスネオイデス ミニ</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：量が紹介の半分ほど</td><td class="box-quote">「紹介されているほどの量はありません。個人的な印象ですが半分ほどですかね‥」</td><td>Amazon 星1〜3・2023/11/30</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ウスネオイデス ミニ</td><td><span class="badge badge-negative">不満点</span></td><td>届いた時の状態：100円ショップ並みで、ばらばらだった</td><td class="box-quote">「100均でもあるかな という感じです。1本に見えるけど バラバラなってました。」</td><td>Amazon 星1・2025/12/29</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ウスネオイデス（通常）</td><td><span class="badge badge-negative">不満点</span></td><td>すぐ枯れた</td><td class="box-quote">「すぐに枯れてしまいました。」</td><td>Amazon 星2・2026/3/20</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">Sサイズ 4種類セット</td><td><span class="badge badge-negative">不満点</span></td><td>前に買った物の1つがすぐ枯れた</td><td class="box-quote">「以前のは、一つあっという間に枯れて、残りは健在。」</td><td>Amazon 星3・2026/10/9</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（エアプランツ）</td><td><span class="badge badge-negative">不満点</span></td><td>土が無くてもカイガラムシが付いた</td><td class="box-quote">「エアプランツにカイガラムシが付いていますが、密集した葉の奥の方についています。」</td><td>Yahoo!知恵袋 q14234013424・2020/11/5</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（エアプランツ）</td><td><span class="badge badge-negative">不満点</span></td><td>カイガラムシとすす病で大量に枯れた</td><td class="box-quote">「今年、エアープランツが大量に枯れました。」「分解するとカイガラ虫が。 原因は、カイガラ虫とすす病でした。」</td><td>Yahoo!知恵袋 q1196580341</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（エアプランツ）</td><td><span class="badge badge-negative">不満点</span></td><td>全部枯れてしまう</td><td class="box-quote">「水やりが、悪いのか？ 全部枯れちゃうんです。」</td><td>Yahoo!知恵袋 q11188190901</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 土も鉢も使わず、壁や吊るして飾れる。価格が1,000円台で試しやすい。土が無いので、土から出るコバエの心配はそもそも起きにくい（「土を使いたくありません」という知恵袋の言葉とつながる）。</p>
+<p><span class="badge badge-negative">弱い所</span> 「何もしなくていい」と思って買った人が、水やりが要ると知らずに枯らしている。手入れの手間がゼロではないのに、手間がかからないように見えることが失敗につながっている。生きているか枯れているか分からず不安だという声がある。届いた時の状態や量のばらつきへの不満が4件ある。土が無くてもカイガラムシが付くことがあり、「虫が絶対に出ない」とは言えない。飾る道具として本物用の定番が見つからず、見た目を整えるのは買った人まかせになっている。読めたレビューは、何か月も育てた後の話より、届いた時の状態と量の話が多い。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「部屋のエアー・プランツが既に枯れてしまっているんではないか不安です」（知恵袋 q121128137）</li><li>「私が今まで育ててきた中では虫が付いたことはないです。」（知恵袋 q14145595374 の回答の一部）</li><li>「土を使いたくありません。 湿気が多く、居間や玄関でもカビるからです。」「エアープランツも考えましたが」（知恵袋 q13317265813。トイレに植物を置きたい人の質問）</li><li>「霧吹き」「スカスカ感」「ボリューム不足」</li></ul><h4>出典</h4><ul><li>ウスネオイデス ミニ：https://www.amazon.co.jp/dp/B06X9N18L2 ／星1〜3 https://www.amazon.co.jp/product-reviews/B06X9N18L2/?filterByStar=critical</li><li>ウスネオイデス（通常）：https://www.amazon.co.jp/dp/B005O25U4U</li><li>Sサイズ 4種類セット：https://www.amazon.co.jp/dp/B0CS9H2TYB</li><li>特大サイズ：https://www.amazon.co.jp/dp/B0CPBNX2Z3</li><li>造花だった飾る道具（表に入れていない）：https://www.amazon.co.jp/dp/B01NGYNPLU</li><li>知恵袋：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/ の後ろに、各声に書いた質問番号を付けたもの</li></ul><h4>読めなかったページ</h4><ul><li>特大ウスネオイデス：検索結果の一覧で価格と評価だけ確かめ、商品ページとレビューは読んでいない</li><li>本物のエアプランツ用の飾る道具で、レビューのある商品は見つからなかった（検索で出たのは造花の商品）</li><li>知恵袋は検索結果の一覧に出た質問の冒頭だけを読み、質問のページ（回答の全文）は開いていない</li></ul></details>
+</div>
+<div class="option-card" id="opt-10" data-opt="10">
+<h3>10. 虫よけ・虫取りの薬剤や道具 <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（5件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">KINCHO園芸 オルトランDX粒剤</td><td>粒剤 200g（1kg もあり）。浸透移行性の殺虫剤</td><td>商品名に「殺虫剤 オルトランDX粒剤」「浸透移行性 アブラムシ コガネムシ幼虫」</td><td>200g 891円／1kg 1,211円</td><td>Amazon ほか</td><td>4.3（5,414件）</td></tr>
+<tr><td class="col-ctx-1">KINCHO園芸 MY PLANTS コバエを退治するミスト</td><td>スプレー 250ml</td><td>商品名に「不快害虫剤 MY PLANTS コバエを退治するミスト」「観葉植物 コバエ」</td><td>658円</td><td>Amazon ほか</td><td>4.1（484件）</td></tr>
+<tr><td class="col-ctx-1">KINCHO園芸 MY PLANTS 虫からやさしく守るミスト</td><td>スプレー 250ml</td><td>商品名に「虫からやさしく守るミスト」「観葉 コバエ」</td><td>795円</td><td>Amazon ほか</td><td>4.2（571件）</td></tr>
+<tr><td class="col-ctx-1">アースガーデン BotaNice 土からわいたコバエ退治 粘着タイプ</td><td>鉢に挿す粘着の捕獲器 4個入</td><td>商品名に「園芸用コバエ捕獲器」「土からわいたコバエ退治粘着タイプ」</td><td>682円</td><td>Amazon ほか</td><td>3.8（1,999件）</td></tr>
+<tr><td class="col-ctx-1">イカリ消毒 ムシクリン コバエ用スプレー</td><td>スプレー 280ml。天然成分と表示</td><td>商品名に「室内使用可能 天然成分 プランターや観葉植物の周りに」</td><td>557円</td><td>Amazon ほか</td><td>4.0（2,299件）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">Amazon で「観葉植物 コバエ 対策」をレビュー件数順に並べると、上位はスプレー（KINCHO・フマキラー・イカリ・アース）と、鉢に挿す粘着の捕獲器（アース）だった。</p>
+<div class="sub-table-label">使った人の満足点と不満点（21件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v10">声の種類</label><select id="flt-v10" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（21件）</option><option value="sat" data-label="満足点">満足点（8件）</option><option value="dis" data-label="不満点">不満点（13件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">オルトランDX</td><td><span class="badge badge-positive">満足点</span></td><td>観葉植物の土にわいた羽虫がいなくなった</td><td class="box-quote">「観葉植物の土に湧いた羽虫を一掃できました。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">オルトランDX</td><td><span class="badge badge-positive">満足点</span></td><td>小バエが減った</td><td class="box-quote">「導入前より明らかに小バエ被害減ったのでオススメです。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">オルトランDX</td><td><span class="badge badge-positive">満足点</span></td><td>カイガラムシを見なくなった</td><td class="box-quote">「カイガラムシを見ることはなくなりました。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">オルトランDX</td><td><span class="badge badge-positive">満足点</span></td><td>土にまくだけで使いやすい</td><td class="box-quote">「土にばら撒くだけなのでとても使いやすい」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">コバエを退治するミスト</td><td><span class="badge badge-positive">満足点</span></td><td>植物を枯らさずにコバエに使える</td><td class="box-quote">「観葉植物のコバエには、枯れずに使えて気に入ってます！」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">コバエを退治するミスト</td><td><span class="badge badge-positive">満足点</span></td><td>数回でいなくなり、花への影響もにおいも無い</td><td class="box-quote">「2、3回プッシュしたらいなくなり、花への影響は全くありませんでした。匂いも全く気になりませんでした。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">コバエを退治するミスト</td><td><span class="badge badge-positive">満足点</span></td><td>使うと発生しない</td><td class="box-quote">「有機用土の鉢からたまに発生するが これを使うと発生しない。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">粘着タイプ</td><td><span class="badge badge-positive">満足点</span></td><td>コバエが取れる</td><td class="box-quote">「コバエとれます。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">オルトランDX</td><td><span class="badge badge-negative">不満点</span></td><td>においが苦手</td><td class="box-quote">「独特な香りが苦手です。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">オルトランDX</td><td><span class="badge badge-negative">不満点</span></td><td>まいた直後は臭く、数日外に置く</td><td class="box-quote">「使いはじめは臭いので撒いたら数日間外に置いておくのがいいと思います。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">オルトランDX</td><td><span class="badge badge-negative">不満点</span></td><td>効き目が1か月で、まき直しを忘れる</td><td class="box-quote">「効果が1ヶ月なので追加まきするのをよく忘れます」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">コバエを退治するミスト</td><td><span class="badge badge-negative">不満点</span></td><td>1日たつとまた同じ量が飛ぶ</td><td class="box-quote">「１日あけてまた鉢植えを見ると同じような量の虫がまた飛び交っていました。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">コバエを退治するミスト</td><td><span class="badge badge-negative">不満点</span></td><td>一瞬消えるが、すぐ戻る</td><td class="box-quote">「使った瞬間は一瞬消えますが、またすぐに復活してきます。持続性はないです。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">コバエを退治するミスト</td><td><span class="badge badge-negative">不満点</span></td><td>しばらくすると元どおりに増えた</td><td class="box-quote">「ある時からどんどんどんどん増え始めていつもと同じ位飛び回るようになってしまった。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">粘着タイプ</td><td><span class="badge badge-negative">不満点</span></td><td>使ってもコバエが飛んでいる</td><td class="box-quote">「鉢植えの土の上を、憎っくきコバイがあいかわらずチラチラ飛んでます。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">粘着タイプ</td><td><span class="badge badge-negative">不満点</span></td><td>これだけでは効き目が小さい</td><td class="box-quote">「この商品を単品で使用しても効果は少ない。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">粘着タイプ</td><td><span class="badge badge-negative">不満点</span></td><td>4個で高く、倒れると土が付いて使えない</td><td class="box-quote">「4個でこの値段は高い。それに鉢の上で倒れたら土や砂利が付いて終わりです。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">粘着タイプ</td><td><span class="badge badge-negative">不満点</span></td><td>水やりで浮いた土が粘着面に付く</td><td class="box-quote">「鉢の地際に差した状態で水やりしたところ、ウォータースペースに浮いた用土が粘着面下部にたくさん貼り付いてしまいました。」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（観葉植物用の殺虫剤）</td><td><span class="badge badge-negative">不満点</span></td><td>土の表面にかけても効いていない</td><td class="box-quote">「観葉植物用の殺虫剤の土の表面にかけたりしていますが、あまり効いてないように感じます。」</td><td>Yahoo!知恵袋 q10329842330・2026/7/18</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（コバエスプレー・粘着グッズ）</td><td><span class="badge badge-negative">不満点</span></td><td>いろいろ試してもいなくならない</td><td class="box-quote">「色々対策(コバエスプレーやコバエをくっつけて取るグッズ…)していますがいなくなりません。」</td><td>Yahoo!知恵袋 q13300166613・2024/6/26</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（園芸用殺虫スプレー）</td><td><span class="badge badge-negative">不満点</span></td><td>ほとんど効かなかった（土の表面を覆って解決した人の書き込み）</td><td class="box-quote">「園芸用殺虫スプレーほぼ効きませんでした。」</td><td>Yahoo!知恵袋 q13228524898・2020/7/17</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 数百円で、今の鉢と土のまま始められる。すぐ効いたという声がある。レビュー件数が1,999〜5,414件の商品があり、店頭とネットで手に入れやすい。</p>
+<p><span class="badge badge-negative">弱い所</span> 虫が出てから使う物で、出なくなる状態が続かず、まき直し・吹き直しが要る。部屋の中で薬のにおいが気になる。粘着の捕獲器は「取れるが、いなくならない」。見込み客が求めているのは「虫がわく心配をせずに」育てることで、薬剤や道具は「わいた後に減らす」物なので、心配そのものを消す物としては受け取られていないと読める。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「虫がわいたら嫌なのでお守りがわりにオルトランDXを買おうと思う」（知恵袋 q12329423317）</li><li>「コバエが沸いてくるのが嫌で…。」（オルトランをまいた後に葉がねじれたという質問。葉のねじれが薬のせいかは分からない）</li><li>「ただ、コバエは住み着いて繁殖していそうでした。結局薬で撃退しました。」（花ごころの土のレビュー。どの薬かは書かれていない）</li><li>「全滅させるにはどうすればいいでしょうか？」</li><li>「虫が嫌なら土に拘るよりも殺虫剤を使った方が確実だと思います。」（知恵袋の回答者 q10280256410）</li></ul><h4>出典</h4><ul><li>オルトランDX：https://www.amazon.co.jp/dp/B004MK7RW8 ／「観葉」で絞ったレビュー https://www.amazon.co.jp/product-reviews/B004MK7RW8/?filterByKeyword=観葉</li><li>コバエを退治するミスト：https://www.amazon.co.jp/dp/B0CPLFMXTS ／レビュー https://www.amazon.co.jp/product-reviews/B0CPLFMXTS/</li><li>虫からやさしく守るミスト：https://www.amazon.co.jp/dp/B09P7ZLWLL</li><li>粘着タイプ：https://www.amazon.co.jp/dp/B07NR8K4ZL ／星1〜3 https://www.amazon.co.jp/product-reviews/B07NR8K4ZL/?filterByStar=critical</li><li>ムシクリン：https://www.amazon.co.jp/dp/B0CLXZ81PF</li><li>知恵袋：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10329842330 ／ https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13300166613 ／ https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13228524898</li></ul><h4>読めなかったページ</h4><ul><li>KINCHO「虫からやさしく守るミスト」、イカリ「ムシクリン」はレビューを読んでいない（表に価格と件数だけ）</li><li>オルトランDX は「観葉」で絞ったレビューだけを読んだ</li><li>Amazon の星の数：1件ずつの星は画面の作りの都合で取り出せなかった</li></ul></details>
+</div>
+<div class="option-card" id="opt-11" data-opt="11">
+<h3>11. 小さな植物を閉じた器で育てるもの（テラリウム・苔玉） <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="sub-table-label">商品ごとの提供内容・訴求・価格・売っている場所（5件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-p11">売っている場所</label><select id="flt-p11" data-filter-key="place" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（5件）</option><option value="amazon" data-label="Amazon">Amazon（4件）</option><option value="both" data-label="Amazon・楽天">Amazon・楽天（1件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1500px"><thead><tr><th class="col-ctx-1">商品</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr data-place="amazon"><td class="col-ctx-1">【苔庵介る】苔テラリウム 完成品 LEDライト蓋付ボトル 13cm</td><td>植栽済み。直径約13cm・高さ約14cm・約600g。苔6種類。コードレスのLEDライト内蔵コルク蓋。育て方ガイド・霧吹きつき。水やりは月1〜2回が目安</td><td>「コンセント不要のLEDライト付きで、昼も夜も苔の景色を楽しめます。」<br>「密閉に近いコルク蓋が湿度を保つため乾燥しにくく元気に育ちます。」</td><td>7,980円</td><td>Amazon</td><td>4.3（40件）</td></tr>
+<tr data-place="both"><td class="col-ctx-1">【苔庵介る】苔テラリウム 作成キット 直径10cm LEDライト付</td><td>自分で作るキット。LEDライト付き。ピンセット・霧吹きつき</td><td>「コンセント不要のLEDライト付きで明るい室内で育てられます。」<br>「2016年から10年・累計2,000名以上のワークショ（ップ）」</td><td>4,380円（楽天の同じ店の16cmキットは6,480円）</td><td>Amazon・楽天</td><td>Amazon 4.3（16件）／楽天 16cmキット 5.00（7件）</td></tr>
+<tr data-place="amazon"><td class="col-ctx-1">聖新陶芸 苔テラリウム 栽培キット M</td><td>約8.5×8.1×8.6cm。ガラス鉢・スナゴケ・黒砂・溶岩石・説明書</td><td>「砂を入れて、苔を敷いて、溶岩石をおくだけ あっという間に完成する苔テラリウムセット」</td><td>909円</td><td>Amazon</td><td>3.7（109件）</td></tr>
+<tr data-place="amazon"><td class="col-ctx-1">コウモリラン 苔玉（小さめ）</td><td>苔玉の直径 約8〜10cm、水を吸った状態で約400g。吊るすロープつき。育て方ガイドつき</td><td>「小さめなので飾りやすい！ どこに飾ってもおしゃれです」<br>「水苔が乾いて、全体的に軽くなったら、バケツや洗面器に水を張り、その中にドボンと浸してください。」</td><td>2,300円</td><td>Amazon</td><td>4.4（75件）</td></tr>
+<tr data-place="amazon"><td class="col-ctx-1">ダバリア苔玉仕立て</td><td>直径5cm程度。受け皿つき</td><td>「デスクに置くだけで涼しげです。」</td><td>1,890円</td><td>Amazon</td><td>3.8（40件）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">楽天で苔を売る店の商品説明に「※コケは採取や屋外飼育なので、アリ等の昆虫が紛れている事があります。ご了承下さい。」と書かれていた。苔テラリウムの完成品は、Amazon では5,000〜10,000円台が並んだ。苔玉は楽天で1,700〜4,000円台が並んだが、どれもレビューは数件だった。</p>
+<div class="sub-table-label">使った人の満足点と不満点（19件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v11">声の種類</label><select id="flt-v11" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（19件）</option><option value="sat" data-label="満足点">満足点（8件）</option><option value="dis" data-label="不満点">不満点（11件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">商品</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">苔庵介る 完成品 13cm</td><td><span class="badge badge-positive">満足点</span></td><td>2週間何もしなくても元気で、きれい</td><td class="box-quote">「苔というので水やりは欠かせないものと思いこんでましたが、確実に2週間は何もしなくても生き生きとしてます。とても綺麗で癒されます。」</td><td>Amazon 星5・2026/8/6</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">苔庵介る 完成品 13cm</td><td><span class="badge badge-positive">満足点</span></td><td>苔と石の配置に癒される</td><td class="box-quote">「素敵な苔と石の配置で、とても癒されます。」</td><td>Amazon 星5・2026/8/1</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">苔庵介る 作成キット 10cm</td><td><span class="badge badge-positive">満足点</span></td><td>道具が付いていて、すぐ始められる</td><td class="box-quote">「ピンセットと霧吹きも付属なのでこの製品だけですぐ始められます。」</td><td>Amazon 星5・2025/8/1</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">苔庵介る 作成キット 10cm</td><td><span class="badge badge-positive">満足点</span></td><td>保つのに手間が要らない</td><td class="box-quote">「維持は手間要らず。」</td><td>Amazon 星5・2025/9/4</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">聖新陶芸 栽培キット</td><td><span class="badge badge-positive">満足点</span></td><td>作るのが簡単で、水をやったらきれいになった</td><td class="box-quote">「土を入れて、苔を被せて、石を入れて、水をかけるだけ。」「届いてすぐに土が水に浸る程度水をやれば、綺麗になりました。」</td><td>Amazon 星5・2026/10/8</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">コウモリラン 苔玉</td><td><span class="badge badge-positive">満足点</span></td><td>半年たっても元気に育っている</td><td class="box-quote">「購入後、半年経過。とても元気に育ってくれてます。」</td><td>Amazon 星4・2026/4/10</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">コウモリラン 苔玉</td><td><span class="badge badge-positive">満足点</span></td><td>鉢の形や重さで迷っていた吊るす植物が決まった</td><td class="box-quote">「ハンギングを探す中でプランターの形状やその重さで決めきれずにいたところ、コレに辿り着いて即決で３つ購入しました。」</td><td>Amazon 星5・2026/8/8</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ダバリア苔玉</td><td><span class="badge badge-positive">満足点</span></td><td>3か月元気（毎日霧吹きしている）</td><td class="box-quote">「届いてから約3ヶ月になりますが元気な苔玉です‥！※毎日スプレーして給水させております」</td><td>Amazon 星4・2025/10/23</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">苔庵介る 完成品 13cm</td><td><span class="badge badge-negative">不満点</span></td><td>手入れしても茶色く枯れる物が出る</td><td class="box-quote">「届いた時がベストでした。しっかりメンテナンスしていましたが茶色く枯れる物も多く簡単ではないかもしれません。」</td><td>Amazon 星1〜3・2026/7/18</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">苔庵介る 作成キット 10cm</td><td><span class="badge badge-negative">不満点</span></td><td>LED の電池がすぐ弱る</td><td class="box-quote">「蓋のLED照明がボタン電池２個も使うのに、あっというまに暗くなります」</td><td>Amazon 星2・2026/11/2</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">苔庵介る 作成キット 10cm</td><td><span class="badge badge-negative">不満点</span></td><td>植え込みが難しく、育つか心配</td><td class="box-quote">「なかなか植え込むのが難しいです。これから育ってくれるのかが心配です。」</td><td>Amazon 星4・2026/9/16</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">聖新陶芸 栽培キット</td><td><span class="badge badge-negative">不満点</span></td><td>乾燥した苔が緑に戻らない</td><td class="box-quote">「乾燥させた苔（スナゴケ）がパッキングされ手元に届くまでの期間が長いと霧吹きしても緑の苔に復活することはありません。」</td><td>Amazon 星1・2025/1/23</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">聖新陶芸 栽培キット</td><td><span class="badge badge-negative">不満点</span></td><td>最初から黄色く、色が戻らない</td><td class="box-quote">「最初から黄色く一週間経っても、もう色が戻らないので駄目かなぁと」</td><td>Amazon 星3・2025/10/29</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ダバリア苔玉</td><td><span class="badge badge-negative">不満点</span></td><td>同じ物が100円ショップで売っている</td><td class="box-quote">「この商品、ダイソーに売ってます！」</td><td>Amazon 星1・2024/3/2</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（苔玉の盆栽アソート）</td><td><span class="badge badge-negative">不満点</span></td><td>袋から出したら苔にコバエがとまっていた</td><td class="box-quote">「袋から出した際苔の部分にコバエがとまっていたため急いで水に1日ほど漬けておきました。」</td><td>Yahoo!知恵袋 q14330361449・2026/8/7</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（苔玉）</td><td><span class="badge badge-negative">不満点</span></td><td>水に浸けたら小さい虫がたくさん出た</td><td class="box-quote">「水に浸けると、一ミリあるかないかくらいの小さい虫がたくさん出てきて、水の中を泳いだり水面を飛び跳ねたりしています。」</td><td>Yahoo!知恵袋 q1394052473</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（苔玉）</td><td><span class="badge badge-negative">不満点</span></td><td>小バエのような虫がたかる</td><td class="box-quote">「最近、苔玉に小バエのような小さい虫がたかるようになって困っています。」</td><td>Yahoo!知恵袋 q135890268</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（苔テラリウム）</td><td><span class="badge badge-negative">不満点</span></td><td>流木にカビがしつこく出る</td><td class="box-quote">「写真のようなカビが流木にしつこく出ます。」</td><td>Yahoo!知恵袋 q11332777881</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">商品名なし（苔テラリウム）</td><td><span class="badge badge-negative">不満点</span></td><td>放っておいたらカビと茶色い枯れが広がった</td><td class="box-quote">「去年作成したテラリウムを放置してしまい、 見たらカビのようなものと枯れたように茶色くなったところが広範囲でありました。」</td><td>Yahoo!知恵袋 q13300255143・2024/6/28</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> ふたのある器は湿り気を保つので、水やりの回数が月1〜2回で済む。直径5〜13cmと小さく、机・棚・吊るす場所に置ける。景色を作る見た目で「癒し」を感じさせている。LEDつきの物は暗い場所でも置ける。</p>
+<p><span class="badge badge-negative">弱い所</span> 苔そのものが屋外から来るので、虫が紛れることを売り手も認めている。知恵袋には苔玉に虫がわくかを尋ねる質問があり、虫が嫌な人には、土の鉢と同じ不安が残る。閉じた器は湿っているので、カビの困りごとが出る。苔の色が茶色・黄色に変わることで「枯れたのか」が気になり、届いた時の状態がそのあと続かない声がある。レビュー件数は最多でも109件で、声の数は選択肢1・3・5・7より少ない。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「自分だけの森をビン詰めに」（苔庵介る 作成キット 星5・2025/8/1 のレビューの見出し）</li><li>「苔玉に虫はわきますか？」（知恵袋 q1295280192）</li><li>「苔玉って虫でますか？ お花屋さんの苔玉を購入しようか悩んでるのですが、虫が苦手なので躊躇してい…」（知恵袋 q14244031874。第1章の下調べにもある声）</li><li>「手間要らず」「2週間は何もしなくても生き生き」「届いた時がベスト」「色が戻らない」</li><li>「ドボンと浸して」（売り手の言葉）</li><li>「水やりにコツがいりますが」（ダバリア苔玉のレビュー、Amazon 星5・2025/11/27）</li></ul><h4>出典</h4><ul><li>苔庵介る 完成品 13cm：https://www.amazon.co.jp/dp/B0DSHRDHG7 ／星1〜3 https://www.amazon.co.jp/product-reviews/B0DSHRDHG7/?filterByStar=critical</li><li>苔庵介る 作成キット 10cm：https://www.amazon.co.jp/dp/B0F44DZY9K ／楽天 16cm https://item.rakuten.co.jp/moss-scale/10005648/</li><li>聖新陶芸 栽培キット：https://www.amazon.co.jp/dp/B08V52X4RY</li><li>コウモリラン 苔玉：https://www.amazon.co.jp/dp/B0DD3X1J76</li><li>ダバリア苔玉：https://www.amazon.co.jp/dp/B0B585K84B</li><li>苔に虫が紛れるという商品説明：https://item.rakuten.co.jp/kokerium/10000238/</li><li>知恵袋：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/ の後ろに、各声に書いた質問番号を付けたもの</li></ul><h4>読めなかったページ</h4><ul><li>楽天：別のサイトからの読み込みが止められ、1ページずつ開いて読んだので、読んだのは3商品だけ。楽天の検索結果の一覧からは評価とレビュー件数を取り出せず、レビュー件数の多い順に並べる方法も確かめられなかった。charm の苔玉（730円〜、4.57・7件 https://item.rakuten.co.jp/chanet/65492/）は本文を読んでいない</li><li>知恵袋は検索結果の一覧に出た質問の冒頭だけを読み、質問のページは開いていない。q1394052473 は質問日が一覧で切れて読めなかった</li></ul></details>
+</div>
+<div class="option-card" id="opt-12" data-opt="12">
+<h3>12. 手入れ付きの観葉植物のレンタル <span class="badge badge-kind">違うカテゴリの商品やサービス</span></h3>
+<div class="sub-table-label">サービスごとの対象・提供内容・価格・頻度・訴求・売っている場所（5件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1700px"><thead><tr><th class="col-ctx-1">サービス</th><th>対象</th><th>提供内容</th><th>前に出している言葉（訴求）</th><th>価格（2026-12-03 確認）</th><th>頻度</th><th>売っている場所・エリア</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">GOOD GREEN</td><td>法人中心。トップに「オフィス・ご自宅に安らぎを」とある</td><td>マイグリーンプラン：水やりキットつき、水やりは借りた人。メンテナンスプラン：水やり・訪問の手入れ。植物の交換、枯れた時は回数の制限なく無料で交換。「虫が湧きにくい土に変更可」のオプション</td><td>「低価格・メンテナンス不要の観葉植物レンタル」<br>「グリーンの管理は全部お任せ」<br>「最低レンタル期間・金額無し」<br>「病害虫・トラブル時には早急に訪問」</td><td>1鉢あたり月990円（S）・2,178円（M・L）／メンテナンスプラン 月1,430円（S）・2,728円（M・L）。セットは年間契約で月5,500円〜33,000円</td><td>交換は3か月に1回。メンテナンスプランの水やりは月2回。メンテナンスプランは5鉢から</td><td>公式サイト。東京23区の多く・千葉・神奈川・埼玉の一部ほか</td></tr>
+<tr><td class="col-ctx-1">BOTANESS（LINE 公式アカウント）</td><td>書かれていない</td><td>シンプル・スタンダード：水やりは借りた人。おまかせ：月2回訪問、水やり・葉拭き・整枝・肥料・病害虫の予防処置・鉢周りの清掃をスタッフが行う。どのプランも交換と枯れ保証あり</td><td>おまかせプラン：「お客様には作業は一切発生いたしません」</td><td>月880円（中鉢）〜2,500円（大鉢）。シンプルは初回に設置費用が別</td><td>交換はシンプル6か月に1回・スタンダード3か月に1回／おまかせは月2回の訪問</td><td>LINE。エリアは書かれていない</td></tr>
+<tr><td class="col-ctx-1">LIVE（観葉植物のサブスクレンタル）</td><td>個人向け（ページの題が「【東京】観葉植物の個人向けサブスクサービス」）</td><td>設置場所の写真を送ると植物を選ぶ。配送・設置・交換・返却の運び出しは LIVE が行う。水やりと手入れは借りた人</td><td>「生活にあった観葉植物をサブスク」<br>「買うよりも安く育てられる」<br>「借りるから いざというときに安心」<br>「万が一枯れてしまっても、LIVEならサポートがあります」</td><td>スタートプラン 月3,980円（送料込み）。初月無料の期間限定の案内あり</td><td>交換の頻度は書かれていない</td><td>公式サイト・LINE。東京</td></tr>
+<tr><td class="col-ctx-1">CLAS</td><td>個人向け（家具・家電のレンタル）</td><td>今出ているのはフェイクグリーンだけで、本物の植物は無かった（中身は選択肢7の表）</td><td>「お手入れ不要」<br>「気に入ったら購入可能」</td><td>月495円〜2,800円</td><td>なし</td><td>公式サイト</td></tr>
+<tr><td class="col-ctx-1">深山グリーン（法人向け。比べるために載せた）</td><td>法人のみ</td><td>鉢の貸し出しと手入れ</td><td>なし</td><td>1鉢あたり月600円（S）〜3,500円（L・デザイン鉢）。最低の契約額あり。初期費用なし</td><td>書かれていない</td><td>東京</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">比較記事（観葉植物ジャーナル、2026年6月22日更新）では、個人向けの観葉植物のサブスクは「毎月1鉢が届く」形が中心（届いた鉢は自分の物になり、手入れも自分）で、借りる形は CLAS（大型の鉢）だけが挙げられていた。2025年10月に始まった「ノエルグリーン」は法人向けと発表されている。</p>
+<div class="sub-table-label">使った人の満足点と不満点（3件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v12">声の種類</label><select id="flt-v12" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（3件）</option><option value="sat" data-label="満足点">満足点（2件）</option><option value="dis" data-label="不満点">不満点（1件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">サービス</th><th>種類</th><th>何に満足・不満か</th><th>使った人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">深山グリーン（港区の会社）</td><td><span class="badge badge-positive">満足点</span></td><td>自分で管理していた時より植物がきれい</td><td class="box-quote">「大変助かっております。自分で管理していた時とは植物の綺麗さが違います。」</td><td>公式サイトの「お客様の声」を紹介した比較サイト・日付なし</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">深山グリーン（小平市の会社）</td><td><span class="badge badge-positive">満足点</span></td><td>数本だけのレンタルでも誠実に対応してもらえた</td><td class="box-quote">「数本のレンタルにも関わらず、誠実にご対応頂きましたことに感謝申し上げます。」</td><td>公式サイトの「お客様の声」を紹介した比較サイト・日付なし</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">深山グリーン</td><td><span class="badge badge-negative">不満点</span></td><td>植物の元気が無い時があった</td><td class="box-quote">「植物の元気がないときがあった」</td><td>比較サイトが紹介した声（元の出典は書かれていない）・日付なし</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">家庭でレンタルを使った人の声は、満足も不満も見つからなかった。上の3件は法人の声で、会社の公式サイトに載せた声と比較サイトの声である。</p>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 本物の植物を置けて、枯れたら交換してもらえる。「虫が湧きにくい土に変更可」「病害虫の予防処置」（GOOD GREEN・BOTANESS）があり、虫への手当てを会社がする形は、造花・苔のパネルにない良さ。おまかせの形なら、借りた人の作業は無い。</p>
+<p><span class="badge badge-negative">弱い所</span> エリアは東京とその周りが中心。手入れまで頼める形は、GOOD GREEN では5鉢からの契約で、家庭で1〜2鉢だけ置きたい人には合わない。水やりを自分でする安いプランでは、土の鉢が家にあることになり、虫がわく心配は残る（「虫が湧きにくい土」はオプション）。植物は会社の物で、自分で育てる・自分の物にするという気持ちは満たしにくく、やめると植物は手元に残らない。家庭で使った人の声が無いので、ここでの読み取りは各社の説明からのものである。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、使った人・迷っている人の言葉</h4><ul><li>「インスタとかで見る観葉植物いっぱいのオシャレなお部屋って虫出ないんですか？」（知恵袋 q14297124639 の質問の題）／回答「普通に虫はわきますよ。特に有機質の土で育てるとわきます」（本物の植物一般についての声）</li><li>「会社で観葉植物をレンタルしようという話になったのですが」（知恵袋 q13262667623。法人での利用）</li><li>「予防薬を土に入れてくれただけでなく、オリーブアナアキゾウムシの確認、その他害虫への対応方法、アフターケアについての案内をしてくださいました。」（アドグリーン。個人宅のオリーブの植え替えで、レンタルではなく手入れの出張への声なので、この選択肢の満足点には入れていない）</li><li>売り手の言葉としては「サブスク」「グリーンレンタル」「枯れ保証」「お任せ」「メンテナンス不要」が使われている</li></ul><h4>出典</h4><ul><li>GOOD GREEN：https://goodgreen.jp/</li><li>BOTANESS：https://page.line.me/678ndutf</li><li>LIVE：https://livesubsc.com/</li><li>CLAS：https://clas.style/search?q=観葉植物</li><li>深山グリーン（比較サイト）：https://greenrental-guide.com/miyama-green/</li><li>比較記事（観葉植物ジャーナル）：https://leaf.daigakuchem.com/53/</li><li>ノエルグリーンの発表：https://zaikei.co.jp/releases/3150079/</li><li>アドグリーン：https://www.ado-green.com/voice/</li></ul><h4>読めなかったページ</h4><ul><li>観葉植物のレンタルの、家庭で使った人の声：知恵袋・Web 検索・比較記事のどれにも見つからなかった。X や Instagram の書き込みは、ログインが要るため読んでいない</li><li>GOOD GREEN の運営会社名：公式サイトの本文に書かれておらず、確かめていない。BOTANESS の運営会社とエリアも、LINE のページに書かれていなかった</li><li>Web 検索のまとめにあった「家庭向けサービスで解約手続きが分かりにくいという声」「グリーンポケットで連絡がなかったという声」は、元のページを開いて確かめていないので、材料に入れていない</li></ul></details>
+</div>
+<div class="option-card" id="opt-13" data-opt="13">
+<h3>13. 今の植物を、自分で土を使わない素材に植え替える <span class="badge badge-kind">商品ではない解決方法</span></h3>
+<div class="sub-table-label">やり方</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">項目</th><th>中身</th><th>出どころ</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">植え替え方</td><td>鉢から植物を出し、根の土を水で落とし、傷んだ根を切る。鉢底にハイドロボールを1/3ほど入れ、植物を置いて周りを詰める。植え替え直後は日陰に置く</td><td>園芸の記事（yomuno・コメリ）</td></tr>
+<tr><td class="col-ctx-1">水やり</td><td>穴のない鉢・二槽式の鉢を使う人がいる。「ハイドロボールが乾いたら上からシャワーで流して水やりしています。（今のところ週一間隔位です）」</td><td>Yahoo!知恵袋 q10280256410</td></tr>
+<tr><td class="col-ctx-1">素材の別の選び方</td><td>赤玉土だけ、無機質の土（選択肢5の土）を使う人もいる</td><td>Yahoo!知恵袋 q10140677880、Amazon 赤玉土のレビュー</td></tr>
+<tr><td class="col-ctx-1">注意として書かれていること</td><td>受け皿にたまった水を捨てないと根腐れ。水耕に切り替えると、土で伸びた根が傷むことがある。ガラス容器では藻が出る。多肉植物・サボテンは向かない</td><td>園芸の記事（コメリ・マイナビ農業）</td></tr>
+</tbody></table></div></div></div>
+<div class="sub-table-label">使う材料の価格（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:800px"><thead><tr><th class="col-ctx-1">材料</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">三浦園芸 ハイドロコーン 中粒 2L</td><td>816円</td><td>Amazon</td><td>4.1（1,037件）</td></tr>
+<tr><td class="col-ctx-1">柴田園芸刃物 ハイドロボール 2L</td><td>405円</td><td>Amazon</td><td>4.0（266件）</td></tr>
+<tr><td class="col-ctx-1">刀川平和農園 赤玉土 小粒 14L</td><td>1,043円</td><td>Amazon</td><td>4.3（296件）</td></tr>
+<tr><td class="col-ctx-1">サンアンドホープ 赤玉土小粒 2L</td><td>307円</td><td>Amazon</td><td>4.2（122件）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">どのくらいの人が続けているかの数は見つからなかった。</p>
+<div class="sub-table-label">やった人の満足点と不満点（11件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v13">声の種類</label><select id="flt-v13" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（11件）</option><option value="sat" data-label="満足点">満足点（3件）</option><option value="dis" data-label="不満点">不満点（8件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">やり方（材料）</th><th>種類</th><th>何に満足・不満か</th><th>やった人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">ハイドロコーンへの植え替え</td><td><span class="badge badge-positive">満足点</span></td><td>土の代わりに使い、植物が元気に育っている</td><td class="box-quote">「観葉植物の鉢植えの植え替えに、土の代わりに購入しました。植物さんも元気に育ってます！」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">赤玉土への植え替え</td><td><span class="badge badge-positive">満足点</span></td><td>コバエを避けられ、水はけ・水持ちが良い</td><td class="box-quote">「観葉植物に使用。コバエが嫌なので、これにした。水捌け、水持ち共に良い感じ。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ハイドロボールへの植え替え</td><td><span class="badge badge-positive">満足点</span></td><td>室内で虫が来にくい</td><td class="box-quote">「ハイドロボールを使うと室内で虫が来にくい」</td><td>園芸の記事が紹介した個人のブログの体験（一次の書き手は確かめていない）</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ハイドロボールへの植え替え</td><td><span class="badge badge-negative">不満点</span></td><td>植え替えて4日でカビが生えた</td><td class="box-quote">「観葉植物に虫が湧くのが嫌でハイドロボールに植え替えたんですが、植え替え4日で根本部分にカビが生えました」</td><td>Yahoo!知恵袋 q10327155630・2026/4/12</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ハイドロボールへの植え替え</td><td><span class="badge badge-negative">不満点</span></td><td>土の時より育ちが遅い</td><td class="box-quote">「虫がわくのか嫌なのでハイドロボールで育てています。ですが、以前土で育てていた時より成長が遅い気がします。」</td><td>Yahoo!知恵袋 q10280256410・2023/5/20</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ハイドロ・無機質の土（回答者の経験）</td><td><span class="badge badge-negative">不満点</span></td><td>穴のない鉢で育てるのが難しく、育ちも遅い</td><td class="box-quote">「ハイドロは穴のない鉢を使うので育てるのは難しいです。」「無機質の土も…成長は遅くて悪いです。」</td><td>Yahoo!知恵袋 q10280256410（ベストアンサー・2023/5/21）</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ハイドロカルチャー</td><td><span class="badge badge-negative">不満点</span></td><td>カビにアルコールを吹いたら枯れてきた</td><td class="box-quote">「パキラを入れていたハイドロカルチャーにカビが生えたので全部出してアルコールを吹き…数日後から下の葉っぱからどんどん枯れて来てしまいました。」</td><td>Yahoo!知恵袋・2024/5/7</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ハイドロカルチャー</td><td><span class="badge badge-negative">不満点</span></td><td>虫が嫌で室内で育てていたら、根元にカビのようなもの</td><td class="box-quote">「虫がつくのが嫌なので室内で育てており」</td><td>Yahoo!知恵袋・2026/2/8</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">赤玉土への植え替え</td><td><span class="badge badge-negative">不満点</span></td><td>コバエがわき、1か月ほどで崩れ始める</td><td class="box-quote">「焼き固めているとのことですが普通にコバエが湧きます。」「1ヶ月ほど水やりをしていると普通に崩れ始めます。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ハイドロボール（やめた理由）</td><td><span class="badge badge-negative">不満点</span></td><td>大きく育ってほしくなり、土に替えた</td><td class="box-quote">「ハイドロボールで観葉植物を育てていますが、大きく成長して欲しくなり」</td><td>プロトリーフの Amazon レビュー 星5（プロトリーフへの評価）</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">ハイドロコーンの下準備</td><td><span class="badge badge-negative">不満点</span></td><td>最初に水洗いが要り、赤茶色の水が出る</td><td class="box-quote">「最初に水洗いする必要があります。排水は赤茶色です。」</td><td>Amazon 星は不明</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 材料は307円〜1,000円台で、今ある植物をそのまま使える。土の中の有機物をなくすので、虫の元を減らせると信じられている。</p>
+<p><span class="badge badge-negative">弱い所</span> 植え替えた後に、カビ・育ちの遅さ・枯れが出て「やはり土の方がいいのか」と迷う声がある。植え替え・根の土落とし・水洗いの手間があり、穴のない鉢の水の量の加減を自分で覚える必要がある。赤玉土でもコバエが出たという声があり、「土をやめれば虫はゼロ」とは言い切れない。満足点は3件しか取れておらず、満足して続けている人ほど書き込まないという偏りがありうる。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、やった人・迷っている人の言葉</h4><ul><li>「あまり虫が得意でないため、虫の発生源となりそうな有機物を鉢に入れておきたくありません。なので、無機物だけで栽培したい」（知恵袋 q10140677880）</li><li>「やはり土の方がいいんですかね？」（知恵袋 q10327155630）</li><li>「育てていると愛着が湧いてきて、なるべく長く育てたい」（知恵袋 q10280256410）</li><li>「虫が湧くのが嫌なら穴あり鉢の下半分を土、上半分をハイドロカルチャーにしたら小バエが入ってこないと知人から聞きました。」（知恵袋 q12317658832）</li><li>「ハイドロボールで長く育てるのは難しく短期的に楽しむ育て方だという情報を目にしました。」（知恵袋 q10280256410・2023/5/20）</li></ul><h4>出典</h4><ul><li>植え替え方：https://yomuno.jp/posts/45190 ／ https://www.komeri.com/contents/smt/gardenclub/indoor/017/</li><li>注意点：https://agri.mynavi.jp/2026_10_31_612029/</li><li>三浦園芸 ハイドロコーン：https://www.amazon.co.jp/dp/B00C0KG1OC ／「植え替え」で絞ったレビュー https://www.amazon.co.jp/product-reviews/B00C0KG1OC/?filterByKeyword=植え替え</li><li>柴田園芸刃物 ハイドロボール：https://www.amazon.co.jp/dp/B00TPP6FZA</li><li>刀川平和農園 赤玉土：https://www.amazon.co.jp/dp/B00BT5VRRA ／「コバエ」で絞ったレビュー https://www.amazon.co.jp/product-reviews/B00BT5VRRA/?filterByKeyword=コバエ</li><li>サンアンドホープ 赤玉土：https://www.amazon.co.jp/dp/B093BNH7J9</li><li>プロトリーフ：https://www.amazon.co.jp/dp/B07BG6VZPR</li><li>知恵袋：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10327155630 ／ https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10280256410 ／ https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10140677880</li></ul><h4>読めなかったページ</h4><ul><li>YouTube：検索結果に動画が出ず、動画の中身とコメントは取れなかった。Web 検索で見つかったのはメディア・園芸店の記事が中心で、個人ブログの体験談はほとんど取れなかった</li><li>どのくらいの人が続けているか（何割の人が続けているか）：数字の出典が見つからなかった</li></ul></details>
+</div>
+<div class="option-card" id="opt-14" data-opt="14">
+<h3>14. 土の表面を砂や石で覆う <span class="badge badge-kind">商品ではない解決方法</span></h3>
+<div class="sub-table-label">やり方</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1100px"><thead><tr><th class="col-ctx-1">項目</th><th>中身</th><th>出どころ</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">覆い方</td><td>今の土の上に、赤玉土・鹿沼土・軽石・化粧砂を数センチ敷く。「私は室内に置いている観葉植物の土の表面には鹿沼土小粒と軽石小粒を5：5でブレンドしたものを敷いています。」</td><td>Yahoo!知恵袋 q10329842330 ベストアンサー（2026/7/18）</td></tr>
+<tr><td class="col-ctx-1">サボテン用の土で覆う</td><td>「サボテン用の土を2〜3センチかけたら数日で居なくなりました。」</td><td>Yahoo!知恵袋 q13228524898 ベストアンサー（2020/7/17）</td></tr>
+<tr><td class="col-ctx-1">覆いと薬を組み合わせる</td><td>「表面に赤玉土や鹿沼土、軽石を数センチ敷きます。」「観葉植物用の殺虫剤を鉢裏、鉢受け更にも散布します。」</td><td>Yahoo!知恵袋 q10329842330 ベストアンサー</td></tr>
+<tr><td class="col-ctx-1">選択肢5の土を覆いに使う</td><td>「通常の観葉植物の土の上面に被せても使えます。」</td><td>ラテラの Amazon レビュー（星1〜3）</td></tr>
+</tbody></table></div></div></div>
+<div class="sub-table-label">使う材料の価格（4件）</div>
+<div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:800px"><thead><tr><th class="col-ctx-1">材料</th><th>価格（2026-12-03 確認）</th><th>売っている場所</th><th>評価（件数）</th></tr></thead><tbody>
+<tr><td class="col-ctx-1">雅堂 カビキックスストーン 中粒 800g（「最長2年のカビ予防&amp;虫除け」とうたう化粧石）</td><td>1,980円</td><td>Amazon</td><td>4.0（件数は読み取れなかった）</td></tr>
+<tr><td class="col-ctx-1">YOTSUBA＋ 寒水石 約5mm 400g</td><td>680円</td><td>Amazon</td><td>5.0（件数は読み取れなかった）</td></tr>
+<tr><td class="col-ctx-1">富士砂 小粒 0.7L</td><td>380円</td><td>Amazon</td><td>4.3（件数は読み取れなかった）</td></tr>
+<tr><td class="col-ctx-1">サンアンドホープ 赤玉土小粒 2L</td><td>307円</td><td>Amazon</td><td>4.2（122件）</td></tr>
+</tbody></table></div></div></div>
+<p class="fig-note">どのくらいの人が続けているかの数は見つからなかった。</p>
+<div class="sub-table-label">やった人の満足点と不満点（9件）</div><div class="table-container"><div class="table-toolbar"><div class="toolbar-left"><span class="filter-group"><label for="flt-v14">声の種類</label><select id="flt-v14" data-filter-key="kind" onchange="applyFilters(this)"><option value="" data-label="すべて">すべて（9件）</option><option value="sat" data-label="満足点">満足点（5件）</option><option value="dis" data-label="不満点">不満点（4件）</option></select></span></div><div class="toolbar-right"><button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+<table class="option-table" style="min-width:1300px"><thead><tr><th class="col-ctx-1">やり方（材料）</th><th>種類</th><th>何に満足・不満か</th><th>やった人の声（原文）</th><th>出どころ</th></tr></thead><tbody>
+<tr data-kind="sat"><td class="col-ctx-1">サボテン用の土で表面を覆う</td><td><span class="badge badge-positive">満足点</span></td><td>数日で虫がいなくなった</td><td class="box-quote">「サボテン用の土を2〜3センチかけたら数日で居なくなりました。」</td><td>Yahoo!知恵袋 q13228524898・2020/7/17</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">ラテラで表面を覆う</td><td><span class="badge badge-positive">満足点</span></td><td>上に被せても虫がわかず、見た目もきれい</td><td class="box-quote">「通常の観葉植物の土の上面に被せても使えます。虫も全く湧かず、清潔感が出て見た目が綺麗になります」</td><td>Amazon 星1〜3</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">カビキックスストーン</td><td><span class="badge badge-positive">満足点</span></td><td>白いカビに悩んでいたが表面は大丈夫そうで、見栄えも良い</td><td class="box-quote">「観葉植物の土に出てくる白いカビに悩まされてましたが、ひとまず表面は大丈夫なのかな。キレイな白い石で、見栄えも良くなりました。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">カビキックスストーン</td><td><span class="badge badge-positive">満足点</span></td><td>見た目がおしゃれになった</td><td class="box-quote">「わが家のガジュマルちゃんが一気にオシャレさんになりました」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="sat"><td class="col-ctx-1">カビキックスストーン</td><td><span class="badge badge-positive">満足点</span></td><td>防カビの用途があり、室内に置く安心感がある</td><td class="box-quote">「防カビ用途もあるみたいなので、室内で置いておく安心感もあり、購入して良かったです。」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">表面の土を変える</td><td><span class="badge badge-negative">不満点</span></td><td>表面を変えても効かず、土の総入れ替えを考える</td><td class="box-quote">「表面の土を変えたり…あまり効いてないように感じます。土を総入れ替えするしかないでしようか？」</td><td>Yahoo!知恵袋 q10329842330・2026/7/18</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">カビキックスストーン</td><td><span class="badge badge-negative">不満点</span></td><td>量の割に高い</td><td class="box-quote">「なんといっても高い！この量で約2000円」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">カビキックスストーン</td><td><span class="badge badge-negative">不満点</span></td><td>粒も量も思ったより小さい</td><td class="box-quote">「思ったより小粒でびっくりした量が少ないと思った」</td><td>Amazon 星は不明</td></tr>
+<tr data-kind="dis"><td class="col-ctx-1">カビキックスストーン</td><td><span class="badge badge-negative">不満点</span></td><td>もう少し量がほしい</td><td class="box-quote">「もう少し量が入ってたら嬉しいです。」</td><td>Amazon 星は不明</td></tr>
+</tbody></table></div></div></div>
+<div class="interpretation-comment"><p><span class="badge badge-caution">Claude が決めた・変えられます</span></p>
+<p><span class="badge badge-positive">強い所</span> 植え替えをせず、307円〜2,000円で今日できる。見た目がきれいになる、という満足もついてくる。「数日で居なくなりました」という声があり、知恵袋の回答者も勧めている（回答者の経験と考えで、効果を測ったものではない）。</p>
+<p><span class="badge badge-negative">弱い所</span> 表面だけなので、土の中から出る虫には効かないと感じる人がいて、最後は「土を総入れ替え」を考える。覆うと土の乾き具合が見えず、水やりの時が分からなくなるという心配が出る。化粧石は量の割に高いと感じられている。</p></div>
+<details class="source-box"><summary>見込み客の言葉・出典・読めなかったページを開く</summary><h4>満足とも不満とも言えない、やった人・迷っている人の言葉</h4><ul><li>「土の表面に赤玉土を敷く」というのを見ましたが、コバエが発生してから赤玉土を敷いても無意味でしょうか？（知恵袋 q13300166613）</li><li>「そうすると水遣りのタイミングがわからなくなりませんか？」（知恵袋 q1166130556）</li><li>「鉢の土の乾き具合はどの様に判断すれば良いのでしょうか」（知恵袋 q11231994876）</li><li>「観葉植物用の土にコバエ予防で赤玉土を敷いています。」（幹が白くなりカビかと心配する質問 q13228937028。覆いのせいかは分からない）</li><li>「観葉植物の土がカビっぽいと思って購入しました。」（カビキックスストーンのレビュー）</li><li>「（赤玉土や細かい化粧砂のようなものは取り除くのが大変なので×）」（知恵袋 q14241679509。屋外の鉢の話）</li></ul><h4>出典</h4><ul><li>カビキックスストーン：https://www.amazon.co.jp/dp/B07ZPHWMXX ／レビュー https://www.amazon.co.jp/product-reviews/B07ZPHWMXX/</li><li>YOTSUBA＋ 寒水石：https://www.amazon.co.jp/dp/B0HBQGG2BZ</li><li>富士砂：https://www.amazon.co.jp/dp/B0H4YCVB7G</li><li>サンアンドホープ 赤玉土：https://www.amazon.co.jp/dp/B093BNH7J9</li><li>ラテラ（星1〜3）：https://www.amazon.co.jp/product-reviews/B0BY9419VC/?filterByStar=critical</li><li>知恵袋：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q10329842330 ／ https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q13228524898 ／ https://detail.chiebukuro.yahoo.co.jp/qa/question_detail/q14241679509</li></ul><h4>読めなかったページ</h4><ul><li>Amazon の言葉での絞り込み：カビキックスストーンで「虫」で絞ると「一致するレビューはありません」と出たため、絞り込みなしの「参考になった順」で読んだ</li><li>化粧石の商品の、検索結果でのレビュー件数：画面から読み取れなかった</li><li>YouTube：検索結果に動画が出ず、動画の中身とコメントは取れなかった</li><li>どのくらいの人が続けているか：数字の出典が見つからなかった</li></ul></details>
+</div>
+  </section>
+
+  <section class="sec" id="sec-undecided">
+    <span class="section-label">UNDECIDED</span>
+    <h2>決めきれていないこと</h2>
+    <ul>
+      <li><strong>使った人の声が、実際の見込み客の声と同じか：</strong>集めた声は、商品やサービスを使った人のレビューと、Yahoo!知恵袋などに書き込んだ人の声です。まだ買っていない見込み客が同じように受け取るかは確かめていません。見込み客に直接聞く調べを行うと決めた時は、その結果で確かめます。</li>
+      <li><strong>声が3件以下の選択肢の、強い所・弱い所：</strong>選択肢4（セラミックや炭。声1件）・8（苔の壁のパネル。声3件）・12（レンタル。家庭で使った人の声0件）は、読み取りが主に売り手の説明によっています。使った後に枯れた・カビた・虫が出たが起きているかは分かっていません。</li>
+      <li><strong>Amazon と楽天の声の偏り：</strong>Amazon のレビューは1件ずつの星が取れず、絞り込みの先頭の数件ずつだけを読みました。楽天は1ページ目だけを読んだ商品があります。選択肢ごとの満足点・不満点の件数は、全レビューの割合を表すものではありません。取れなかったページは、選択肢ごとの「読めなかったページ」にあります。</li>
+    </ul>
+  </section>
+
+  <section class="sec application-section" id="usage">
+    <span class="section-label">APPLICATION</span>
+    <h2>活用先</h2>
+    <p>ここで集めた競合の仕組みと声は、3つの工程が受け取ります。公開後は、作った本人が見直すのにも使います。</p>
+    <div class="table-container"><div class="table-toolbar"><div class="toolbar-left"></div><div class="toolbar-right">
+<button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="8" height="8" rx="1"/><path d="M6 1h5a2 2 0 012 2v5"/></svg></button></div></div><div class="table-wrap"><div class="table-scroll">
+    <table class="option-table" style="min-width:900px"><thead><tr><th class="col-ctx-1">受け取る工程</th><th>受け取ってやること</th><th>この成果物のどこを使うか</th></tr></thead><tbody>
+    <tr><td class="col-ctx-1">商品開発編 第4章 見込み客をリサーチする</td><td>見込み客の欲求と条件についての仮説を、ネットの声と公開されている調査で確かめる</td><td>選択肢ごとの不満点と、強い所・弱い所</td></tr>
+    <tr><td class="col-ctx-1">商品開発編 第6章 ベネフィットと機能の洗い出し</td><td>見込み客の言葉でベネフィットを書く</td><td>使った人の声（原文）と、各選択肢の見込み客の言葉</td></tr>
+    <tr><td class="col-ctx-1">商品開発編 第7章 提供価値の定義</td><td>競合に勝てる価値を考える</td><td>選択肢ごとの強い所・弱い所と、商品ごとの提供内容・訴求</td></tr>
+    <tr><td class="col-ctx-1">公開後の見直し</td><td>調べた時点から変わった価格・訴求がないかを確かめ、読めなかった声を補う</td><td>価格を確かめた日（2026-12-03）が付いた表と、選択肢ごとの「読めなかったページ」</td></tr>
+    </tbody></table></div></div></div>
+  </section>
+
+  <section class="sec" id="sec-input">
+    <span class="section-label">INPUT DATA</span>
+    <h2>インプットデータ</h2>
+    <div class="input-grid">
+      <div class="input-card"><div class="input-title">第2章の成果物</div><div class="input-desc">調べる相手を決める元にしました。<ul class="input-list"><li><span class="input-dot"></span>商品開発編_第2章_競合の範囲_土を使わない植物.html（調べる範囲に入れた14の選択肢）</li></ul></div><span class="input-badge real">実測</span></div>
+      <div class="input-card"><div class="input-title">第1章の成果物と、下調べの材料</div><div class="input-desc">メイン顕在欲求と、下調べで集めた商品と声を材料にしました。<ul class="input-list"><li><span class="input-dot"></span>商品開発編_第1章_メイン顕在欲求_土を使わない植物.html</li><li><span class="input-dot"></span>第1章の下調べの材料（2026-12-02）</li></ul></div><span class="input-badge real">実測</span></div>
+      <div class="input-card"><div class="input-title">商品ページ・レビュー・書き込みの調査</div><div class="input-desc">2026年12月3日に、Amazon・楽天・Makuake の商品ページとレビュー、各社の公式サイト、海外の口コミサイト、Yahoo!知恵袋、園芸の記事を調べました。</div><span class="input-badge real">実測</span></div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="report-footer">
+  <div class="container">
+    <p>商品開発編 第3章｜競合調査 — 土を使わない植物</p>
+    <p>出力日: 2026-12-03</p>
+  </div>
+</footer>
+
+<details class="glossary-float">
+  <summary class="glossary-float__summary"><span class="glossary-float__label">定義集</span></summary>
+  <div class="glossary-float__body">
+    <h4>この成果物で使っている言葉</h4>
+    <div class="guide-box"><h4>ハイドロカルチャー</h4><p>土の代わりに、ハイドロボール・ゼオライト・砂利などの粒で植物を植える育て方です。</p></div>
+    <div class="guide-box"><h4>パフカル</h4><p>ミドリエの壁掛けの植物に使われている、土の代わりの素材です。</p></div>
+    <div class="guide-box"><h4>無機質の土</h4><p>鹿沼土・パーライト・赤玉土などの鉱物の粒を主にした土です。調べた室内用の土では、プロトリーフと杉山拓巳の用土が「無機質」と「虫」を並べてうたっています。</p></div>
+    <div class="guide-box"><h4>光触媒</h4><p>造花に付けて「消臭・抗菌」とうたう加工です。</p></div>
+    <div class="guide-box"><h4>プリザーブド（加工した苔）</h4><p>本物の苔を加工して、色を保ったものです。生きてはいないので、水やりは要りません。</p></div>
+    <div class="guide-box"><h4>テラリウム</h4><p>ガラスの器の中で、苔などの小さな植物を育てるものです。ふた付きの物は湿り気を保ちます。</p></div>
+  </div>
+</details>
+
+<script type="application/json" id="claude-data">{"章": "商品開発編 第3章", "成果物": "競合調査", "メイン顕在欲求": "虫がわく心配をせずに、部屋で植物を育てたい", "理論の版": "2026-12-01_1831", "調べた選択肢": [{"番号": 1, "名前": "壁に掛ける、土を使わない本物の植物", "区分": "同じカテゴリの商品", "商品": ["ミドリエデザイン 壁掛け FRAME スクエア 8色", "ミドリエデザイン 植栽お任せセット", "GREEN FRAME ミドリエデザイン（丸型）", "無印良品「壁にかけられる観葉植物」"], "満足点": 11, "不満点": 18}, {"番号": 2, "名前": "陶器の表面で育てる、土を使わない鉢", "区分": "同じカテゴリの商品", "商品": ["tevaplanter", "Tile"], "満足点": 5, "不満点": 17}, {"番号": 3, "名前": "ハイドロカルチャーで植えた観葉植物", "区分": "同じカテゴリの商品", "商品": ["東京寿園 観葉植物3点セット", "Bonds ガジュマル 黒砂利", "bloomee ガジュマル 3号", "東京寿園 サンスベリア 土を使わない", "タノシミドリ パキラ 水位計つき ピュアボウルLL 陶器鉢セット"], "満足点": 10, "不満点": 23}, {"番号": 4, "名前": "セラミックや炭で育てる、土を使わない植物", "区分": "同じカテゴリの商品", "商品": ["炭の樹（スミノキ）", "G-STICK 梛（ナギ）の木とガラス容器『玻璃 - HARI』"], "満足点": 1, "不満点": 0}, {"番号": 5, "名前": "虫の出にくい室内用の土", "区分": "違うカテゴリの商品やサービス", "商品": ["プロトリーフ 室内向け観葉・多肉の土", "花ごころ 三つ星 室内観葉植物の土", "ラテラ クリスタルグレイン 観葉植物の土", "杉山拓巳「プレミアム用土」"], "満足点": 11, "不満点": 14}, {"番号": 6, "名前": "LED付きの水耕栽培キット", "区分": "違うカテゴリの商品やサービス", "商品": ["iDOO 水耕栽培キット（12株）", "iDOO 水耕栽培キット（8株）", "EastForce スマート水耕栽培キット", "Garvee 水耕栽培キット IGS-20SE"], "満足点": 10, "不満点": 9}, {"番号": 7, "名前": "本物そっくりの造花（フェイクグリーン）", "区分": "違うカテゴリの商品やサービス", "商品": ["Alupssuc オリーブの木 150cm（光触媒とうたう）", "MedianField 光触媒 ミニ鉢植え 3個セット（モンステラ・アイビー・ポトス）", "BELICOO 吊り下げ 4個セット（グリーンネックレス・ユーカリ・ポトス・ボストンファーン）", "ビータ(Vita) ベンジャミン 160cm", "CLAS（家具・家電のレンタル）のフェイクグリーン"], "満足点": 10, "不満点": 13}, {"番号": 8, "名前": "苔の壁のパネル", "区分": "違うカテゴリの商品やサービス", "商品": ["イタリア製 モスウォール MW02", "天然 モスウォール 40×60cm", "MOSSWALLFRAME 40cm×40cm", "Mokof プリザーブドモスウォールアート 2枚組", "ベル・フルール グリーンウォール 300"], "満足点": 2, "不満点": 0}, {"番号": 9, "名前": "エアプランツ", "区分": "違うカテゴリの商品やサービス", "商品": ["エアープランツ ウスネオイデス ミニサイズ", "エアプランツ チランジア・ウスネオイデス（通常サイズ）", "エアプランツ Sサイズ 4種類 おまかせセット", "特大サイズのウスネオイデス 中葉"], "満足点": 7, "不満点": 10}, {"番号": 10, "名前": "虫よけ・虫取りの薬剤や道具", "区分": "違うカテゴリの商品やサービス", "商品": ["KINCHO園芸 オルトランDX粒剤", "KINCHO園芸 MY PLANTS コバエを退治するミスト", "KINCHO園芸 MY PLANTS 虫からやさしく守るミスト", "アースガーデン BotaNice 土からわいたコバエ退治 粘着タイプ", "イカリ消毒 ムシクリン コバエ用スプレー"], "満足点": 8, "不満点": 13}, {"番号": 11, "名前": "小さな植物を閉じた器で育てるもの（テラリウム・苔玉）", "区分": "違うカテゴリの商品やサービス", "商品": ["【苔庵介る】苔テラリウム 完成品 LEDライト蓋付ボトル 13cm", "【苔庵介る】苔テラリウム 作成キット 直径10cm LEDライト付", "聖新陶芸 苔テラリウム 栽培キット M", "コウモリラン 苔玉（小さめ）", "ダバリア苔玉仕立て"], "満足点": 8, "不満点": 11}, {"番号": 12, "名前": "手入れ付きの観葉植物のレンタル", "区分": "違うカテゴリの商品やサービス", "商品": ["GOOD GREEN", "BOTANESS（LINE 公式アカウント）", "LIVE（観葉植物のサブスクレンタル）", "CLAS", "深山グリーン（法人向け。比べるために載せた）"], "満足点": 2, "不満点": 1}, {"番号": 13, "名前": "今の植物を、自分で土を使わない素材に植え替える", "区分": "商品ではない解決方法", "商品": ["三浦園芸 ハイドロコーン 中粒 2L", "柴田園芸刃物 ハイドロボール 2L", "刀川平和農園 赤玉土 小粒 14L", "サンアンドホープ 赤玉土小粒 2L"], "満足点": 3, "不満点": 8}, {"番号": 14, "名前": "土の表面を砂や石で覆う", "区分": "商品ではない解決方法", "商品": ["雅堂 カビキックスストーン 中粒 800g（「最長2年のカビ予防&amp;虫除け」とうたう化粧石）", "YOTSUBA＋ 寒水石 約5mm 400g", "富士砂 小粒 0.7L", "サンアンドホープ 赤玉土小粒 2L"], "満足点": 5, "不満点": 4}], "見込み客に直接聞いていない": true, "Claudeが決めたこと": ["選択肢ごとの強い所・弱い所の読み取りと、見渡しの表のいちばん大きな弱い所（利用者が決める所を Claude に任されたため）", "届いた時の植物の状態の不満を、不満点に入れて「届いた時の状態」と書き分けた", "商品名の無い知恵袋の声のうち、その選択肢そのものへの不満がはっきりしたものを不満点に入れた", "知恵袋のハイドロカルチャーのカビの声3件（2026/4/12・2026/2/8・2024/5/7）は選択肢13 にだけ載せた", "知恵袋 q13228524898 の「園芸用殺虫スプレーほぼ効きませんでした」を選択肢10 の不満点に入れた", "アドグリーン（手入れの出張）の声は選択肢12 の満足点に入れず、見込み客の言葉に置いた", "Tile と tevaplanter の区別が書かれていない Trustpilot の声は「商品の区別なし」として選択肢2 に入れた"]}</script>
+<script>
+function toggleToc() {
+  var panel = document.getElementById('tocPanel');
+  var toggle = document.querySelector('.toc-toggle');
+  var isOpen = panel.classList.toggle('open');
+  toggle.style.display = isOpen ? 'none' : '';
+}
+
+function tocJump(e) {
+  e.preventDefault();
+  var href = e.currentTarget.getAttribute('href');
+  var target = document.querySelector(href);
+  if (target) {
+    /* リンク先がいま開いていないタブの中にある時は、そのタブを開いてから移動する（B-22） */
+    var pane = target.closest('.tab-pane');
+    if (pane && !pane.classList.contains('active')) {
+      var btn = document.querySelector('.tab-btn[data-tab="' + pane.id + '"]');
+      if (btn) { btn.click(); }
+    }
+    setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0);
+  }
+  document.getElementById('tocPanel').classList.remove('open');
+  document.querySelector('.toc-toggle').style.display = '';
+}
+
+(function() {
+  var groups = document.querySelectorAll('[id^="group-"]');
+  var cards = document.querySelectorAll('[id^="card-"]');
+  var allTargets = [];
+  groups.forEach(function(g) { allTargets.push(g); });
+  cards.forEach(function(c) { allTargets.push(c); });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var id = entry.target.id;
+      var tocEl = document.querySelector('.toc-item[href="#' + id + '"], summary[data-group="' + id + '"]');
+      if (tocEl) {
+        if (entry.isIntersecting) {
+          tocEl.classList.add('toc-active');
+        } else {
+          tocEl.classList.remove('toc-active');
+        }
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  allTargets.forEach(function(el) { observer.observe(el); });
+})();
+
+function copyTable(btn) {
+  var table = (btn.closest('.table-container') || btn.closest('.modal__panel')).querySelector('table');
+  var collapsed = Array.prototype.slice.call(table.querySelectorAll('.collapsed'));
+  collapsed.forEach(function(el) { el.classList.remove('collapsed'); });
+  var rows = [];
+  table.querySelectorAll('tr').forEach(function(tr) {
+    if (tr.classList.contains('filtered-out')) return;
+    var isHead = tr.closest('thead') !== null;
+    var cells = [];
+    tr.querySelectorAll('th, td').forEach(function(cell) {
+      var text = cell.innerText.replace(/\r\n?/g, '\n').trim();
+      if (isHead) text = text.replace(/\s*\n\s*/g, ' ');
+      cells.push({ tag: cell.tagName.toLowerCase(), text: text, span: cell.colSpan || 1 });
+    });
+    rows.push(cells);
+  });
+  collapsed.forEach(function(el) { el.classList.add('collapsed'); });
+
+  function tsvCell(t) {
+    return /[\t\n"]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  var tsv = rows.map(function(cells) {
+    var out = [];
+    cells.forEach(function(c) {
+      out.push(tsvCell(c.text));
+      for (var i = 1; i < c.span; i++) out.push('');
+    });
+    return out.join('\t');
+  }).join('\n');
+
+  function esc(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var html = '<table>' + rows.map(function(cells) {
+    return '<tr>' + cells.map(function(c) {
+      var span = c.span > 1 ? ' colspan="' + c.span + '"' : '';
+      return '<' + c.tag + span + '>' + esc(c.text).replace(/\n/g, '<br>') + '</' + c.tag + '>';
+    }).join('') + '</tr>';
+  }).join('') + '</table>';
+
+  function done() {
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  }
+  function plainOnly() { navigator.clipboard.writeText(tsv).then(done); }
+  if (window.ClipboardItem && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([tsv], { type: 'text/plain' }),
+      'text/html': new Blob([html], { type: 'text/html' })
+    })]).then(done, plainOnly);
+  } else {
+    plainOnly();
+  }
+}
+
+/* 横に送る表には is-scroll-x を付ける（コピーの印を重ねずに表の上の行へ置くため） */
+function markScrollX() {
+  document.querySelectorAll('.table-container').forEach(function (c) {
+    var s = c.querySelector('.table-scroll') || c.querySelector('.table-wrap');
+    c.classList.toggle('is-scroll-x', !!s && s.scrollWidth > s.clientWidth + 1);
+  });
+}
+document.addEventListener('DOMContentLoaded', markScrollX);
+window.addEventListener('resize', markScrollX);
+
+function applyFilters(el) {
+  var box = el.closest('.table-container') || el.closest('.modal__panel');
+  var rows = Array.prototype.slice.call(box.querySelector('table').querySelectorAll('tbody tr'));
+  var selects = Array.prototype.slice.call(box.querySelectorAll('.toolbar-left select[data-filter-key]'));
+  function hit(tr, skip) {
+    return selects.every(function(s) {
+      return s === skip || !s.value || tr.dataset[s.dataset.filterKey] === s.value;
+    });
+  }
+  rows.forEach(function(tr) { tr.classList.toggle('filtered-out', !hit(tr, null)); });
+  selects.forEach(function(s) {
+    Array.prototype.forEach.call(s.options, function(o) {
+      var n = rows.filter(function(tr) {
+        return hit(tr, s) && (!o.value || tr.dataset[s.dataset.filterKey] === o.value);
+      }).length;
+      var name = o.dataset.label || o.textContent.replace(/（\d+件）$/, '');
+      o.dataset.label = name;
+      o.textContent = name + '（' + n + '件）';
+    });
+  });
+}
+
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.glossary-float[open]').forEach(function (panel) {
+    if (!panel.contains(e.target)) panel.removeAttribute('open');
+  });
+});
+
+/* 画面に固定するボタンが本文の文字に重なる幅では、画面の端の縦の帯にする（0-4 見た目6） */
+function fitFloatButtons() {
+  var root = document.documentElement;
+  if (document.querySelector('details.glossary-float[open]')) return;
+  root.classList.remove('is-float-band-r', 'is-float-band-l');
+  var floats = Array.prototype.slice.call(document.querySelectorAll('.glossary-float, .modal-float'));
+  floats.forEach(function (f) { f.style.bottom = ''; });
+  var c = document.querySelector('.container');
+  if (!c) return;
+  var cr = c.getBoundingClientRect(), cs = getComputedStyle(c);
+  var textL = cr.left + parseFloat(cs.paddingLeft), textR = cr.right - parseFloat(cs.paddingRight);
+  var needR = floats.some(function (f) { return f.getBoundingClientRect().left < textR + 8; });
+  var t = document.querySelector('.toc-toggle');
+  var needL = !!t && getComputedStyle(t).position === 'fixed' && t.getBoundingClientRect().right > textL - 8;
+  root.classList.toggle('is-float-band-r', needR);
+  root.classList.toggle('is-float-band-l', needL);
+  if (needR) {
+    var y = window.innerWidth <= 640 ? 16 : 24;
+    floats.forEach(function (f) { f.style.bottom = y + 'px'; y += f.offsetHeight + 8; });
+  }
+}
+document.addEventListener('DOMContentLoaded', fitFloatButtons);
+window.addEventListener('load', fitFloatButtons);
+window.addEventListener('resize', fitFloatButtons);
+document.addEventListener('toggle', function (e) {
+  if (e.target.matches && e.target.matches('details.glossary-float')) fitFloatButtons();
+}, true);
+</script>
+</body>
+</html>

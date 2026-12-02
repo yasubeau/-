@@ -1,0 +1,40 @@
+{
+ "chapter_key": "商品開発_02",
+ "round": "全体の監査1回目(Step5.5以降を担当が実施)",
+ "step5_2": {
+  "judged": 25,
+  "合格": 19,
+  "要修正": 1,
+  "対象外": 5
+ },
+ "step5_3": {
+  "過剰": 2
+ },
+ "step5_5": {
+  "kept": 27,
+  "dropped": 0
+ },
+ "over_excess": {
+  "decision": "2件とも取り下げ(根拠あり)",
+  "basis": [
+   "第2章ナレッジ:下調べで集めた商品と声を選択肢を洗い出す材料にする",
+   "第2章ナレッジ:対象市場に固有の選択肢を漏れなく洗い出す",
+   "商品開発編 成果物の定義:なぜその結果になったか(根拠) 載せる"
+  ],
+  "caveat": "価格・評価・レビュー件数の数字そのものを載せる決まりは見つからない"
+ },
+ "step6": {
+  "failures": 0,
+  "warnings": 1,
+  "warning_decision": "SENTENCE_TOO_LONG は例の羅列で短くすると意味が落ちるため乖離に含めない"
+ },
+ "step6_b": {
+  "findings": 12,
+  "kept_after_verify": 12,
+  "dropped": 0,
+  "file": ".imt-meta/tmp/outputs/audit_kousei_mitame_c2k.json"
+ },
+ "step6_7": "利用者の指示で行わない",
+ "step1_5": "対象外",
+ "W033": "name_required=false のため機械ルール上は合格扱いだが、内容(迷った13・14を範囲から外す)がナレッジの既定と合わない。本体が直す予定"
+}

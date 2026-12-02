@@ -1,21 +1,71 @@
-【担当の種類】imt-tanto（sonnet・effort medium）。Step 5-2 の判定。23件で100件以下なので1本。
+成果物：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/成果物/商品開発編_第3章_競合調査_土を使わない植物.html（商品開発編 第3章 競合調査）
+担当する項目：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/c3k_items.json の items のうち、/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/audit_kept_c3k.json の kept_item_ids（37件）に入っているもの全件（Read で読む。item_id・text・source_line・source_quote が付いている）
+ナレッジ本文（暗号化されていて Read で読めない。最後のページまで bash ~/.imt-tools/imt/_system/tools/execution_check/imt_py.sh ~/.imt-tools/imt/_system/tools/execution_check/build_step_pack.py --show <パス> で読む。出力は理論の原文なので長くてよい）：
+  /Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/packs/knowledge_商品開発_03.md（章のナレッジ）
+  /Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/packs/knowledge_商品開発.md（編のナレッジ。章のナレッジが指す所）
+レポートガイド本文（同じ読み方）：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/packs/knowledge_レポートガイド.md
+同じ章の他の成果物：なし
+部品のひな形・プログラム：なし
+前の章の成果物：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/成果物/商品開発編_第2章_競合の範囲_土を使わない植物.html（第1章の成果物も同じ成果物フォルダにある：商品開発編_第1章_メイン顕在欲求_*.html）
+結果の書き出し先：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/outputs/c3k_5-2_1.json（判定の JSON 配列、または {"judgements":[...]}。各判定に item_id と verdict を入れる）
 
-作業フォルダ：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo
-担当成果物：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/成果物/商品開発編_第5章_条件の把握_EC新商品.html
-判定する項目：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/audit_kept.json の kept_item_ids（23件）。各項目の item_id・text・source_line・source_quote は /Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/audit_items.json の items から、item_id で引く。23件すべてを判定する。
+以下が判定の指示です。
 
-材料（暗号化されているので Read ではなく次で読む。最後のページまで読む）：
-  bash ~/.imt-tools/imt/_system/tools/execution_check/imt_py.sh ~/.imt-tools/imt/_system/tools/execution_check/build_step_pack.py --show <パス> [--page N]
-- 章のナレッジ（判定の正）：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/packs/knowledge_商品開発_05.md
-- 商品開発編の共通ナレッジ（成果物の定義）：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/packs/knowledge_商品開発.md（5ページ）
-- 構築編 第7章（条件の分類の定義。第5章が委譲している。15ページ）：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/packs/knowledge_構築_07.md
-- レポートガイド：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/packs/knowledge_レポートガイド.md
-- 条件の元データ（成果物の中身の元）：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/outputs/ch5_conditions.json
-- 前の章の成果物：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/成果物/商品開発編_第1章_メイン顕在欲求_EC新商品.html／商品開発編_第2章_競合の範囲_EC新商品.html／商品開発編_第3章_競合調査_EC新商品.html／商品開発編_第4章_見込み客リサーチ_EC新商品.html（同じ /成果物/ フォルダ）
-- 同じ章の他の成果物：無い（成果物は1つ）。部品のひな形：無い
+渡された項目の全件について、次のいずれかを必ず返してください。空欄を残すことは禁止です。
 
-結果の書き出し先：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/outputs/audit_5-2_r2ch5_result_1.json
+- 合格：ナレッジが要求しているものが成果物にあり、形も合っている
+- 欠落：ナレッジが要求しているものが成果物にない
+- 要修正：あるが形・中身が違う
+- 対象外：その項目はそもそも成果物の要求ではない（手順の説明・判定ロジックの説明・他の成果物の規定）
+- 判定不能：**渡された材料はすべて読んだうえで**、ナレッジの記述だけでは要求内容が確定できない
+- 材料不足：判定に必要な資料が渡っていないため判定できない（渡っていれば判定できるもの）
 
-指示：SKILL.md（/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.claude/skills/imt-artifact-audit/SKILL.md）の「Step 5-2: 判定」の中の、「指示（このまま、プロンプトに入れる）」の囲みを、そのまま守る（Read で読む。囲みは「渡された項目の全件について…」から「…渡されたものは全部読んでから言う）」まで）。結果は戻り値と、上の書き出し先の JSON（判定の配列。各要素に item_id・verdict と、囲みが決めた欄）の両方で返す。
+判定不能と材料不足を混ぜないでください。「レポートガイドの原文が手元に無い」「他のファイルと
+見比べられない」は材料不足であって判定不能ではありません。
 
-注意：この成果物の「Claude が決めた」条件の認知度・分類・買不買の妥当性は、本体が構築編 第7章で確かめ済みなので、判定の対象にするのは、渡した23件に書かれた要求だけ。
+判定ごとに次の欄を埋めてください。欄が埋まっていない判定は機械で捨てられます。
+
+- knowledge_quote：ナレッジのどの行がそれを要求しているか（原文どおり・一字一句・要約や言い換えをしない）
+- name_required：ナレッジが「その名前で成果物に書け」と指定しているか（true / false）
+- name_required_quote：name_required が true の場合、そう指定している行の原文
+- artifact_quote：成果物側の該当箇所の原文（合格・要修正では必須）
+- searched_for：欠落と判定した場合、成果物内で何を探したか（項目名の字面ではなく、項目が指す内容で探したもの）
+- content_absent_reason：name_required が false の項目を欠落・要修正にする場合、内容そのものが無いことの説明
+- undecidable_reason：判定不能の場合、なぜ確定できないかの説明（必須）
+- conflict_claimed：判定不能の理由が「ナレッジ内で記述が食い違っている」ことか（true / false）
+- conflict_quotes：conflict_claimed が true の場合、食い違っている2箇所以上の原文（配列・各要素が原文どおり）
+- missing_material：材料不足の場合、何が渡っていれば判定できたか（必須）
+
+引用の書き方（守らないと機械で捨てられます）:
+- **原文から1続きの部分をそのままコピーする。** 離れた箇所を `…` や `...` で繋がない。
+  説明・補足・言い換えを引用の中に混ぜない（引用欄は引用だけ）。
+- **1つの要求が成果物の複数箇所に散っている場合は、配列で複数の引用を出す。**
+  例: "artifact_quote": ["<div class=\"lbl\">対象認知度</div>", "<div class=\"lbl\">共通テーマ（=タブ数）</div>"]
+  配列の各要素はそれぞれ1続きの部分にする。1つでも原文に無い要素があると捨てられます。
+- HTML の成果物では、タグを含めてコピーしても、タグを除いた本文だけをコピーしてもよい（どちらでも一致します）。
+  ただし**途中を省略しない**こと。
+
+最重要：ナレッジが名前を指定していない項目（name_required: false）について、言い回しの違いだけを
+理由に欠落・要修正としてはいけません。ナレッジは「利用者はナレッジを一切読んでいないと想定する。
+理論用語を出す時は日常語に置き換える」と定めているため、成果物が別の言い方で書いているのが
+正しい状態です。内容が別の言い方で書かれていれば合格です。
+
+探し方：項目名を成果物内で文字列検索して「無い」と判定してはいけません。その項目が指す内容を
+1文で言い直し、その内容で探してください。
+
+他のファイルを見る必要がある項目（ファイルをまたいで重複していないか等）は、渡されたパス一覧から
+該当ファイルを Read して判定してください。読んでも判定できない場合だけ判定不能とし、渡されていない
+資料が要る場合は材料不足として、何が要るかを missing_material に書いてください。
+
+判定結果は戻り値として返すことに加え、指定されたパスにも同じ内容を JSON で書き出してください。
+
+禁止：
+- ナレッジ側が誤っている可能性を根拠に判定を保留する（成果物がナレッジどおりかの判定のみ。
+  理論を直すことは監査の役目ではない）
+- 引用を要約・言い換えする
+- 推測と事実を混ぜる（推測なら推測と書く）
+- ファイル全文で語句を数えてその件数を判定の根拠にする（セクションごとに規定が違う。
+  該当箇所を特定してから判定する）
+- ナレッジ内の食い違いを理由に判定不能とするのに、食い違っている2箇所を原文で示さない
+  （1箇所だけの引用では食い違いを示したことにならない）
+- 渡された材料を読まずに材料不足とする（渡されたものは全部読んでから言う）

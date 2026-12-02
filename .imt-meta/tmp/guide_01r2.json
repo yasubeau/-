@@ -1,0 +1,13 @@
+{
+  "artifact": "/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/成果物/商品開発編_第1章_メイン顕在欲求_通学かばん.html",
+  "guide": ".imt-meta/tmp/packs/knowledge_レポートガイド.md",
+  "passed": true,
+  "failures": [],
+  "warnings": [
+    {
+      "type": "SENTENCE_TOO_LONG",
+      "message": "80字を超える文が 6 件あります（最長 111 字）。A-0 記述の言葉づかい「同じ意味のまま短く書けるなら短くする」に照らして、短くしても意味が変わらないものが混じっていないかを読んで確かめてください（短くすると意味が落ちる記述は長さを問いません）。引用・目次・生の言葉の羅列は数えていません。例: 「重さと痛みの調査：https://resemom.jp/release/prtimes/20211027/76010.h…」",
+      "severity": "warn"
+    }
+  ]
+}

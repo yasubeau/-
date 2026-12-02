@@ -1,0 +1,19 @@
+{
+  "chapter_key": "商品開発_03",
+  "artifact": "成果物/商品開発編_第3章_競合調査_土を使わない植物.html",
+  "round": "全体の監査1回目（担当として。Step 8 の直しと Step 9.5 は本体）",
+  "step_1_5": "対象外（利用者の指示）",
+  "step_6_7": "行わない（利用者の指示）",
+  "candidates": {"audit_items": "audit_items_c3k（c3k_items.json）", "kept_after_5_1": 37},
+  "step_5_2": {"judged": 37, "合格": 26, "対象外": 11, "欠落": 0, "要修正": 0, "判定不能": 0, "材料不足": 0, "note": "完了した担当の申告は合格25・対象外12。機械検証後の数は合格26・対象外11（件数の食い違いは判定の種類の数え違い）。商品開発_03_1-010 は独立の表が無いが、満足点・不満点の件数と、選択肢をまたいで出る声（カビ・作り物感）の読み取りがあるため、合格のまま"},
+  "step_5_5": {"judged": 39, "kept": 39, "dropped": 0},
+  "step_5_3_over": [
+    {"id": "over-1", "judgement": "取り下げ（過剰ではない）", "basis": "商品開発編 成果物の定義（全章に共通）「利用者が読む成果物の決まり」の、主役を読むのに要る前提（判定の物差し）＝載せる、と、Claude が決めたことのうち利用者が変えられること＝載せる。届いた時の状態を不満点に入れる分け方は、Claude が決めた分け方で、読み取りの読み方に要る"},
+    {"id": "over-2", "judgement": "取り下げ（過剰ではない）", "basis": "レポートガイド A-I-4／B-21「最後の行は必ず『公開後の見直し』にする」。成果物の活用先の表に、その行がある。導入文はその表への前置きで、行の内容と重ならない"}
+  ],
+  "step_6": {"failures": ["DUPLICATE_TEXT", "TABLE_TOOLS_MISSING"], "warnings_judged": {"SENTENCE_TOO_LONG": "乖離に含めない", "REFERENCE_ONLY": "乖離（同上の4か所）", "PAREN_GLOSS": "乖離に含めない"}},
+  "step_6b": {"findings": 9, "removed_by_chapter_knowledge": 2, "file": ".imt-meta/tmp/outputs/audit_kousei_mitame_c3k.json"},
+  "step_7_fixes": ".imt-meta/tmp/outputs/c3k_fixes.json（a_fixes 7件）",
+  "unresolved": 0,
+  "runlog_check": "audit_runlog.py --check 終了コード0"
+}

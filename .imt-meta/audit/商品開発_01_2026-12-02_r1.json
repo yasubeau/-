@@ -1,0 +1,13 @@
+{
+  "chapter_key": "商品開発_01",
+  "artifact": "成果物/商品開発編_第1章_メイン顕在欲求_通学かばん.html",
+  "round": "全体の監査の1回目（Step 6-b の指摘を作った側が直したため、2回目はこの起動では行わない）",
+  "step5_5": {"kept": 67, "pass": 13, "out_of_scope": 50, "excess": 4, "dropped": 0},
+  "step7": {"a_fixes": 3, "b_deletions": 0, "notify": 0, "unresolved": 0, "excess_withdrawn": "4件（ナレッジに根拠あり）"},
+  "step8": "活用先の表に「公開後の見直し」の行を追加／声の表の「同上」4か所を商品名に書き直し／80字超の3文を分割（本体）",
+  "step6": {"check_report_guide": "passed true・failures 0・warnings 1（80字超の文6件。残りは定義集の羅列・URL行・条件Bの1文で、短くすると意味が落ちるため据え置き）"},
+  "step6b": {"errors": 0, "suggestions": 8, "taken": 3, "unverified": 5, "output": ".imt-meta/tmp/outputs/audit_kousei_mitame.json"},
+  "step6_7": "利用者の指示で日本語監査は行っていない",
+  "settled_gaps": 0,
+  "knowledge_vs_guide_conflicts": 0
+}

@@ -1,0 +1,34 @@
+{
+  "artifact": "/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/成果物/商品開発編_第3章_競合調査_土を使わない植物.html",
+  "guide": ".imt-meta/tmp/packs/knowledge_レポートガイド.md",
+  "passed": false,
+  "failures": [
+    {
+      "type": "DUPLICATE_TEXT",
+      "message": "同じ文が3回以上くり返されている箇所が 2 件あります（A-0 同一情報の重複禁止）。例: 「Claude が決めた・変えられます 実際の見込み客では未確認…」",
+      "severity": "fail"
+    },
+    {
+      "type": "TABLE_TOOLS_MISSING",
+      "message": "フィルター（`.filter-group`）が無い表が 2 件あります（B-13「値が複数のカテゴリに分かれる列にフィルターをつける」）。同じ値が繰り返し出る列があるのに、その値で行を絞れません",
+      "severity": "fail"
+    }
+  ],
+  "warnings": [
+    {
+      "type": "SENTENCE_TOO_LONG",
+      "message": "80字を超える文が 43 件あります（最長 217 字）。A-0 記述の言葉づかい「同じ意味のまま短く書けるなら短くする」に照らして、短くしても意味が変わらないものが混じっていないかを読んで確かめてください（短くすると意味が落ちる記述は長さを問いません）。引用・目次・生の言葉の羅列は数えていません。例: 「知恵袋：https://detail.chiebukuro.yahoo.co.jp/qa/question_detail…」",
+      "severity": "warn"
+    },
+    {
+      "type": "REFERENCE_ONLY",
+      "message": "参照のみの記述の疑いが 4 件あります（A-I-2 禁止パターン「参照のみの記述」）。例: 「The Gadgeteer の使用記事（同上）・2024/7/5」",
+      "severity": "warn"
+    },
+    {
+      "type": "PAREN_GLOSS",
+      "message": "見出しの括弧書きが用語の言い換え・説明になっている疑いが 1 件あります（言葉の説明は、定義集か前提に置く／A-I-3・A-II-1・B-20）。括弧の中身が出典・試験条件・件数・具体例・固有名・章名であれば、そのままで正しい用法です。読んで確かめてください。例:「満足とも不満とも言えない、使った人・迷っている人の言葉（Makuake の応援コメント。届く前の期待の言葉を含む）」",
+      "severity": "warn"
+    }
+  ]
+}

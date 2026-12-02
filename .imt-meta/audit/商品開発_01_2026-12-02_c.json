@@ -1,0 +1,11 @@
+{
+  "chapter_key": "商品開発_01",
+  "round": "変わった所だけを確かめる回（Step 9 (c)）",
+  "artifact": "成果物/商品開発編_第1章_メイン顕在欲求_通学かばん.html",
+  "step_c1": {"judged": 81, "kept": 81, "dropped": 0, "kept_by_verdict": {"合格": 17, "対象外": 64}, "redecided": ["商品開発_01_1-003（対象外）", "商品開発_01_1-007（合格）"]},
+  "step_c2_guide": {"passed": true, "failures": 0, "warnings": ["SENTENCE_TOO_LONG 6件（前の回と同じ、LF8・非LF8の羅列とURLを含む行。短くすると意味が落ちるため乖離に含めない）"]},
+  "step_6_7": "利用者の指示で行っていない（日本語監査は行っていません）",
+  "step_6b": "行っていない（変わった所だけを確かめる回）",
+  "fixes": {"a_fixes": 0, "b_deletions": 0, "notify": 0, "unresolved": 0},
+  "runlog_check": "機械照合はそろっています"
+}

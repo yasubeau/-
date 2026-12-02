@@ -1,0 +1,1474 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>メイン顕在欲求 — 通学かばん｜商品開発編 第1章</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* B-2 配色パレット */
+:root {
+  --bg: #fafaf8;
+  --surface: #ffffff;
+  --surface-alt: #f5f4f0;
+  --border: #e8e6e1;
+  --border-light: #f0eeea;
+  --text: #1a1a1a;
+  --text-secondary: #6b6860;
+  --text-muted: #9b978f;
+  --accent: #2563eb;
+  --accent-light: #eff4ff;
+  --accent-border: #c7d7fd;
+  --positive: #0c7a5c;
+  --positive-bg: #eef8f4;
+  --positive-border: #c4e8db;
+  --caution: #92400e;
+  --caution-bg: #fffbeb;
+  --caution-border: #fde68a;
+  --negative: #dc4a22;
+  --negative-bg: #fef2ee;
+  --negative-border: #fcd5c8;
+  --accent-purple: #6d28d9;
+  --accent-purple-bg: #ede9fe;
+  --accent-purple-border: #c4b5fd;
+  --emphasis-band: #4f46e5;
+  --step-1: #eef1f6;
+  --step-2: #d5dfef;
+  --step-3: #b3c6e6;
+  --step-4: #8aa8d8;
+  --step-5: #5f83c4;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.04);
+  --radius: 10px;
+  --radius-sm: 6px;
+}
+
+/* B-3 タイポグラフィ */
+:root {
+  --font-sans: 'Noto Sans JP', -apple-system, sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+h1, h2, h3, h4, th, .summary-card .label, .summary-card .sub { word-break: auto-phrase; }
+th, td, .summary-card { text-wrap: pretty; }
+
+/* B-1 ページ全体の骨格 */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.7;
+}
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.sec {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border-light);
+}
+.sec:last-child { border-bottom: none; }
+.sec h2 {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+.sec h3 {
+  font-size: 20px;
+  font-weight: 600;
+  border-left: 3px solid var(--accent);
+  padding-left: 12px;
+  margin: 48px 0 12px;
+}
+.sec h2 + h3 { margin-top: 24px; }
+.sec h3:first-child { margin-top: 0; }
+.section-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.report-footer {
+  background: var(--surface-alt);
+  border-top: 1px solid var(--border);
+  margin-top: 50px;
+  padding: 22px 0;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.8;
+  color: var(--text-muted);
+}
+.report-footer p { margin: 0; }
+
+/* B-1 ヒーローヘッダー */
+.hero {
+  background: linear-gradient(135deg, #f8f7f4 0%, #eef0f5 50%, #f0f4ff 100%);
+  border-bottom: 1px solid var(--border);
+  padding: 72px 0 56px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '01';
+  position: absolute;
+  right: -20px;
+  top: -30px;
+  font-family: var(--font-serif);
+  font-size: 220px;
+  font-weight: 600;
+  color: rgba(37,99,235,.05);
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+  position: relative;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--accent-light);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  padding: 5px 14px;
+  border-radius: 100px;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: 34px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 14px;
+}
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.hero-meta span::before { content: '— '; }
+
+/* A-I-3 見出し */
+.sec h4 {
+  font-size: 17px;
+  font-weight: 600;
+  margin: 40px 0 8px;
+}
+.sec h2 + h4, .sec h3 + h4 { margin-top: 24px; }
+.sec h4:first-child { margin-top: 0; }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px 28px; }
+.about-card > div { margin-bottom: 18px; }
+.about-card > div:last-child { margin-bottom: 0; }
+
+/* B-4 コンテンツ要素 */
+.section-desc {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  line-height: 1.7;
+}
+.guide-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 32px;
+}
+.guide-box h4 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.guide-box p { margin-bottom: 8px; }
+.guide-box p:last-child { margin-bottom: 0; }
+
+.prose {
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+.market-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 28px;
+}
+.market-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+
+.def-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 32px;
+}
+.def-card h4 { font-size: 14px; font-weight: 600; color: var(--accent); margin: 0 0 8px; }
+.def-card .def-body { font-size: 13px; line-height: 1.75; }
+
+/* B-5 テーブル */
+.table-container { margin-bottom: 24px; }
+.table-wrap {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+thead th {
+  background: var(--surface-alt);
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+tbody td {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border-light);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #fafaf6; }
+tbody td {
+  min-width: 140px;
+}
+tbody td.col-fixed-vocab {
+  white-space: nowrap;
+  text-align: center;
+}
+tbody td.col-longtext {
+  min-width: 260px;
+}
+.table-wrap-sub {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-sm);
+  margin-bottom: 12px;
+}
+.table-wrap-sub table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.sub-table-label { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin: 0 0 8px; }
+
+/* B-16 コンテナ内縦スクロール固定ヘッダー */
+.table-scroll {
+  overflow: auto;
+  max-height: 70vh;
+}
+thead th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+@media print {
+  .table-scroll { max-height: none; overflow: visible; }
+}
+
+/* B-14 スティッキー文脈列（左固定） */
+.table-scroll thead th.col-ctx-1,
+.table-scroll tbody td.col-ctx-1 {
+  position: sticky;
+  left: 0;
+  width: 70px;
+  min-width: 70px;
+  white-space: nowrap;
+}
+.table-scroll thead th.col-ctx-2,
+.table-scroll tbody td.col-ctx-2 {
+  position: sticky;
+  left: 70px;
+  min-width: 200px;
+}
+.table-scroll tbody td.col-ctx-1,
+.table-scroll tbody td.col-ctx-2 {
+  background: var(--surface);
+  z-index: 5;
+}
+.table-scroll thead th.col-ctx-1,
+.table-scroll thead th.col-ctx-2 {
+  background: var(--surface-alt);
+  z-index: 11;
+}
+/* 固定した範囲の右端を示す罫線は、最後の文脈列に付ける（1列固定の表は1列目、2列固定の表は2列目） */
+.tree-table thead th.col-ctx-1,
+.tree-table tbody td.col-ctx-1 { border-right: 1px solid var(--border); }
+.cand-table thead th.col-ctx-2,
+.cand-table tbody td.col-ctx-2 { border-right: 1px solid var(--border); }
+/* 表ごとの列幅 */
+.tree-table td.col-layer { min-width: 240px; }
+.cand-table td.col-want { min-width: 220px; }
+.cand-table td.col-from { min-width: 170px; }
+.cand-table td.col-voice { min-width: 300px; }
+
+/* A-III-1 テーブルの読み方ガイド */
+.read-guide {
+  display: grid;
+  grid-template-columns: fit-content(200px) 1fr;
+  gap: 8px 18px;
+  font-size: 13px;
+  margin: 16px 0 20px;
+}
+.read-guide dt {
+  font-weight: 600;
+  color: var(--text);
+}
+.read-guide dd {
+  margin: 0;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* B-6 ボックス */
+.confirmed-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.7;
+  margin: 24px 0;
+}
+.confirmed-box h4 { font-size: 13px; font-weight: 600; color: var(--accent); margin: 0 0 10px; }
+.confirmed-box ul { margin: 0; padding-left: 18px; }
+.confirmed-box li { margin-bottom: 4px; }
+.confirmed-box li:last-child { margin-bottom: 0; }
+
+.box-quote {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  font-size: 14px;
+  line-height: 1.8;
+  font-style: italic;
+  margin: 12px 0;
+}
+.box-quote cite {
+  display: block;
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+
+/* B-7 バッジ */
+.badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 10px; border-radius: 100px; white-space: nowrap; border: 1px solid; }
+.badge-positive { background: var(--positive-bg); color: var(--positive); border-color: var(--positive-border); }
+.badge-caution { background: var(--caution-bg); color: var(--caution); border-color: var(--caution-border); }
+.badge-negative { background: var(--negative-bg); color: var(--negative); border-color: var(--negative-border); }
+.badge-neutral { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.badge-kind { background: var(--surface); color: var(--text-secondary); border-color: var(--border); }
+.badge-lg { min-width: 76px; font-size: 14px; font-weight: 700; padding: 4px 14px; border-width: 2px; text-align: center; }
+
+/* B-9 サマリーグリッドカード */
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; text-align: center; }
+.summary-card .label { font-size: 12px; color: var(--text-secondary); margin-bottom: 6px; }
+.summary-card .value { font-family: var(--font-serif); font-size: 26px; font-weight: 600; color: var(--accent); }
+.summary-card .unit { font-size: 13px; color: var(--text-muted); margin-left: 4px; }
+.summary-card .sub { font-size: 12px; color: var(--text-secondary); margin-top: 4px; }
+.summary-card.status-positive .value { color: var(--positive); }
+.summary-card.status-caution .value { color: var(--caution); }
+.summary-card.status-muted .value { color: var(--text-muted); }
+
+/* B-10 テーブルコピーボタン */
+.table-container { position: relative; }
+.table-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+}
+.table-container:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 0;
+  z-index: 12;
+}
+.table-container:not(:has(.toolbar-left > *)) thead th:last-child { padding-right: 52px; }
+.table-container.is-scroll-x:not(:has(.toolbar-left > *)) > .table-toolbar {
+  position: static;
+  padding: 8px 0;
+  justify-content: flex-end;
+}
+.table-container.is-scroll-x thead th:last-child { padding-right: 16px; }
+.table-toolbar .toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.copy-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  color: var(--text-muted);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s;
+  padding: 0;
+}
+.copy-btn:hover {
+  background: #fff;
+  color: var(--text);
+}
+.copy-btn.copied {
+  background: var(--positive);
+  color: #fff;
+  border-color: var(--positive);
+}
+
+/* B-13 テーブルのフィルター機能 */
+.table-toolbar .toolbar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--text-secondary);
+}
+.filter-group label { font-weight: 600; }
+.filter-group select {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+}
+tbody tr.filtered-out { display: none; }
+
+/* B-1 インプットデータ */
+.input-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.input-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.input-card .input-title { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+.input-card .input-desc { font-size: 13px; color: var(--text-secondary); margin-bottom: 10px; }
+.input-card .input-badge { display: inline-block; font-size: 12px; font-weight: 600; padding: 3px 12px; border-radius: 100px; border: 1px solid; }
+.input-badge.real { background: var(--surface-alt); color: var(--text-secondary); border-color: var(--border); }
+.input-badge.mock { background: var(--surface); color: var(--text-secondary); border-color: var(--text-muted); border-style: dashed; }
+.input-list { list-style: none; padding: 0; margin: 6px 0 0; }
+.input-list li { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 4px; }
+.input-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
+
+/* B-17 フロート目次 */
+.is-float-band-l .container { padding-left: 36px; }
+.is-float-band-l .toc-toggle {
+  left: 0;
+  writing-mode: vertical-rl;
+  padding: 12px 6px;
+  border-left: none;
+  border-radius: 0 6px 6px 0;
+}
+.toc-toggle {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1000;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0,0,0,.08);
+  transition: all .15s;
+}
+.toc-toggle:hover {
+  background: #fff;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0,0,0,.12);
+}
+.toc-panel {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 1001;
+  width: 320px;
+  max-height: 80vh;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 24px rgba(0,0,0,.12);
+  overflow-y: auto;
+  display: none;
+}
+.toc-panel.open { display: block; }
+.toc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-light);
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+.toc-header-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+.toc-close {
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+}
+.toc-close:hover { background: var(--surface-alt); color: var(--text); }
+.toc-body { padding: 8px 0; }
+.toc-body details { border-bottom: 1px solid var(--border-light); }
+.toc-body details:last-child { border-bottom: none; }
+.toc-body summary {
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.toc-body summary::-webkit-details-marker { display: none; }
+.toc-body summary::before {
+  content: '\25B6';
+  font-size: 9px;
+  color: var(--text-muted);
+  transition: transform .15s;
+}
+.toc-body details[open] > summary::before { transform: rotate(90deg); }
+.toc-body summary:hover { background: var(--surface-alt); }
+.toc-body summary.toc-active { color: var(--accent); background: var(--accent-light); }
+.toc-item {
+  display: block;
+  padding: 6px 18px 6px 36px;
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-decoration: none;
+  line-height: 1.4;
+}
+.toc-item:hover { background: var(--surface-alt); color: var(--text); }
+.toc-item.toc-active { color: var(--accent); font-weight: 600; }
+.toc-item-id {
+  color: var(--accent);
+  font-weight: 600;
+  margin-right: 6px;
+}
+@media print { .toc-toggle, .toc-panel { display: none !important; } }
+
+/* B-20 定義集 サイドパネル */
+.glossary-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1000;
+}
+.glossary-float[open] {
+  z-index: 1100;
+}
+.glossary-float__summary {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--accent);
+  color: #fff;
+  padding: 12px 22px;
+  border-radius: 100px;
+  list-style: none;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.18);
+  user-select: none;
+  white-space: nowrap;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+.glossary-float__summary::-webkit-details-marker { display: none; }
+.glossary-float__summary::marker { display: none; }
+.glossary-float__summary:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.22);
+  transform: translateY(-1px);
+}
+.glossary-float__label { line-height: 1; }
+.glossary-float[open] .glossary-float__body {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(480px, calc(100vw - 32px));
+  height: 100vh;
+  overflow-y: auto;
+  background: #fff;
+  border-left: 1px solid var(--border);
+  padding: 32px 28px 28px;
+  box-shadow: -16px 0 32px rgba(0,0,0,0.18);
+  z-index: 1001;
+  animation: glossary-slide-in 0.22s ease-out;
+}
+@keyframes glossary-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+.glossary-float[open] .glossary-float__summary {
+  position: fixed;
+  bottom: 24px;
+  right: calc(min(480px, 100vw - 32px) + 16px);
+  z-index: 1002;
+  background: #fff;
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .glossary-float[open] .glossary-float__summary {
+    top: 0;
+    bottom: auto;
+    right: 0;
+    width: min(480px, calc(100vw - 32px));
+    border: none;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 15px 28px;
+  }
+  .glossary-float[open] .glossary-float__body { padding-top: 76px; }
+}
+.glossary-float[open] .glossary-float__label::after {
+  content: '  ✕';
+  margin-left: 4px;
+  font-weight: 400;
+  opacity: 0.7;
+}
+.glossary-float__body .guide-box { margin-bottom: 18px; }
+.glossary-float__body h4 { font-size: 14px; font-weight: 600; margin: 16px 0 8px; }
+.glossary-float__body table { font-size: 13px; width: 100%; border-collapse: collapse; }
+.glossary-float__body table th,
+.glossary-float__body table td { padding: 8px 10px; vertical-align: top; line-height: 1.6; }
+@media (max-width: 640px) {
+  .glossary-float { bottom: 16px; right: 16px; }
+}
+.is-float-band-r .container { padding-right: 36px; }
+.is-float-band-r .glossary-float:not([open]) { right: 0; writing-mode: vertical-rl; }
+.is-float-band-r .glossary-float:not([open]) .glossary-float__summary,
+.is-float-band-r .modal-float {
+  right: 0;
+  writing-mode: vertical-rl;
+  padding: 14px 6px;
+  border-radius: 8px 0 0 8px;
+}
+
+/* 図（この成果物で作った部品） */
+.fig {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 24px;
+}
+.fig-title { font-size: 14px; font-weight: 600; color: var(--accent); margin-bottom: 14px; }
+.chain-row {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.chain-step {
+  flex: 1 1 150px;
+  min-width: 150px;
+  max-width: 200px;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.chain-step-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+.chain-step-note { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }
+.chain-link {
+  display: flex;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+.chain-axis { font-size: 13px; color: var(--text-secondary); margin-top: 12px; }
+.grain-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.grain-cell {
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.grain-cell.grain-fit { background: var(--accent-light); border-color: var(--accent-border); }
+.grain-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.grain-body { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+.nest-outer {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 14px;
+  background: var(--surface-alt);
+}
+.nest-outer-label { font-size: 13px; font-weight: 600; margin-bottom: 10px; }
+.nest-inner-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.nest-inner {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+}
+.nest-inner.nest-strong { border-width: 2px; border-color: var(--accent-border); }
+.nest-inner-head { font-size: 13px; font-weight: 600; margin-bottom: 4px; }
+.nest-inner-body { font-size: 13px; color: var(--text-secondary); line-height: 1.6; }
+@media (max-width: 768px) {
+  .grain-row, .nest-inner-row { grid-template-columns: 1fr; }
+  .chain-row { flex-direction: column; }
+  .chain-link { justify-content: center; transform: rotate(90deg); }
+}
+
+/* B-1 レスポンシブ */
+@media (max-width: 768px) {
+  .container { padding: 0 16px; }
+  .sec { padding: 32px 0; }
+  .sec h2 { font-size: 22px; }
+  .sec h3 { font-size: 18px; }
+  .sec h4 { font-size: 16px; }
+  .hero { padding: 48px 0 36px; }
+  .hero h1 { font-size: 24px; }
+  .hero-inner { padding: 0 16px; }
+  .input-grid { grid-template-columns: 1fr; }
+}
+
+/* B-1 印刷用スタイル */
+@media print {
+  body { background: #fff; }
+  .hero { padding: 32px 0 24px; }
+  .hero::before { display: none; }
+  .glossary-float { display: none !important; }
+  .table-toolbar { display: none; }
+  .table-wrap { overflow: visible; box-shadow: none; }
+  thead { display: table-header-group; }
+  thead th { position: static; }
+  tbody td.col-ctx-1, tbody td.col-ctx-2, tbody td.col-ctx-3,
+  thead th.col-ctx-1, thead th.col-ctx-2, thead th.col-ctx-3 { position: static; }
+  tr { break-inside: avoid; }
+  .sec, .guide-box, .def-card, .market-card,
+  .interpretation-comment, .confirmed-box { break-inside: avoid; }
+  .sec { padding: 24px 0; }
+}
+
+a:not([class]) { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.card-fold { border-top: 1px solid var(--border-light); }
+.card-fold-summary {
+  padding: 12px 24px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+.card-fold-summary::-webkit-details-marker { display: none; }
+.card-fold-summary::before {
+  content: "▸";
+  font-size: 11px;
+  color: var(--text-muted);
+  transition: transform 0.15s ease;
+}
+.card-fold[open] > .card-fold-summary::before { transform: rotate(90deg); }
+.card-fold-summary:hover { background: var(--surface-alt); }
+.card-fold-count { font-size: 12px; font-weight: 400; color: var(--text-muted); }
+.card-fold-body { padding: 4px 24px 20px; border-top: 1px solid var(--border-light); }
+.card-fold-body .item-footer { padding-left: 0; padding-right: 0; background: transparent; }
+.card-fold-body .item-footer:first-child { border-top: none; }
+@media print {
+  .card-fold > .card-fold-body { display: block; }
+}
+</style>
+</head>
+<body>
+
+<button class="toc-toggle" onclick="toggleToc()">目次</button>
+<div class="toc-panel" id="tocPanel">
+  <div class="toc-header">
+    <span class="toc-header-title">目次</span>
+    <button class="toc-close" onclick="toggleToc()">&times;</button>
+  </div>
+  <div class="toc-body">
+    <details open>
+      <summary data-group="group-top">メイン顕在欲求 — 通学かばん</summary>
+      <a class="toc-item" href="#sec-summary" onclick="tocJump(event)">サマリー</a>
+      <a class="toc-item" href="#sec-about" onclick="tocJump(event)">この成果物について</a>
+      <a class="toc-item" href="#sec-background" onclick="tocJump(event)">背景にある考え方</a>
+      <a class="toc-item" href="#sec-main" onclick="tocJump(event)">メイン顕在欲求</a>
+      <a class="toc-item" href="#sec-evidence" onclick="tocJump(event)">この欲求が実在する根拠</a>
+      <a class="toc-item" href="#sec-policy" onclick="tocJump(event)">利用者の決めごと</a>
+      <a class="toc-item" href="#sec-undecided" onclick="tocJump(event)">決めきれていないこと</a>
+      <a class="toc-item" href="#usage" onclick="tocJump(event)">活用先</a>
+      <a class="toc-item" href="#sec-input" onclick="tocJump(event)">インプットデータ</a>
+    </details>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="pill">商品開発編 第1章</div>
+    <h1>メイン顕在欲求 — 通学かばん</h1>
+    <div class="hero-meta">
+      <span>出力日: 2026-12-02</span>
+      <span>モデル: claude-opus-5-5</span>
+      <span>実行環境: SI v2026-12-01_1831</span>
+    </div>
+  </div>
+</div>
+
+<div class="container" id="group-top">
+
+  <section class="sec" id="sec-summary">
+    <span class="section-label">SUMMARY</span>
+    <h2>サマリー</h2>
+
+    <div class="summary-grid">
+      <div class="summary-card status-positive">
+        <div class="label">2つの条件</div>
+        <div class="value">2<span class="unit">/2</span></div>
+        <div class="sub">欲求として成立しているか・人が分かれる大きさか</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">裏付けにした使った人の声</div>
+        <div class="value">7<span class="unit">件</span></div>
+        <div class="sub">楽天のレビュー（星2〜3）</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">裏付けにした公開調査</div>
+        <div class="value">3<span class="unit">件</span></div>
+        <div class="sub">荷物の重さと痛み・買った金額・値段の受け取り方</div>
+      </div>
+      <div class="summary-card">
+        <div class="label">背後の潜在欲求</div>
+        <div class="value">4<span class="unit">件</span></div>
+        <div class="sub">LF8（本能に根ざした8つ）が1件・非LF8が3件</div>
+      </div>
+    </div>
+
+    <p class="prose">これから作る商品が応える欲求を、利用者が1つに決めました。見込み客は、小学生の子を持つ親です。今の通学かばんには、従来のランドセルは重くて子どもが肩や背中の痛みを訴え、軽い物に替えると早く壊れる、という声が出ています。どれも使った人の声と公開されている調査から取ったもので、実際の見込み客にはまだ確かめていません。</p>
+
+    <div class="confirmed-box">
+      <h4>ここで確定したこと</h4>
+      <ul>
+        <li>メイン顕在欲求を「子どもに、重い荷物で肩や背中を痛めないで、6年間通学させたい」に決めた（利用者が選んだ）</li>
+        <li>この欲求は、欲求として成立しているか（条件A）と、持つ人と持たない人が分かれる大きさか（条件B）の両方を満たしている</li>
+        <li>背後の潜在欲求は4つで、中心は影響力の強いLF8の「愛する人を気にかけ、守りたい」である</li>
+        <li>利用者の決めごと3つ（仕様は自分で決めて作る・高単価・語れる中身）を、第8章で要件にするために記録した</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-about">
+    <span class="section-label">ABOUT</span>
+    <h2>この成果物について</h2>
+    <div class="about-card">
+      <div>
+        <h4>この成果物は何の文書か</h4>
+        <p>これから作る商品が、どの欲求に応えるものなのかを1つに決めた文書です。</p>
+        <p>商品開発編の出発点にあたる文書なので、前の章はありません。第2章では、ここで決めた欲求を基準にして、その欲求を満たす選択肢（競合）の範囲を決めます。そのあとの第3章〜第8章（競合調査・見込み客リサーチ・ベネフィットと機能の洗い出し・提供価値の定義・商品要件の定義）も、すべてこの欲求が土台になります。ここが変わると、後の章はすべてやり直しになります。</p>
+      </div>
+      <div>
+        <h4>欲求は作れないので、使った人の声から見つける</h4>
+        <p>欲求は人の中に元からあるもので、売り手が作り出すことはできません。できるのは見つけることだけです。今回は、入る分野を決めずに、今ある商品を使った人の不満の声から欲求の候補を集めました。その中から利用者が選んだ欲求を、2つの条件で確かめています。</p>
+        <p>ほかの商品と違う、この商品だけの良さは、この章では決めません。欲求を決めたあと、第2章〜第7章で競合を比べて探します。</p>
+      </div>
+      <div>
+        <h4>声はネットから取り、実際の見込み客には確かめていない</h4>
+        <p>商品開発編を始める時に、利用者は、見込み客に直接聞く調べを行わずに進める方を選びました。そのため、この成果物で裏付けに使った声は、楽天のレビューと、公開されている調査だけです。実際の見込み客に聞いて確かめていない所には、<span class="badge badge-kind">実際の見込み客では未確認</span> の印を付けています。</p>
+        <p>また、利用者が決める所の一部を Claude に任せています。Claude が決めた所には <span class="badge badge-kind">Claude が決めた・変えられます</span> の印を付けています。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-background">
+    <h2>背景にある考え方</h2>
+
+    <h3>顕在欲求と潜在欲求</h3>
+    <p>人の欲求には2つの層があります。潜在欲求は、本人が自覚していない根っこの欲求です。顕在欲求は、本人が自覚していて、言葉にできる欲求です。商品開発の土台に置くのは顕在欲求のほうで、潜在欲求はその背後にあるものとして併記します。背後の潜在欲求が分かっていると、後の章で、その欲求にどれだけ深く届く商品かを見分けられます。</p>
+
+    <h3>欲求が土台に使えるかを見る2つの条件</h3>
+    <p>選んだ言い方が、本当に顕在欲求として使えるかを、2つの条件で確かめます。</p>
+    <p>条件Aは、欲求として成立しているかです。3つを全部満たす必要があります。1つめは、主語が見込み客であること（「このかばんは軽い」は商品側の話で、欲求ではありません）。2つめは「〜したい」の形で言えること（「かばんが重い」は状態の説明で、欲求ではありません）。3つめは、やり方を指定していないこと（「軽いランドセルが欲しい」はやり方の指定です）。ただし、自社が応えられる範囲を示す語（「通学させたい」など）は入れてかまいません。これがないと範囲が広がりすぎて使えなくなります。</p>
+    <p>条件Bは、その欲求を持つ人と持たない人がはっきり分かれる大きさかです。粗すぎても細かすぎても使えません。</p>
+
+    <div class="fig">
+      <div class="fig-title">条件B：欲求の大きさの見方</div>
+      <div class="grain-row">
+        <div class="grain-cell">
+          <div class="grain-head">粗すぎる</div>
+          <div class="grain-body">例：子どもを健やかに育てたい。ほぼすべての親が持っていて、持たない人がいない</div>
+        </div>
+        <div class="grain-cell grain-fit">
+          <div class="grain-head">ちょうどよい</div>
+          <div class="grain-body">例：子どもに、重い荷物で肩や背中を痛めないで、6年間通学させたい。小学生の子を持ち、荷物の重さを気にする親が持つ</div>
+        </div>
+        <div class="grain-cell">
+          <div class="grain-head">細かすぎる</div>
+          <div class="grain-body">例：雨の月曜日に、体操着も持って行く日だけ肩を痛めないようにしたい。場面が限られていて、当てはまる人が限られる</div>
+        </div>
+      </div>
+      <p class="chain-axis">上の図では、左へ行くほど当てはまる人が増え、右へ行くほど減ります。真ん中の幅がどこまでかは、見込み客が友人に「実は○○したいんだよね」と言った時に、会話として成り立つかで見ます。抽象的すぎて会話にならなければ粗すぎ、「え、そこ？」となれば細かすぎです。</p>
+    </div>
+
+    <h3>潜在欲求の内訳</h3>
+    <p>潜在欲求は2つの群に分かれます。LF8は人間の本能に根ざした8つで、非LF8より人を動かす力が強く働きます。非LF8は19あり、LF8ほどではないものの、人を動かす動機です。背後の潜在欲求としてLF8につながっている欲求ほど、後の章で作るベネフィットの訴求力が高くなります。</p>
+
+    <div class="fig">
+      <div class="fig-title">LF8と非LF8の分かれ方</div>
+      <div class="nest-outer">
+        <div class="nest-outer-label">潜在欲求（本人が自覚していない根っこの欲求）</div>
+        <div class="nest-inner-row">
+          <div class="nest-inner nest-strong">
+            <div class="nest-inner-head">LF8（8つ）</div>
+            <div class="nest-inner-body">生き残り、人生を楽しみ、長生きしたい／食べ物、飲み物を味わいたい／恐怖、痛み、危険を免れたい／性的に交わりたい／快適に暮らしたい／他者に勝り、世の中に後れを取りたくない／愛する人を気にかけ、守りたい／社会的に認められたい</div>
+          </div>
+          <div class="nest-inner">
+            <div class="nest-inner-head">非LF8（19）</div>
+            <div class="nest-inner-body">情報が欲しい／好奇心を満たしたい／身体や環境を清潔にしたい／能率よくありたい／便利であってほしい／信頼性・質の良さが欲しい／美しさと流行を表現したい／節約し、利益を上げたい／掘り出し物を見つけたい／所属・帰属したい／自己表現・独自性を発揮したい／自尊心を満たしたい／達成感を感じたい／権力・支配欲を満たしたい／注目・称賛されたい／自由・独立を求めたい／新しさ・刺激が欲しい／安定・安心が欲しい／罪悪感を避けたい</div>
+          </div>
+        </div>
+      </div>
+      <p class="chain-axis">上の図では、枠が太いほうがLF8です。2つの群に重なりはなく、どちらかに入ります。</p>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-main">
+    <h2>メイン顕在欲求</h2>
+    <p class="section-desc">使った人の声から集めた候補の中から、利用者が1件を選びました。判定の物差しは「背景にある考え方」の条件Aと条件Bです。見込み客は、欲求を持つ本人である親で、かばんを使う子どもではありません。</p>
+
+    <div class="market-card">
+      <h4>子どもに、重い荷物で肩や背中を痛めないで、6年間通学させたい</h4>
+      <p style="font-size:14px;color:var(--text-secondary);">利用者が選びました。 <span class="badge badge-kind">実際の見込み客では未確認</span></p>
+      <ul style="margin:12px 0 0;padding-left:20px;font-size:14px;line-height:1.85;">
+        <li>条件A・主語が見込み客か：<span class="badge badge-positive">○</span> そう願っているのは小学生の子を持つ親で、かばんの性能の話ではない</li>
+        <li>条件A・「〜したい」で言えるか：<span class="badge badge-positive">○</span> 「通学させたい」で成立している</li>
+        <li>条件A・やり方を指定していないか：<span class="badge badge-positive">○</span> ランドセル・リュック・軽い素材といったやり方は入っていない。「通学させたい」は自社が応える範囲を示す語なので含めてよい</li>
+        <li>条件B・人が分かれる大きさか：<span class="badge badge-positive">○</span> 小学生か入学前の子がいて、通学の荷物の重さや、かばんが6年もつかを気にする親は持ち、小学生の子がいない人や、荷物の重さを気にしていない親は持たない。友人に「子どもが毎朝、荷物が重くて肩が痛いって言うんだよね。6年間、体を痛めずに通わせたいんだけど」と言って会話が成り立つ</li>
+      </ul>
+    </div>
+
+    <h3>背後の潜在欲求</h3>
+
+    <div class="sub-table-label">LF8（影響力の強い8つから）</div>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap-sub">
+        <table>
+          <thead>
+            <tr><th>潜在欲求</th><th>メイン顕在欲求とのつながり</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>愛する人を気にかけ、守りたい</td><td>まだ体の小さい我が子の肩や背中を、毎日の重い荷物から守りたい</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sub-table-label">非LF8（19の二次的欲求から）</div>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap-sub">
+        <table>
+          <thead>
+            <tr><th>潜在欲求</th><th>メイン顕在欲求とのつながり</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>信頼性・質の良さが欲しい</td><td>6年間、壊れたり型崩れしたりせずに使い続けられるかばんを持たせたい</td></tr>
+            <tr><td>節約し、利益を上げたい</td><td>途中で壊れて買い替える出費を避けたい</td></tr>
+            <tr><td>安定・安心が欲しい</td><td>毎朝、子どもの肩や背中のことを心配せずに送り出したい</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-evidence">
+    <h2>この欲求が実在する根拠</h2>
+    <p class="section-desc">この欲求が、今の商品では満たしきれていないことを、使った人の声と公開されている調査で確かめました。声は楽天のレビューの星2〜3から取りました。<span class="badge badge-kind">実際の見込み客では未確認</span></p>
+
+    <h3>使った人の声</h3>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th style="width:44%">声（抜粋）</th><th>星</th><th>どの商品への声か</th><th>読み取れること</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>「細身の男の子ですが、背カンの部分の金具が痛いそうです。二日目の本4冊（教科書2冊、ノート2冊）の重さで痛い」</td><td>2</td><td>ランドセル（27,500円）</td><td>従来の型は、入学してすぐから重さと金具で痛む</td></tr>
+            <tr><td>「ランドセルが重くて背中が痛いと言う息子に購入し、軽くなったと喜んでいました。しかし購入して１ヶ月程で…ファスナーの取っ手？がスポッと抜けて」</td><td>2</td><td>軽いランドセル型のリュック（5,780円〜）</td><td>軽い物に替えると、早く壊れる</td></tr>
+            <tr><td>「ランドセルが重く…今まではランドセルを背負うのに座った状態でしか背負えませんでした」</td><td>2</td><td>軽いランドセル型のリュック（5,780円〜）</td><td>重さのせいで、立ったまま背負えない子がいる</td></tr>
+            <tr><td>「上の子たちはランドセルを購入しましたが、重いのでリュックにすればよかったと言っている」</td><td>2</td><td>軽いランドセル型のリュック（5,780円〜）</td><td>重さへの後悔が、きょうだいの代まで残る</td></tr>
+            <tr><td>「2ヶ月ほど使用したら中のマグネットがとれてしまいました」／「肩紐もだんだん滑ってズレてくる」</td><td>2</td><td>軽いランドセル型のリュック（5,780円〜）</td><td>軽い物は、部品と肩ひもが長くもたない</td></tr>
+            <tr><td>「約半年程の使用で色褪せや型崩れ、汗のしみが目立ってきました」</td><td>3</td><td>軽いランドセル型のリュック（15,100円）</td><td>1万円台でも、半年で見た目が傷む</td></tr>
+            <tr><td>「6年間使わなくても、このお値段なので買い替えることを想定しています…耐久性が未知なので星3つ」</td><td>3</td><td>軽いランドセル型のリュック（15,100円）</td><td>軽い物を選ぶ親は、6年もつことをあきらめて買っている</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <h3>公開されている調査</h3>
+    <ul>
+      <li>小学1〜3年生が背負う荷物込みのランドセルの重さは、平均3.97kg（2021年）。3.1人に1人が、通学の時に肩・腰・背中などの痛みを訴えたことがある。2023年の再調査を伝える記事では平均4.28kg</li>
+      <li>ランドセルの平均購入金額は62,034円（ランドセル工業会の2026年の調査を伝える記事）</li>
+      <li>ランドセルの値段を高いと感じた人は約74%で、それでも値段に見合う価値として耐久性を挙げる声が最も多い（調査の発表の見出し。本文は読んでいない）</li>
+    </ul>
+
+    <h3>今の商品で満たしきれていない所</h3>
+    <p>「軽さ」は、軽いランドセル型のリュックでかなえられています。けれども、「6年もつ丈夫さ」と両立した商品は、今回見た範囲では見つかりませんでした。軽い物は壊れやすく、丈夫な物は重い、という食い違いが残っています。海外では、ドイツの ergobag が、約168〜290ユーロの通学かばんを売っています（売れた数は取れていません）。背負う子どもの身長に合わせて調整でき、腰と胸のベルトで重さを分ける作りです。</p>
+
+    <details class="card-fold">
+      <summary class="card-fold-summary">声と調査の出どころ<span class="card-fold-count">声3商品・資料4件</span></summary>
+      <div class="card-fold-body">
+      <ul>
+        <li>声1：https://review.rakuten.co.jp/item/1/357745_10000003/1.1/ （ランドセル 27,500円・評価4.71・1,414件）</li>
+        <li>声2〜5：https://review.rakuten.co.jp/item/1/286956_10019964/1.1/ （軽いランドセル型のリュック 5,780円〜・評価4.35・177件）</li>
+        <li>声6・7：https://review.rakuten.co.jp/item/1/197555_10008022/1.1/ （軽いランドセル型のリュック 15,100円・評価4.54・24件）</li>
+        <li>重さと痛みの調査：https://resemom.jp/release/prtimes/20211027/76010.html ／ https://news.allabout.co.jp/articles/o/33802/</li>
+        <li>平均購入金額：https://toyokeizai.net/articles/-/940650</li>
+        <li>値段の受け取り方：https://prtimes.jp/main/html/rd/p/000003096.000044800.html</li>
+        <li>ergobag：https://en.zalando.de/ergobag-pack-set-school-bag-dunkelblau-er353p01a-k14.html</li>
+      </ul>
+      </div>
+    </details>
+  </section>
+
+  <section class="sec" id="sec-policy">
+    <h2>利用者の決めごと</h2>
+    <p class="section-desc">第8章で商品の要件にするために、利用者がすでに決めている方針を、譲れないことか、そうしたいことかに分けて記録しました。分け方のうち2つは、利用者の言い方から Claude が決めたもので、利用者が変えられます。</p>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap-sub">
+        <table>
+          <thead>
+            <tr><th>決めごと</th><th>譲れないことか、そうしたいことか</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>仕様は自分で決めて作る（既製品をそのまま仕入れない）</td><td>譲れないこと（利用者が決めた）</td></tr>
+            <tr><td>高単価で、ブランドとして勧められるものにする。価格競争の薄利多売は避ける</td><td>そうしたいこと <span class="badge badge-kind">Claude が決めた・変えられます</span></td></tr>
+            <tr><td>素材・製法・設計の背景など、語れる中身があるものにする</td><td>そうしたいこと <span class="badge badge-kind">Claude が決めた・変えられます</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-undecided">
+    <span class="section-label">UNDECIDED</span>
+    <h2>決めきれていないこと</h2>
+    <ul>
+      <li><strong>使った人の声が、実際の見込み客の声と同じか：</strong>裏付けにした声は、楽天のレビューの星2〜3の7件だけです。見込み客に直接聞く調べを行うと決めた時は、その結果で確かめます。</li>
+      <li><strong>取れなかった声に、別の不満が出ていないか：</strong>Amazon のレビュー、価格.com、Yahoo!知恵袋、ブログは読めていません。子ども本人の声も取れていません。これらを読むと、親が何をいちばん気にしているか（重さ・痛み・壊れやすさ・見た目）の順が変わる可能性があります。</li>
+      <li><strong>調査の数字が原典と合っているか：</strong>3つの調査は、どれも記事や発表の見出しから取りました。原典の数字はまだ確かめていません。</li>
+    </ul>
+  </section>
+
+  <section class="sec application-section" id="usage">
+    <span class="section-label">APPLICATION</span>
+    <h2>活用先</h2>
+    <p class="prose">ここで決めたメイン顕在欲求と利用者の決めごとを、次の工程が受け取ります。</p>
+    <div class="table-container">
+      <div class="table-toolbar">
+        <div class="toolbar-left"></div>
+        <div class="toolbar-right">
+          <button class="copy-btn" onclick="copyTable(this)" title="テーブルをコピー">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="8" height="8" rx="1"/>
+              <path d="M6 1h5a2 2 0 012 2v5"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:220px">受け取る工程</th>
+              <th style="width:290px">受け取ってやること</th>
+              <th>この成果物のどこを使うか</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>商品開発編 第2章 競合の範囲を定義する</td>
+              <td>この欲求を満たす選択肢をすべて洗い出し、どこまでを競合とみなすかの範囲を決める</td>
+              <td>メイン顕在欲求の文（範囲を示す語「通学させたい」を含む）と、背後の潜在欲求</td>
+            </tr>
+            <tr>
+              <td>商品開発編 第3章 競合を調査する</td>
+              <td>今の商品が、この欲求をどこまで満たしているかを調べる</td>
+              <td>この欲求が実在する根拠（使った人の声と、今の商品で満たしきれていない所）</td>
+            </tr>
+            <tr>
+              <td>商品開発編 第8章 商品要件の定義</td>
+              <td>利用者の決めごとを、商品の要件と要望にする</td>
+              <td>利用者の決めごと（譲れないことか、そうしたいことか）</td>
+            </tr>
+            <tr>
+              <td>公開後の見直し</td>
+              <td>商品を売り出したあとに、決めた欲求とその根拠が、今も当てはまるかを確かめる</td>
+              <td>メイン顕在欲求の文と、使った人の声と公開されている調査の出どころ</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="sec-input">
+    <span class="section-label">INPUT DATA</span>
+    <h2>インプットデータ</h2>
+    <div class="input-grid">
+      <div class="input-card">
+        <div class="input-title">使った人の声</div>
+        <div class="input-desc">
+          この欲求がまだ満たされていないことの裏付けに使いました（2026-12-02 閲覧）。
+          <ul class="input-list">
+            <li><span class="input-dot"></span>楽天市場のレビュー（ランドセル1商品・軽いランドセル型のリュック2商品の星2〜3）</li>
+          </ul>
+        </div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">公開されている調査</div>
+        <div class="input-desc">荷物の重さと痛みの調査（2021年・2023年）、ランドセルの購入金額の調査（2026年）、値段の受け取り方の調査を伝える記事と発表です。</div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">海外の商品</div>
+        <div class="input-desc">ドイツの ergobag の通学かばん（Zalando の掲載ページ）。</div>
+        <span class="input-badge real">実測</span>
+      </div>
+      <div class="input-card">
+        <div class="input-title">利用者の方針</div>
+        <div class="input-desc">仕様は自分で決めて作ること・高単価でブランドとして勧められること・語れる中身があること。利用者から申告。</div>
+        <span class="input-badge real">実測</span>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="report-footer">
+  <div class="container">
+    <p>商品開発編 第1章｜メイン顕在欲求 — 通学かばん</p>
+    <p>出力日: 2026-12-02</p>
+  </div>
+</footer>
+
+<details class="glossary-float">
+  <summary class="glossary-float__summary">
+    <span class="glossary-float__label">定義集</span>
+  </summary>
+  <div class="glossary-float__body">
+    <h4>この成果物で使っている言葉</h4>
+    <div class="guide-box">
+      <h4>通学かばん</h4>
+      <p>小学生が学校に通う時に背負うかばんの全体を指します。ランドセルと、ランドセルの代わりに使うリュック型の物の両方を含みます。</p>
+    </div>
+    <div class="guide-box">
+      <h4>背カン</h4>
+      <p>ランドセルの本体と肩ひもをつなぐ金具です。</p>
+    </div>
+    <div class="guide-box">
+      <h4>ergobag</h4>
+      <p>ドイツの通学かばんのブランドです。</p>
+    </div>
+  </div>
+</details>
+
+<script type="application/json" id="claude-data">
+{
+  "chapter": "商品開発編 第1章",
+  "route": "顕在欲求が分かっている（分野を決めずに使った人の声から集めた候補から利用者が選んだ）→ 2条件で検証",
+  "main_desire": "子どもに、重い荷物で肩や背中を痛めないで、6年間通学させたい",
+  "main_desire_decided_by": "利用者",
+  "prospect": "小学生（入学前を含む）の子を持つ親",
+  "latent_desires": [
+    {"name": "愛する人を気にかけ、守りたい", "group": "LF8"},
+    {"name": "信頼性・質の良さが欲しい", "group": "非LF8"},
+    {"name": "節約し、利益を上げたい", "group": "非LF8"},
+    {"name": "安定・安心が欲しい", "group": "非LF8"}
+  ],
+  "conditions": {"A_subject": true, "A_want_form": true, "A_no_means": true, "B_grain": true},
+  "unverified_with_real_prospects": true,
+  "process_choice": {"direct_research": "行わない", "delegate_to_claude": "任せる"},
+  "user_policies": [
+    {"text": "仕様は自分で決めて作る", "kind": "譲れない", "decided_by": "利用者"},
+    {"text": "高単価で、ブランドとして勧められるもの。薄利多売は避ける", "kind": "そうしたい", "decided_by": "Claude"},
+    {"text": "素材・製法・設計の背景など、語れる中身があるもの", "kind": "そうしたい", "decided_by": "Claude"}
+  ],
+  "sources_file": ".imt-meta/tmp/outputs/jp_voice_family.md",
+  "design_record": ".imt-design-records/商品開発編_進め方の選択_本格ギア.md",
+  "not_obtained": ["Amazon のレビュー", "価格.com", "Yahoo!知恵袋", "ブログ", "子ども本人の声", "調査の原典", "ergobag の売れた数"]
+}
+</script>
+
+<script>
+function toggleToc() {
+  var panel = document.getElementById('tocPanel');
+  var toggle = document.querySelector('.toc-toggle');
+  var isOpen = panel.classList.toggle('open');
+  toggle.style.display = isOpen ? 'none' : '';
+}
+
+function tocJump(e) {
+  e.preventDefault();
+  var href = e.currentTarget.getAttribute('href');
+  var target = document.querySelector(href);
+  if (target) {
+    /* リンク先がいま開いていないタブの中にある時は、そのタブを開いてから移動する（B-22） */
+    var pane = target.closest('.tab-pane');
+    if (pane && !pane.classList.contains('active')) {
+      var btn = document.querySelector('.tab-btn[data-tab="' + pane.id + '"]');
+      if (btn) { btn.click(); }
+    }
+    setTimeout(function(){ target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 0);
+  }
+  document.getElementById('tocPanel').classList.remove('open');
+  document.querySelector('.toc-toggle').style.display = '';
+}
+
+(function() {
+  var groups = document.querySelectorAll('[id^="group-"]');
+  var cards = document.querySelectorAll('[id^="card-"]');
+  var allTargets = [];
+  groups.forEach(function(g) { allTargets.push(g); });
+  cards.forEach(function(c) { allTargets.push(c); });
+
+  var observer = new IntersectionObserver(function(entries) {
+    entries.forEach(function(entry) {
+      var id = entry.target.id;
+      var tocEl = document.querySelector('.toc-item[href="#' + id + '"], summary[data-group="' + id + '"]');
+      if (tocEl) {
+        if (entry.isIntersecting) {
+          tocEl.classList.add('toc-active');
+        } else {
+          tocEl.classList.remove('toc-active');
+        }
+      }
+    });
+  }, { rootMargin: '-10% 0px -80% 0px' });
+
+  allTargets.forEach(function(el) { observer.observe(el); });
+})();
+
+function copyTable(btn) {
+  var table = (btn.closest('.table-container') || btn.closest('.modal__panel')).querySelector('table');
+  var collapsed = Array.prototype.slice.call(table.querySelectorAll('.collapsed'));
+  collapsed.forEach(function(el) { el.classList.remove('collapsed'); });
+  var rows = [];
+  table.querySelectorAll('tr').forEach(function(tr) {
+    if (tr.classList.contains('filtered-out')) return;
+    var isHead = tr.closest('thead') !== null;
+    var cells = [];
+    tr.querySelectorAll('th, td').forEach(function(cell) {
+      var text = cell.innerText.replace(/\r\n?/g, '\n').trim();
+      if (isHead) text = text.replace(/\s*\n\s*/g, ' ');
+      cells.push({ tag: cell.tagName.toLowerCase(), text: text, span: cell.colSpan || 1 });
+    });
+    rows.push(cells);
+  });
+  collapsed.forEach(function(el) { el.classList.add('collapsed'); });
+
+  function tsvCell(t) {
+    return /[\t\n"]/.test(t) ? '"' + t.replace(/"/g, '""') + '"' : t;
+  }
+  var tsv = rows.map(function(cells) {
+    var out = [];
+    cells.forEach(function(c) {
+      out.push(tsvCell(c.text));
+      for (var i = 1; i < c.span; i++) out.push('');
+    });
+    return out.join('\t');
+  }).join('\n');
+
+  function esc(t) {
+    return t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+  var html = '<table>' + rows.map(function(cells) {
+    return '<tr>' + cells.map(function(c) {
+      var span = c.span > 1 ? ' colspan="' + c.span + '"' : '';
+      return '<' + c.tag + span + '>' + esc(c.text).replace(/\n/g, '<br>') + '</' + c.tag + '>';
+    }).join('') + '</tr>';
+  }).join('') + '</table>';
+
+  function done() {
+    btn.classList.add('copied');
+    setTimeout(function() { btn.classList.remove('copied'); }, 1500);
+  }
+  function plainOnly() { navigator.clipboard.writeText(tsv).then(done); }
+  if (window.ClipboardItem && navigator.clipboard.write) {
+    navigator.clipboard.write([new ClipboardItem({
+      'text/plain': new Blob([tsv], { type: 'text/plain' }),
+      'text/html': new Blob([html], { type: 'text/html' })
+    })]).then(done, plainOnly);
+  } else {
+    plainOnly();
+  }
+}
+
+/* 横に送る表には is-scroll-x を付ける（コピーの印を重ねずに表の上の行へ置くため） */
+function markScrollX() {
+  document.querySelectorAll('.table-container').forEach(function (c) {
+    var s = c.querySelector('.table-scroll') || c.querySelector('.table-wrap');
+    c.classList.toggle('is-scroll-x', !!s && s.scrollWidth > s.clientWidth + 1);
+  });
+}
+document.addEventListener('DOMContentLoaded', markScrollX);
+window.addEventListener('resize', markScrollX);
+
+function applyFilters(el) {
+  var box = el.closest('.table-container') || el.closest('.modal__panel');
+  var rows = Array.prototype.slice.call(box.querySelector('table').querySelectorAll('tbody tr'));
+  var selects = Array.prototype.slice.call(box.querySelectorAll('.toolbar-left select[data-filter-key]'));
+  function hit(tr, skip) {
+    return selects.every(function(s) {
+      return s === skip || !s.value || tr.dataset[s.dataset.filterKey] === s.value;
+    });
+  }
+  rows.forEach(function(tr) { tr.classList.toggle('filtered-out', !hit(tr, null)); });
+  selects.forEach(function(s) {
+    Array.prototype.forEach.call(s.options, function(o) {
+      var n = rows.filter(function(tr) {
+        return hit(tr, s) && (!o.value || tr.dataset[s.dataset.filterKey] === o.value);
+      }).length;
+      var name = o.dataset.label || o.textContent.replace(/（\d+件）$/, '');
+      o.dataset.label = name;
+      o.textContent = name + '（' + n + '件）';
+    });
+  });
+}
+
+document.addEventListener('click', function (e) {
+  document.querySelectorAll('details.glossary-float[open]').forEach(function (panel) {
+    if (!panel.contains(e.target)) panel.removeAttribute('open');
+  });
+});
+
+/* 画面に固定するボタンが本文の文字に重なる幅では、画面の端の縦の帯にする（0-4 見た目6） */
+function fitFloatButtons() {
+  var root = document.documentElement;
+  if (document.querySelector('details.glossary-float[open]')) return;
+  root.classList.remove('is-float-band-r', 'is-float-band-l');
+  var floats = Array.prototype.slice.call(document.querySelectorAll('.glossary-float, .modal-float'));
+  floats.forEach(function (f) { f.style.bottom = ''; });
+  var c = document.querySelector('.container');
+  if (!c) return;
+  var cr = c.getBoundingClientRect(), cs = getComputedStyle(c);
+  var textL = cr.left + parseFloat(cs.paddingLeft), textR = cr.right - parseFloat(cs.paddingRight);
+  var needR = floats.some(function (f) { return f.getBoundingClientRect().left < textR + 8; });
+  var t = document.querySelector('.toc-toggle');
+  var needL = !!t && getComputedStyle(t).position === 'fixed' && t.getBoundingClientRect().right > textL - 8;
+  root.classList.toggle('is-float-band-r', needR);
+  root.classList.toggle('is-float-band-l', needL);
+  if (needR) {
+    var y = window.innerWidth <= 640 ? 16 : 24;
+    floats.forEach(function (f) { f.style.bottom = y + 'px'; y += f.offsetHeight + 8; });
+  }
+}
+document.addEventListener('DOMContentLoaded', fitFloatButtons);
+window.addEventListener('load', fitFloatButtons);
+window.addEventListener('resize', fitFloatButtons);
+document.addEventListener('toggle', function (e) {
+  if (e.target.matches && e.target.matches('details.glossary-float')) fitFloatButtons();
+}, true);
+</script>
+</body>
+</html>

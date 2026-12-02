@@ -1,0 +1,19 @@
+{
+  "a_fixes": [
+    {"id": "F1", "code": "REFERENCE_ONLY", "artifact_quote": "The Gadgeteer の使用記事（同上）・2024/7/5", "replacement": "The Gadgeteer の使用記事（作り手から無料で提供された品）・2024/7/5"},
+    {"id": "F2", "code": "REFERENCE_ONLY", "artifact_quote": "同上・日付なし", "replacement": "公式サイトの「お客様の声」を紹介した比較サイト・日付なし"},
+    {"id": "F3", "code": "REFERENCE_ONLY", "artifact_quote": "<td>同上</td>", "replacement": "<td>Yahoo!知恵袋 q10280256410・2023/5/20</td>"},
+    {"id": "F4", "code": "REFERENCE_ONLY", "artifact_quote": "同上（ベストアンサー・2023/5/21）", "replacement": "Yahoo!知恵袋 q10280256410（ベストアンサー・2023/5/21）"},
+    {"id": "F5", "code": "TABLE_TOOLS_MISSING", "location": "選択肢3（東京寿園ほか）と選択肢11（苔庵介るほか）の「商品ごとの提供内容・訴求・価格・売っている場所」の表の2つ", "action": "各表の <div class=\"toolbar-left\"></div> の中に、見渡しの表と同じ形の <span class=\"filter-group\"><label>売っている場所</label><select data-filter-key=... onchange=\"applyFilters(this)\">…</select></span> を置き、各 tr に売っている場所の data 属性を付ける（applyFilters が選択肢の表でも動くかを確かめる。動かなければ、その表だけに効く関数にする）。選択肢の値は「すべて」と、表にある売っている場所（Amazon／Amazon・楽天 など）"},
+    {"id": "F6", "code": "DUPLICATE_TEXT", "location": "14か所の interpretation-comment（選択肢ごとの強い所・弱い所の読み取り）の先頭", "artifact_quote": "<span class=\"badge badge-caution\">Claude が決めた・変えられます</span> <span class=\"badge badge-neutral\">実際の見込み客では未確認</span>", "replacement": "<span class=\"badge badge-caution\">Claude が決めた・変えられます</span>", "note": "「実際の見込み客では未確認」は、見渡しの2か所（ページの前の方の2つのまとまり）に残し、14か所からは外す（理由：選択肢をまたいで同じ断りなので、単位の外に1か所置く。『この調査で確かめていないこと』の箱が同じ内容を言っている）。16か所のうち、interpretation-comment の中の14か所だけが対象。先頭の2か所は残す"},
+    {"id": "F7", "code": "DUPLICATE_TEXT", "artifact_quote": "<li>Amazon のレビュー一覧：レビューごとの星の数を取り出せなかった</li>", "replacement": "", "note": "3か所すべて削除（選択肢ごとの「読めなかったページ」の中）。同じ内容は『この調査で確かめていないこと』の『Amazon と楽天の声の偏り』に1か所ある。6-b の指摘6（同じ制約が何か所にも書かれている）も同時に解消する。ほかに残る『Amazon の星の数：絞り込みでは読めたが…』の1か所は、そのまま残す"}
+  ],
+  "b_deletions": [],
+  "notify": [],
+  "settled": [],
+  "unresolved": [],
+  "not_a_gap": [
+    {"code": "PAREN_GLOSS", "reason": "括弧の中身は出典（Makuake の応援コメント）と何が入るかの説明で、用語の言い換えではない"},
+    {"code": "SENTENCE_TOO_LONG", "reason": "43件のうち、URL・出典の羅列が約36件。文章は『比較記事（観葉植物ジャーナル…）』『湿度を40〜50%に保つ…』『知恵袋のハイドロカルチャーのカビの声…』『Amazon で「セラミック…」』『Amazon で「観葉植物 コバエ 対策」…』の5件（85〜109字）。いずれも事実と断りが対になっていて、乖離に含めない"}
+  ]
+}

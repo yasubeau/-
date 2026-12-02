@@ -1,14 +1,8 @@
-【担当の種類】imt-tanto（model: sonnet・effort: medium）。全体の監査の2回目の Step 5-1 の2本目。1本目は audit_request_5-1_1.md（同じ出題・別の担当）。互いの結果は見せない。成果物を作った経緯は渡さない。
-
-作業フォルダ：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo
-候補一覧ファイル（Read で読む。プロンプトに貼らない）：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/audit_items.json（候補66件。items に item_id・text・source_line・source_quote）
-担当成果物：商品開発編_第5章_条件の把握_EC新商品.html
-ナレッジの章名：商品開発編 第5章 条件の把握
-結果の書き出し先：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/outputs/audit_5-1_r2ch5_result_2.json
-
-指示（このまま）：
-
 渡された候補の一覧から、「この成果物が満たすべき要求を述べている」ものの item_id を返してください。
+
+候補一覧ファイル（Read で読む）：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/audit_items.json
+担当成果物：商品開発編_第1章_メイン顕在欲求_通学かばん.html（商品開発編 第1章 顕在欲求を特定する）
+結果の書き出し先：/Users/yasuhikokubotera/Library/CloudStorage/Dropbox/kubotera/yasubeau-repo/.imt-meta/tmp/outputs/audit_51_result_2.json
 
 要求を述べているもの＝成果物に何を載せるか・どう並べるか・何を書いてはいけないかを定めている行。
 要求ではないもの＝工程の手順の説明、判定ロジックの説明、他の成果物についての規定、背景や理由の説明。

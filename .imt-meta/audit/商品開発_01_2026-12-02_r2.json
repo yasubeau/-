@@ -1,0 +1,23 @@
+{
+ "chapter_key": "商品開発_01",
+ "round": "全体の監査の2回目",
+ "artifact": "成果物/商品開発編_第1章_メイン顕在欲求_通学かばん.html",
+ "candidates_step4": 120,
+ "step5_1": {"kept_after_merge": 81, "dropped": 39},
+ "step5_2": {"total": 81, "合格": 18, "対象外": 63, "欠落": 0, "要修正": 0, "判定不能": 0, "材料不足_渡し直し前": 2,
+   "材料不足の全件": [
+     {"item_id": "商品開発_01_1-004", "missing_material": "商品開発編 冒頭「成果物の定義（全章に共通）」", "渡し直した結果": "対象外（表の列見出し。中身は1-008が定める）"},
+     {"item_id": "商品開発_01_1-008", "missing_material": "同上", "渡し直した結果": "合格（成果物冒頭「これから作る商品が応える欲求を、利用者が1つに決めました。」）"}]},
+ "step5_3_excess": 0,
+ "step5_5_citation_check": {"kept": 81, "dropped": 0, "judgements_file": ".imt-meta/tmp/outputs/audit_judgements_01r2.json"},
+ "excess_root_search": "過剰0件のため対象なし",
+ "settled_gaps": 0,
+ "step6_guide": {"failures": 0, "warnings": 1, "warning_decision": "SENTENCE_TOO_LONG: 80字超の文は、LF8・非LF8の一覧（羅列）と URL を含む引用の行だけで、短くできる文は無い。乖離に含めない"},
+ "step6b": {"browser": "見た", "findings": 13, "verified_kept": 13, "verified_dropped": 0, "removed_by_chapter_knowledge": 0,
+   "by_kind": {"誤り": 3, "改善の提案": 6, "確かめられなかった": 4},
+   "returned_to_maker": ".imt-meta/tmp/outputs/audit_kousei_mitame.json",
+   "guide_vs_knowledge_conflicts": []},
+ "step6_7_nihongo": "利用者の指示で行っていない",
+ "step7": {"a_fixes": 0, "b_deletions": 0, "notify": 0, "settled": 0, "unresolved": 0},
+ "report": "✅ 監査完了（対象1ファイル・書き換え0件・削除0件・構成と見た目の指摘13件：.imt-meta/tmp/outputs/audit_kousei_mitame.json・日本語監査は行っていません）"
+}

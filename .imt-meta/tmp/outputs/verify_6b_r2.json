@@ -1,0 +1,92 @@
+{
+  "kept": [
+    {
+      "item_id": "6b-1",
+      "verdict": "要修正",
+      "artifact_quote": ".grain-body { font-size: 12px; color: var(--text-secondary); line-height: 1.6; }",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-2",
+      "verdict": "要修正",
+      "artifact_quote": "背負う子どもの身長に合わせて調整でき、腰と胸のベルトで重さを分ける作りです。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-3",
+      "verdict": "要修正",
+      "artifact_quote": "商品開発の土台になる欲求を1つに決めるために、使った人の声から集めた候補の中から、利用者が1件を選びました。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-4",
+      "verdict": "要修正",
+      "artifact_quote": "第8章で商品の要件にするために、利用者がすでに決めている方針を、譲れないことか、そうしたいことかに分けて記録しました。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-5",
+      "verdict": "要修正",
+      "artifact_quote": "これから作る商品が、どの欲求に応えるものなのかを1つに決めた文書です。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-6",
+      "verdict": "要修正",
+      "artifact_quote": "上の図では、左へ行くほど当てはまる人が増え、右へ行くほど減ります。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-7",
+      "verdict": "要修正",
+      "artifact_quote": "声1：https://review.rakuten.co.jp/item/1/357745_10000003/1.1/ （ランドセル 27,500円・評価4.71・1,414件）",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-8",
+      "verdict": "要修正",
+      "artifact_quote": "仕様は自分で決めて作ること・高単価でブランドとして勧められること・語れる中身があること。利用者から申告。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-9",
+      "verdict": "要修正",
+      "artifact_quote": "小学生が学校に通う時に背負うかばんの全体を指します。ランドセルと、ランドセルの代わりに使うリュック型の物の両方を含みます。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-10",
+      "verdict": "要修正",
+      "artifact_quote": "そのあとの第3章〜第8章（競合調査・見込み客リサーチ・ベネフィットと機能の洗い出し・提供価値の定義・商品要件の定義）も、すべてこの欲求が土台になります。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-11",
+      "verdict": "要修正",
+      "artifact_quote": "小学1〜3年生が背負う荷物込みのランドセルの重さは、平均3.97kg（2021年）。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-12",
+      "verdict": "要修正",
+      "artifact_quote": "LF8は人間の本能に根ざした8つで、非LF8より人を動かす力が強く働きます。",
+      "replacement": "-"
+    },
+    {
+      "item_id": "6b-13",
+      "verdict": "要修正",
+      "artifact_quote": ".is-float-band-r .glossary-float:not([open]) { right: 0; writing-mode: vertical-rl; }",
+      "replacement": "-"
+    }
+  ],
+  "dropped": [],
+  "summary": {
+    "judged": 13,
+    "kept": 13,
+    "dropped": 0,
+    "kept_by_verdict": {
+      "要修正": 13
+    },
+    "dropped_by_reason": {}
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "a_fixes": [
+    {"file_id": 1, "item_id": "APPLICATION_LAST_ROW", "location": "活用先の表（受け取る工程の表）の最後の行",
+     "artifact_quote": "<td>商品開発編 第8章 商品要件の定義</td>",
+     "replacement": "最後の行として追加: <tr><td>公開後の見直し</td><td>決めた欲求と、その根拠が、今も当てはまるかを確かめる</td><td>メイン顕在欲求の文と、使った人の声と公開されている調査の出どころ</td></tr>",
+     "note": "B-21 は1列目の名前「公開後の見直し」だけを決めている。2列目・3列目は成果物に合わせて書いた案。本体が直す"},
+    {"file_id": 1, "item_id": "REFERENCE_ONLY(1086)", "location": "使った人の声の表 3行目の『どの商品への声か』", "artifact_quote": "<td>同上</td>", "replacement": "直前の行の商品名「軽いランドセル型のリュック（5,780円〜）」を書く（1086・1087・1088の3行）"},
+    {"file_id": 1, "item_id": "REFERENCE_ONLY(1090)", "location": "使った人の声の表 星3の『どの商品への声か』", "artifact_quote": "<td>同上</td>", "replacement": "声の出どころの資料（.imt-meta/tmp/outputs/jp_voice_family.md）で商品名を確かめて書く。直前の行は「軽いランドセル型のリュック（15,100円）」"}
+  ],
+  "b_deletions": [],
+  "notify": [],
+  "settled": [
+    {"item_id": "過剰-001〜004", "reason": "ナレッジに根拠あり（過剰を取り下げ）。下に記す"}
+  ],
+  "unresolved": []
+}

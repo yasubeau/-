@@ -1,0 +1,32 @@
+{
+ "chapter_key": "商品開発_02",
+ "round": "全体の監査の2回目(c2k2)",
+ "artifact": "商品開発編_第2章_競合の範囲_土を使わない植物.html",
+ "step5_2": {
+  "judged": 20,
+  "合格": 14,
+  "対象外": 6,
+  "欠落": 0,
+  "要修正": 0,
+  "判定不能": 0,
+  "材料不足": 0
+ },
+ "step5_3_過剰": 0,
+ "step5_5": {
+  "kept": 20,
+  "dropped": 0
+ },
+ "step6_machine": "不合格0・警告1(SENTENCE_TOO_LONG・乖離に含めず)",
+ "step6b": {
+  "browser_viewed": true,
+  "kept": 11,
+  "誤り": 3,
+  "改善の提案": 5,
+  "確かめられなかった": 3,
+  "file": ".imt-meta/tmp/outputs/audit_kousei_mitame_c2k2.json"
+ },
+ "step6_7": "利用者の指示で行わない",
+ "a_fixes": 0,
+ "b_deletions": 0,
+ "unresolved": 0
+}
