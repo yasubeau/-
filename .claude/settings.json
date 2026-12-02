@@ -129,5 +129,8 @@
     "type": "command",
     "command": "bash ~/.imt-tools/imt/_system/tools/execution_check/statusline_record.sh",
     "refreshInterval": 60
+  },
+  "env": {
+    "CLAUDE_CODE_MAX_WEB_SEARCHES_PER_SESSION": "5000"
   }
 }
